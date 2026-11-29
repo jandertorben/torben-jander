@@ -134,3 +134,54 @@
     Die kürzeste Runde hier. Über Leeste und Kirchweyhe, dann an den Deich bei Dreye und an der Weser entlang zurück.
 
     Gut für den Einstieg oder eine schnelle Stunde draußen.
+
+"21165191392":
+  title: "Nach Harpstedt"
+  title_en: "To Harpstedt"
+  summary: "30 km nach Südwesten bis Harpstedt. Sehr schön, nur leider ohne Plan für den Rückweg."
+  summary_en: "30 km south-west to Harpstedt. Lovely, just without a plan for the way back."
+  slug: "harpstedt-hinweg"
+  untergrund: "Asphalt, Feldwege und Waldwege, im Herbst mit viel Laub"
+  untergrund_en: "Tarmac, field tracks and forest paths, covered in leaves in autumn"
+  photo: "harpstedt-hinweg-fleet.jpg"
+  photo_alt: "Blick über den Lenker auf einen laubbedeckten Weg an einem Fleet, am Lenker der Hammerhead Karoo"
+  gallery:
+    - file: "harpstedt-hinweg-selfie.jpg"
+      alt: "Torben mit Helm im Kiefernwald, hinter ihm das Storck Grix.2"
+    - file: "harpstedt-wald.jpg"
+      alt: "Storck Grix.2 an einen Baum im Kiefernwald gelehnt, Boden voller Laub"
+  text: |
+    Eine sehr schöne Fahrt nach Harpstedt: erst raus aus Bremen, dann Feldwege, ein Fleet voller Laub und zum Schluss Kiefernwald. 29,5 Kilometer und 117 Höhenmeter, für Bremer Verhältnisse fast schon Gebirge.
+
+    Nur einen Haken hatte die Sache: Ins Navi hatte ich nur den Hinweg eingegeben. In Harpstedt stand ich dann da, mit langer Nase und ohne Route nach Hause.
+
+    Wie es weiterging, steht beim [Rückweg](../harpstedt-rueckweg/).
+  text_en: |
+    A lovely ride to Harpstedt: out of Bremen, then field tracks, a ditch full of leaves and finally pine forest. 29.5 kilometres and 117 metres of climbing, practically mountains by Bremen standards.
+
+    There was just one catch: I had only put the way out into the navigation. So there I stood in Harpstedt, looking rather silly, with no route home.
+
+    What happened next is on the [way back](../harpstedt-rueckweg/).
+
+"21166053744":
+  title: "Zurück aus Harpstedt"
+  title_en: "Back from Harpstedt"
+  summary: "25 km zurück nach Bremen, spontan neu geplant. Am Ende der schnellere Teil des Tages."
+  summary_en: "25 km back to Bremen, planned on the spot. In the end the faster half of the day."
+  slug: "harpstedt-rueckweg"
+  untergrund: "Überwiegend Asphalt und feste Wege, zwei kurze Stücke Kopfsteinpflaster"
+  untergrund_en: "Mostly tarmac and firm tracks, two short cobbled stretches"
+  photo: "harpstedt-wald.jpg"
+  photo_alt: "Storck Grix.2 an einen Baum im Kiefernwald gelehnt, Boden voller Laub"
+  text: |
+    Der Rückweg vom [Hinweg nach Harpstedt](../harpstedt-hinweg/). Weil ich nur die Hinfahrt geplant hatte, musste ich mir in Harpstedt eine neue Route nach Hause suchen.
+
+    Improvisiert war er, langsamer war er nicht: 25,3 Kilometer mit 23,5 km/h im Schnitt, also zwei Stundenkilometer schneller als die Hinfahrt. Über Leeste, die Leester Marsch und Arsten zurück nach Bremen.
+
+    Zusammen sind es 54,7 Kilometer. Lektion des Tages: Rundkurs heißt Rundkurs.
+  text_en: |
+    The way back from the [ride to Harpstedt](../harpstedt-hinweg/). Because I had only planned the way out, I had to find a new route home once I was in Harpstedt.
+
+    Improvised, but not slower: 25.3 kilometres at 23.5 km/h on average, two kilometres per hour faster than the way out. Via Leeste, the Leeste marsh and Arsten back to Bremen.
+
+    Together that makes 54.7 kilometres. Lesson of the day: a loop means a loop.
