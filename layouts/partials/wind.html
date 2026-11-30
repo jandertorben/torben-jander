@@ -28,6 +28,13 @@
   "tipNone" (T "wind_tip_none")
   "avoid" (T "wind_tip_avoid")
   "stand" (T "wind_stand")
+  "freshness" (dict
+    "modelTime" (cond (eq $p.Site.Language.Lang "en") "Weather data: %s (Berlin time)" "Wetterdatenstand: %s Uhr (Berlin)")
+    "interval" (cond (eq $p.Site.Language.Lang "en") "Checks every 10 minutes · model data, not live measurements." "Abruf alle 10 Minuten · Modellwerte, keine Live-Messung.")
+    "stale" (cond (eq $p.Site.Language.Lang "en") "Data is older than 30 minutes or its age is unknown. Current route recommendation hidden." "Daten älter als 30 Minuten oder Datenstand unbekannt. Aktueller Tourentipp ausgeblendet.")
+    "failed" (cond (eq $p.Site.Language.Lang "en") "Update failed. Last available data shown." "Aktualisierung fehlgeschlagen. Letzte verfügbare Daten werden angezeigt.")
+    "unavailable" (cond (eq $p.Site.Language.Lang "en") "Weather data currently unavailable." "Wetterdaten derzeit nicht verfügbar.")
+    "unknown" (cond (eq $p.Site.Language.Lang "en") "Weather data timestamp unknown." "Zeitpunkt der Wetterdaten unbekannt."))
   "rainNow" (T "wx_rain_now")
   "rainFrom" (T "wx_rain_from")
   "rainDryFrom" (T "wx_rain_dry_from")
@@ -43,6 +50,15 @@
   "lightBefore" (T "wx_light_before")
   "lightAfter" (T "wx_light_after")
   "lightMorning" (T "wx_light_morning")
+  "windCompare" (dict
+    "halves" (cond (eq $p.Site.Language.Lang "en") (slice "First half" "Second half") (slice "Erste Streckenhälfte" "Zweite Streckenhälfte"))
+    "types" (cond (eq $p.Site.Language.Lang "en") (slice "Headwind" "Crosswind" "Tailwind") (slice "Gegenwind" "Seitenwind" "Rückenwind"))
+    "note" (cond (eq $p.Site.Language.Lang "en") "Estimate for the visible GPX track in its recorded direction, assuming constant wind in Bremen. Shelter and missing track sections are not included." "Schätzung für die sichtbare GPX-Spur in aufgezeichneter Richtung bei konstantem Wind in Bremen. Windschutz und gekürzte Abschnitte fehlen.")
+    "tail" (cond (eq $p.Site.Language.Lang "en") "The wind component in the second half is favourable on average." "In der zweiten Streckenhälfte ist die Windkomponente im Mittel günstig.")
+    "head" (cond (eq $p.Site.Language.Lang "en") "Best of the available routes, but expect headwind in the second half." "Passt relativ am besten – dennoch Gegenwind in der zweiten Hälfte einplanen.")
+    "mixed" (cond (eq $p.Site.Language.Lang "en") "Mixed wind directions in the second half." "Wechselnde Windrichtungen in der zweiten Streckenhälfte.")
+    "strong" (cond (eq $p.Site.Language.Lang "en") "Strong wind: no route recommendation. Check official warnings and local conditions." "Starker Wind: keine Tourenempfehlung. Prüfe amtliche Warnungen und die Bedingungen vor Ort.")
+    "alternatives" (cond (eq $p.Site.Language.Lang "en") "Alternatives:" "Alternativen:"))
   "tours" $tours
   "dayToday" (T "pl_today")
   "dayTomorrow" (T "pl_tomorrow")
@@ -64,6 +80,7 @@
     <p class="eyebrow">{{ T "wind_eyebrow" }}</p>
     {{- end }}
     <h2 id="wind-h" class="sec-h wind-say" aria-live="polite">&nbsp;</h2>
+    <div class="wind-freshness"><p class="wind-fresh-time"></p><p class="wind-fresh-interval"></p><p class="wind-fresh-warning" role="status" hidden></p></div>
 
     <div class="wind-grid">
       <div class="wind-rose-wrap">

@@ -200,11 +200,12 @@
       set('.pl-light', light);
       // Tour-Tipp
       var tipEl = $('.pl-tip'), tipBox = $('.pl-tip-b');
-      var ranked = s.dir !== null ? W.rankTours(wc.tours || [], s.dir) : [];
+      var ranked = s.dir !== null ? W.rankRouteWind(wc.tours || [], s.dir) : [];
       if (ranked.length && W.tipCard) {
         tipBox.hidden = false;
         if (lv <= 1) W.tipCard(tipEl, null, wc.tipNone, wc);
-        else W.tipCard(tipEl, ranked[0].t, ranked[0].fit >= 0.5 ? wc.tipWhyGood : wc.tipWhyMeh, wc);
+        else if (lv >= 5) W.tipCard(tipEl, null, wc.windCompare.strong, wc);
+        else W.tipCard(tipEl, ranked[0].t, W.routeWhy(ranked[0], wc), wc, ranked[0].wind);
       } else tipBox.hidden = true;
     }
 
