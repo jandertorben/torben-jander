@@ -18,6 +18,7 @@
         {{- with $p.Params.summary }}<span class="jg-sum">{{ . }}</span>{{ end }}
       </span>
     </a>
+    {{ partial "journal-share.html" (dict "page" $p "placement" "card") }}
   </li>
   {{- end }}
 </ol>
