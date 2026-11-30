@@ -53,7 +53,7 @@ My bib tights, jersey, wind jacket and good gloves were right for the temperatur
 
 Warm overshoes will be part of my kit for the next winter ride. Even in dry weather.
 
-The [cycling weather page](/en/wetter/) now offers more detailed clothing advice, including protection for your feet.
+The [cycling weather page](/en/weather/) now offers more detailed clothing advice, including protection for your feet.
 
 ## Conclusion
 
