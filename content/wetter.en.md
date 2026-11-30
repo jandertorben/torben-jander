@@ -1,7 +1,7 @@
 ---
 title: "Riding weather"
-seo_title: "Cycling weather Bremen: wind, rain and the best time to ride"
-description: "Cycling weather for Bremen: live wind, rain, temperature and light, a planner for the coming days, what to wear and which gravel loop suits today."
+seo_title: "Cycling weather Bremen: wind radar and route tips"
+description: "Current weather model data for Bremen: wind direction, gusts, rain and temperature. Includes data timestamp, route recommendations and ride planner."
 layout: "wetter"
 url: "/en/weather/"
 ---
