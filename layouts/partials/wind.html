@@ -44,6 +44,12 @@
   "wearShort" (slice (T "wx_wear_s1") (T "wx_wear_s2") (T "wx_wear_s3") (T "wx_wear_s4") (T "wx_wear_s5") (T "wx_wear_s6"))
   "wearRain" (T "wx_wear_rain")
   "wearShoes" (T "wx_wear_shoes")
+  "wearLabels" (cond $en (slice "Upper body" "Legs" "Hands" "Feet" "Head") (slice "Oberkörper" "Beine" "Hände" "Füße" "Kopf"))
+  "wearParts" (cond $en (slice (slice "Thermal base layer, winter cycling jacket" "Long thermal bib tights" "Insulated winter gloves" "Winter cycling shoes or insulated overshoes, warm socks" "Warm cap under helmet") (slice "Long-sleeved jersey, warm windproof jacket" "Long thermal bib tights" "Insulated winter gloves" "Thermal overshoes, warm socks" "Cap or headband under helmet") (slice "Long-sleeved jersey, wind jacket" "Long bib tights or leg warmers" "Windproof full-finger gloves" "Windproof overshoes, warm socks as needed" "Thin cap or headband under helmet") (slice "Jersey, arm warmers and gilet" "Short bibs, leg warmers if needed" "Light full-finger gloves" "Cycling shoes and socks, light overshoes if needed" "Helmet, headband if needed") (slice "Jersey, wind gilet if needed" "Short bibs" "Light cycling gloves" "Cycling shoes and socks" "Helmet") (slice "Light jersey" "Short bibs" "Light cycling gloves" "Ventilated cycling shoes and socks" "Helmet, sun protection")) (slice (slice "Thermo-Unterhemd, Winterradjacke" "Lange Thermo-Bib" "Isolierte Winterhandschuhe" "Winterradschuhe oder isolierende Überschuhe, warme Socken" "Warme Helmmütze") (slice "Langarmtrikot, warme winddichte Jacke" "Lange Thermo-Bib" "Isolierte Winterhandschuhe" "Thermo-Überschuhe, warme Socken" "Helmmütze oder Stirnband") (slice "Langarmtrikot, Windjacke" "Lange Bib oder Beinlinge" "Winddichte Langfingerhandschuhe" "Winddichte Überschuhe, warme Socken nach Bedarf" "Dünne Helmmütze oder Stirnband") (slice "Trikot, Armlinge und Weste" "Kurze Bib, ggf. Beinlinge" "Leichte Langfingerhandschuhe" "Radschuhe und Socken, ggf. leichte Überschuhe" "Helm, ggf. Stirnband") (slice "Trikot, ggf. Windweste" "Kurze Bib" "Leichte Radhandschuhe" "Radschuhe und Socken" "Helm") (slice "Leichtes Trikot" "Kurze Bib" "Leichte Radhandschuhe" "Gut belüftete Radschuhe und Socken" "Helm, Sonnenschutz")))
+  "wearWetFeet" (cond $en "In rain, use water-resistant overshoes; choose insulation in cold conditions." "Bei Regen wasserabweisende Überschuhe, bei Kälte zusätzlich isolierend.")
+  "wearColdNote" (cond $en "Cold feet are easy to underestimate, even in dry weather. On longer rides, leave room for warm socks and take a warming break if your toes become numb." "Kalte Füße werden auch bei trockenem Wetter schnell unterschätzt. Bei längeren Touren Platz für warme Socken lassen und bei tauben Zehen eine Aufwärmpause einlegen.")
+  "wearNote" (cond $en "Guidance based on feels-like temperature in Bremen. Adjust for riding wind, duration, intensity and personal sensitivity." "Richtwerte nach gefühlter Temperatur in Bremen. Fahrtwind, Dauer, Intensität und persönliches Kälteempfinden berücksichtigen.")
+  "wearFeetShort" (cond $en (slice "Winter shoes or thermal overshoes." "Thermal overshoes and warm socks." "Windproof overshoes.") (slice "Winterradschuhe oder Thermo-Überschuhe." "Thermo-Überschuhe und warme Socken." "Winddichte Überschuhe."))
   "wearWind" (T "wx_wear_wind")
   "feels" (T "wx_feels")
   "tempRange" (T "wx_temp_range")
@@ -165,7 +171,9 @@
       <div class="wx-block">
         <p class="wx-k">{{ T "wx_wear_k" }}</p>
         <p class="wx-big wx-wear">&nbsp;</p>
+        <ul class="wx-clothing-list"></ul>
         <ul class="wx-extras"></ul>
+        <p class="wx-clothing-note"></p>
       </div>
       <div class="wx-block">
         <p class="wx-k">{{ T "wx_rain_k" }}</p>
