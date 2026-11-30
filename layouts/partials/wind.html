@@ -5,6 +5,7 @@
      Ohne JavaScript oder ohne Daten bleibt der ganze Abschnitt verborgen. */ -}}
 {{- $p := .page }}
 {{- $full := .full }}
+{{- $en := eq $p.Site.Language.Lang "en" }}
 {{- $tours := slice }}
 {{- if $full }}
 {{- range first 10 ($p.Site.Data.gpx.tours | default slice) }}
