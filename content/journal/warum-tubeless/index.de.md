@@ -5,10 +5,8 @@ kategorie: "Ausrüstung"
 summary: "Weniger Reifenpannen, mehr Komfort, aber auch mehr Wartung. Warum ich mein Canyon auf Tubeless umgerüstet habe."
 seo_title: "Warum ich auf Tubeless gewechselt bin"
 description: "Meine Gründe für den Tubeless-Umbau am Gravelbike: Pannenschutz und Komfort im Alltag, dazu der zusätzliche Wartungsaufwand."
-header: "tubeless-cover-90.webp"
-header_layout: "banner"
-cover: "tubeless-cover-90.webp"
-cover_alt: "Tubeless-Titelgrafik mit Gravelreifen im Querschnitt und Schriftzug Warum ich gewechselt bin"
+header: "header.jpg"
+cover_alt: "Weißes Canyon Grizl mit Rahmentasche und Schutzblechen, an eine Schutzhütte im herbstlichen Wald gelehnt"
 ---
 
 *Weniger Reifenpannen. Mehr Komfort. Aber auch mehr Wartung.*

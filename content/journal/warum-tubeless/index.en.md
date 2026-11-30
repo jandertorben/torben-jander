@@ -5,10 +5,8 @@ kategorie: "Gear"
 summary: "Fewer punctures and more comfort, but also more maintenance. Why I converted my Canyon to tubeless."
 seo_title: "Why I switched to tubeless | Bremen ist flach"
 description: "Why I converted my gravel bike to tubeless: puncture protection and comfort for everyday rides, balanced against the extra maintenance."
-header: "tubeless-cover-90.webp"
-header_layout: "banner"
-cover: "tubeless-cover-90.webp"
-cover_alt: "Tubeless cover graphic showing a gravel tyre cross-section and the German title Why I switched to tubeless"
+header: "header.jpg"
+cover_alt: "White Canyon Grizl with frame bag and mudguards, leaning against a shelter in an autumn forest"
 ---
 
 *Fewer punctures. More comfort. But also more maintenance.*
