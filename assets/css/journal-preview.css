@@ -35,3 +35,16 @@
 .journal-rest-heading{margin-bottom:1.75rem}
 .journal-archive-section .jl-more{margin-top:1.25rem}
 .journal-magazine:has(.journal-rest-section[hidden]) .journal-feature-section:has(~ .journal-archive-section)::after,.journal-magazine:has(.journal-rest-section[hidden]) .journal-archive-section::before{display:none}
+
+/* Individual sharing controls: existing colours and typography, no extra tracking. */
+.journal-share button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px}
+.journal-share-status[hidden]{display:none!important}
+.journal-share--hero{margin-top:1rem;max-width:36rem;color:var(--text-on-dark)}
+.journal-share--hero button{color:inherit;border-color:rgba(244,238,227,.65);background:rgba(26,26,24,.75);border-radius:2px}
+.journal-share--hero .journal-share-status{color:inherit;text-shadow:0 1px 5px #1a1a18}
+.journal-share--card{margin-top:.25rem;justify-items:end;gap:.3rem}
+.journal-share--card button{color:inherit;border:0;padding:.3rem .1rem .3rem .6rem;font-size:.86rem}
+.journal-share--card button:hover,.journal-share--card button:focus-visible{color:var(--accent)}
+.sec-light .journal-share--card button:hover,.sec-light .journal-share--card button:focus-visible{color:var(--accent-ink)}
+.journal-share--card .journal-share-status{font-size:.8rem;color:inherit}
+.journal-copy-fallback{color:var(--text-on-light);background:var(--bg-light);box-sizing:border-box}
