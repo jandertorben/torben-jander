@@ -1,0 +1,29 @@
+{{- /* Visitor shortcuts; no change to the original hero or signet. */ -}}
+{{- $en := eq .Site.Language.Lang "en" -}}
+<section class="bif-quick" aria-labelledby="bif-quick-title">
+  <div class="wrap">
+    <h2 id="bif-quick-title">{{ if $en }}Your next ride starts here.{{ else }}Deine nächste Runde beginnt hier.{{ end }}</h2>
+    <p class="bif-quick-intro">{{ if $en }}Routes, wind and everything you need along the way.{{ else }}Touren, Wind und alles, was du unterwegs brauchst.{{ end }}</p>
+    <div class="bif-quick-grid">
+      {{- with site.GetPage "/touren" }}
+      <a class="bif-quick-card" href="{{ .RelPermalink }}">
+        <svg class="bif-quick-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h10a4 4 0 0 1 0 8H7a3 3 0 0 0 0 6h10"/></svg>
+        <strong>{{ T "nav_tours" }}</strong><small>{{ if $en }}Discover rides and download GPX.{{ else }}Runden entdecken und GPX laden.{{ end }}</small><span class="bif-quick-arrow" aria-hidden="true">→</span>
+      </a>{{- end }}
+      {{- with site.GetPage "/wetter" }}
+      <a class="bif-quick-card" href="{{ .RelPermalink }}">
+        <svg class="bif-quick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M4 16h9a3 3 0 1 1-3 3"/></svg>
+        <strong>{{ T "nav_weather" }}</strong><small>{{ if $en }}Wind, rain and the best time to ride.{{ else }}Wind, Regen und die beste Fahrzeit.{{ end }}</small><span class="bif-quick-arrow" aria-hidden="true">→</span>
+      </a>{{- end }}
+      {{- with site.GetPage "/unterwegs" }}
+      <a class="bif-quick-card" href="{{ .RelPermalink }}">
+        <svg class="bif-quick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a3 3 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-4 4-4-4z"/></svg>
+        <strong>{{ T "nav_road" }}</strong><small>{{ if $en }}Pumps, ferries and bike workshops.{{ else }}Pumpen, Fähren und Werkstätten.{{ end }}</small><span class="bif-quick-arrow" aria-hidden="true">→</span>
+      </a>{{- end }}
+      <a class="bif-quick-card" href="#community">
+        <svg class="bif-quick-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M17 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"/></svg>
+        <strong>{{ T "nav_community" }}</strong><small>{{ if $en }}Ride together.{{ else }}Gemeinsam draußen sein.{{ end }}</small><span class="bif-quick-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
