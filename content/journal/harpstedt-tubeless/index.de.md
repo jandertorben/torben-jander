@@ -47,6 +47,14 @@ Ein sauberer Antrieb und möglichst wenig Verschleiß sind das Ziel. Wie sich di
 
 Der erste Gesamteindruck nach beiden Veränderungen ist jedenfalls sehr positiv.
 
+## Was ich unterschätzt habe: kalte Füße.
+
+Mit Bib, Trikot, Windjacke und guten Handschuhen war ich für die Temperaturen gut ausgestattet. Nur an den Füßen fehlte der Kälteschutz. Normale Radschuhe und Socken waren auf dieser längeren Runde einfach zu wenig.
+
+Für die nächste Winterausfahrt gehören deshalb warme Überschuhe zur Ausrüstung. Auch bei trockenem Wetter.
+
+Im [Fahrradwetter](/wetter/) findest du jetzt eine ausführlichere Kleidungsempfehlung, die auch den Fußschutz berücksichtigt.
+
 ## Fazit
 
 Nicht immer muss es ein neues Fahrrad sein. Manchmal sind es die Veränderungen am bestehenden Setup, die einen spürbaren Unterschied machen.
