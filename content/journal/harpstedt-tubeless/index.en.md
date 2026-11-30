@@ -47,6 +47,14 @@ The aim is a clean drivetrain and less wear. The coming kilometres will show how
 
 My first overall impression of the two changes is very positive.
 
+## What I underestimated: cold feet.
+
+My bib tights, jersey, wind jacket and good gloves were right for the temperatures. My feet, however, lacked protection from the cold. Ordinary cycling shoes and socks simply weren't enough for this longer ride.
+
+Warm overshoes will be part of my kit for the next winter ride. Even in dry weather.
+
+The [cycling weather page](/en/wetter/) now offers more detailed clothing advice, including protection for your feet.
+
 ## Conclusion
 
 It doesn't always take a new bike. Sometimes changes to the existing setup make a noticeable difference.
