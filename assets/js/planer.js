@@ -183,14 +183,9 @@
       set('.pl-temp', s.tempMin === null ? '' : (s.tempMin === s.tempMax ? s.tempMin + ' °C' : fill(pc.tempRange, s.tempMin, s.tempMax)));
       set('.pl-feels', s.feelsMin !== null ? fill(pc.feelsMin, s.feelsMin) : '');
       // Anziehen
-      var wi = W.wearIndex(s.feelsMin);
-      set('.pl-wear', wi !== null ? wc.wear[wi] : '');
-      var extras = [];
-      if (s.wet) extras.push(wc.wearRain);
-      if (s.wet && s.feelsMin !== null && s.feelsMin <= 8) extras.push(wc.wearShoes);
-      if (lv >= 3 && wi !== null && wi >= 2) extras.push(wc.wearWind);
-      var ul = $('.pl-extras'); ul.textContent = '';
-      extras.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      var advice = W.clothingAdvice(wc, has(s.feelsMin) ? s.feelsMin : s.tempMin, s.wet, lv);
+      set('.pl-wear', advice.index !== null ? wc.wearShort[advice.index] : '');
+      W.renderClothing($('.pl-clothing-list'), $('.pl-extras'), $('.pl-clothing-note'), wc, advice);
       // Licht
       var light = '';
       if (s.sunsetInside) light = fill(pc.lightSunset, hm(day.sunset));
