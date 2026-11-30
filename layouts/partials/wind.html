@@ -43,6 +43,15 @@
   "lightBefore" (T "wx_light_before")
   "lightAfter" (T "wx_light_after")
   "lightMorning" (T "wx_light_morning")
+  "windCompare" (dict
+    "halves" (cond (eq $p.Site.Language.Lang "en") (slice "First half" "Second half") (slice "Erste Streckenhälfte" "Zweite Streckenhälfte"))
+    "types" (cond (eq $p.Site.Language.Lang "en") (slice "Headwind" "Crosswind" "Tailwind") (slice "Gegenwind" "Seitenwind" "Rückenwind"))
+    "note" (cond (eq $p.Site.Language.Lang "en") "Estimate for the visible GPX track in its recorded direction, assuming constant wind in Bremen. Shelter and missing track sections are not included." "Schätzung für die sichtbare GPX-Spur in aufgezeichneter Richtung bei konstantem Wind in Bremen. Windschutz und gekürzte Abschnitte fehlen.")
+    "tail" (cond (eq $p.Site.Language.Lang "en") "The wind component in the second half is favourable on average." "In der zweiten Streckenhälfte ist die Windkomponente im Mittel günstig.")
+    "head" (cond (eq $p.Site.Language.Lang "en") "Best of the available routes, but expect headwind in the second half." "Passt relativ am besten – dennoch Gegenwind in der zweiten Hälfte einplanen.")
+    "mixed" (cond (eq $p.Site.Language.Lang "en") "Mixed wind directions in the second half." "Wechselnde Windrichtungen in der zweiten Streckenhälfte.")
+    "strong" (cond (eq $p.Site.Language.Lang "en") "Strong wind: no route recommendation. Check official warnings and local conditions." "Starker Wind: keine Tourenempfehlung. Prüfe amtliche Warnungen und die Bedingungen vor Ort.")
+    "alternatives" (cond (eq $p.Site.Language.Lang "en") "Alternatives:" "Alternativen:"))
   "tours" $tours
   "dayToday" (T "pl_today")
   "dayTomorrow" (T "pl_tomorrow")
