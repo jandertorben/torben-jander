@@ -7,6 +7,9 @@
     var options = filter.querySelector('[data-journal-options]');
     var count = filter.querySelector('[data-journal-count]');
     var more = host.querySelector('[data-journal-more]');
+    var featuredList = host.querySelector('[data-journal-featured] .jg');
+    var gridList = host.querySelector('[data-journal-grid] .jg');
+    var rest = host.querySelector('[data-journal-rest]');
     var active = '', expanded = false;
     var labels = new Map();
     cards.forEach(function (item) {
@@ -23,12 +26,14 @@
         item.hidden = !show;
         item.classList.toggle('jg-featured', show && item === visible[0]);
         if (show) item.classList.add('in');
+        (show && item === visible[0] ? featuredList : gridList).appendChild(item);
       });
       options.querySelectorAll('button').forEach(function (button) {
         button.setAttribute('aria-pressed',String(button.dataset.category === active));
       });
       count.textContent = filter.dataset.count.replace('%s',String(visible.length)).replace('%s',String(matches.length));
       more.hidden = active !== '' || expanded || matches.length <= 6;
+      rest.hidden = visible.length < 2;
     }
     function add(label,key) {
       var b = document.createElement('button');
