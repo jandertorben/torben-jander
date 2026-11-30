@@ -6,7 +6,7 @@
 {{- $lead := .Title }}
 {{- with .Params.seo_title }}{{ $lead = . }}{{ end }}
 {{- if and .IsPage (eq .Section "touren") }}{{ $lead = printf "%s – %s" .Title (T "seo_tour_suffix") }}{{ end }}
-{{- $title := $absender }}{{ if .IsHome }}{{ with .Params.seo_title }}{{ $title = printf "%s – %s" $absender . }}{{ end }}{{ else }}{{ $title = printf "%s – %s" $lead $absender }}{{ end }}
+{{- $title := printf "%s – %s" $lead .Site.Params.marke }}
 <title>{{ $title }}</title>
 {{- $desc := .Site.Params.description }}{{ with .Description }}{{ $desc = . }}{{ end }}
 {{- /* Touren und Journal-Beiträge: eigene Zusammenfassung statt der allgemeinen Seitenbeschreibung */ -}}
@@ -17,14 +17,14 @@
 {{- end }}
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ .Site.Params.name }}">
-<meta name="robots" content="{{ if or .IsHome (eq .Section "touren") (and (eq .Section "journal") (or .IsPage .RegularPages)) }}index, follow{{ else }}noindex, follow{{ end }}">
+<meta name="robots" content="{{ if or .IsHome (eq .Section "touren") (and (eq .Section "journal") (or .IsPage .RegularPages)) (and .IsPage (in (slice "wetter" "unterwegs" "ausruestung") .Layout)) }}index, follow{{ else }}noindex, follow{{ end }}">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1A1A18">
 <link rel="canonical" href="{{ .Permalink }}">
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
 {{- end }}
-{{- if .IsTranslated }}<link rel="alternate" hreflang="x-default" href="{{ site.Sites.Default.Home.Permalink }}">{{ end }}
+{{- if .IsTranslated }}{{ range .AllTranslations }}{{ if eq .Language.Lang "de" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}{{ end }}{{ end }}
 <meta property="og:site_name" content="{{ .Site.Params.marke }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">

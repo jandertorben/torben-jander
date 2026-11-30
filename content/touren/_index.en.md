@@ -1,5 +1,5 @@
 ---
 title: "Rides to follow"
-seo_title: "Gravel rides around Bremen with GPX"
-description: "Gravel rides around Bremen as GPX files. With route, numbers and a short description."
+seo_title: "Gravel rides in Bremen with GPX downloads"
+description: "Gravel routes around Bremen with route descriptions, distance, elevation and GPX files. Ridden and planned routes are clearly distinguished."
 ---
