@@ -1,7 +1,7 @@
 ---
 title: "Unterwegs"
-seo_title: "Fahrrad-Reparaturstationen, Weserfähren und Werkstätten in Bremen"
-description: "Für die Radrunde in Bremen: 31 öffentliche Reparaturstationen mit Pumpe und Werkzeug (Suche nach Ort oder PLZ), Weserfähren mit Status für heute und kleine Fahrradwerkstätten."
+seo_title: "Fahrrad-Reparaturstationen & Weserfähren in Bremen"
+description: "Finde öffentliche Fahrrad-Reparaturstationen mit Pumpe und Werkzeug nach Ort oder PLZ, Weserfähren und kleine Fahrradwerkstätten in Bremen."
 layout: "unterwegs"
 url: "/unterwegs/"
 ---
