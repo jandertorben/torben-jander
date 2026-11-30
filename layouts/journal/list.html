@@ -15,27 +15,45 @@
   </div>
 </section>
 
-<section class="sec journal-sec journal-dark" aria-label="{{ T "journal_eyebrow" }}">
-  <div class="hero-topo jg-topo" aria-hidden="true"></div>
-  <div class="wrap journal-magazine" data-journal-magazine>
-    {{- with $posts }}
-    {{- $en := eq site.Language.Lang "en" }}
-    {{- $n := 6 }}
-    <div class="journal-filter" data-journal-filter hidden data-all="{{ if $en }}All{{ else }}Alle{{ end }}" data-count="{{ if $en }}%s of %s articles{{ else }}%s von %s Beiträgen{{ end }}">
-      <p class="journal-filter-label" id="journal-filter-label">{{ if $en }}Browse by topic{{ else }}Nach Themen entdecken{{ end }}</p>
-      <div class="journal-filter-options" data-journal-options role="group" aria-labelledby="journal-filter-label"></div>
-      <p class="journal-count" role="status" data-journal-count></p>
+{{- $en := eq .Site.Language.Lang "en" }}
+{{- with $posts }}
+<div class="journal-magazine" data-journal-magazine>
+  <section class="sec sec-light journal-feature-section" aria-label="{{ if $en }}Featured article and topics{{ else }}Titelbeitrag und Themen{{ end }}">
+    <div class="wrap">
+      <div class="journal-filter" data-journal-filter hidden data-all="{{ if $en }}All{{ else }}Alle{{ end }}" data-count="{{ if $en }}%s of %s articles{{ else }}%s von %s Beiträgen{{ end }}">
+        <p class="journal-filter-label" id="journal-filter-label">{{ if $en }}Browse by topic{{ else }}Nach Themen entdecken{{ end }}</p>
+        <div class="journal-filter-options" data-journal-options role="group" aria-labelledby="journal-filter-label"></div>
+        <p class="journal-count" role="status" data-journal-count></p>
+      </div>
+      <div data-journal-featured>
+        {{- partial "journal-liste.html" (dict "pages" (first 1 .) "offset" 0) }}
+      </div>
     </div>
-    {{- partial "journal-liste.html" $posts }}
-    <button class="journal-show-all" data-journal-more type="button" hidden>{{ if $en }}Show all articles{{ else }}Alle Beiträge anzeigen{{ end }}</button>
-    {{- if gt (len $posts) $n }}
-    {{- with site.GetPage "/journal/archiv" }}
-    <p class="jl-more"><a class="btn btn-ghost" href="{{ .RelPermalink }}">{{ T "journal_archive_link" }} <span class="mono">({{ sub (len $posts) $n }})</span> →</a></p>
-    {{- end }}
-    {{- end }}
-    {{- else }}
-    <p class="lead">{{ T "journal_empty" }}</p>
-    {{- end }}
-  </div>
+  </section>
+  <section class="sec journal-rest-section" data-journal-rest aria-labelledby="journal-rest-h"{{ if lt (len .) 2 }} hidden{{ end }}>
+    <div class="wrap">
+      <h2 class="sec-h journal-rest-heading" id="journal-rest-h">{{ if $en }}More stories.{{ else }}Weitere Geschichten.{{ end }}</h2>
+      <div data-journal-grid>
+        {{- partial "journal-liste.html" (dict "pages" (after 1 .) "offset" 1) }}
+      </div>
+      <button class="journal-show-all" data-journal-more type="button" hidden>{{ if $en }}Show all articles{{ else }}Alle Beiträge anzeigen{{ end }}</button>
+    </div>
+  </section>
+  {{- if gt (len .) 6 }}
+  {{- with site.GetPage "/journal/archiv" }}
+  <section class="sec sec-light journal-archive-section" aria-labelledby="journal-archive-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="journal-archive-h">{{ if $en }}The archive.{{ else }}Das Archiv.{{ end }}</h2>
+      <p class="lead">{{ T "journal_archive_text" }}</p>
+      <p class="jl-more"><a class="btn btn-ghost" href="{{ .RelPermalink }}">{{ T "journal_archive_link" }} <span class="mono">({{ sub (len $posts) 6 }})</span> →</a></p>
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
+</div>
+{{- else }}
+<section class="sec sec-light journal-feature-section" aria-label="{{ T "journal_eyebrow" }}">
+  <div class="wrap"><p class="lead">{{ T "journal_empty" }}</p></div>
 </section>
+{{- end }}
 {{ end }}
