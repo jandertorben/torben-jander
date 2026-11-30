@@ -36,5 +36,9 @@
 <script src="{{ $mjs.RelPermalink }}" integrity="{{ $mjs.Data.Integrity }}" defer></script>
 {{- end }}
 {{- end }}
+{{- if eq .Section "journal" }}
+{{- $journalJS := resources.Get "js/journal-preview.js" | minify | fingerprint }}
+<script src="{{ $journalJS.RelPermalink }}" integrity="{{ $journalJS.Data.Integrity }}" defer></script>
+{{- end }}
 </body>
 </html>

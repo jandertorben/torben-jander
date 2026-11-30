@@ -79,3 +79,8 @@
 {{- $previewCSS := resources.Get "css/visitor-preview.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $previewCSS.RelPermalink }}" integrity="{{ $previewCSS.Data.Integrity }}">
 {{- end }}
+
+{{- if eq .Section "journal" }}
+{{- $journalCSS := resources.Get "css/journal-preview.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $journalCSS.RelPermalink }}" integrity="{{ $journalCSS.Data.Integrity }}">
+{{- end }}

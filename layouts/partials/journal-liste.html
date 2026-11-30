@@ -2,7 +2,7 @@
      wie ein Horizont. Erwartet eine Liste von Seiten. */ -}}
 <ol class="jg">
   {{- range $i, $p := . }}
-  <li class="jg-item reveal">
+  <li class="jg-item reveal" data-journal-category="{{ $p.Params.kategorie | default "" }}">
     <a class="jg-card" href="{{ $p.RelPermalink }}">
       {{- with partial "journal-cover.html" $p }}
       {{- $s := .Process "fill 720x540 Center webp q76" }}{{ $l := .Process "fill 1200x900 Center webp q76" }}

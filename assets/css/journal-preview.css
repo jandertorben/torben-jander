@@ -1,0 +1,23 @@
+/* Journal magazine preview, preserving original photos, typography and colours. */
+.journal-filter[hidden],.journal-magazine .jg-item[hidden],.journal-show-all[hidden],.journal-share[hidden],.journal-copy-fallback[hidden]{display:none!important}
+.journal-filter{display:grid;gap:.8rem;margin-bottom:1.75rem;position:relative}
+.journal-filter-label{font-family:var(--mono);font-size:.77rem;letter-spacing:.08em;text-transform:uppercase}
+.journal-filter-options{display:flex;flex-wrap:wrap;gap:.5rem}
+.journal-filter-options button,.journal-show-all{font:inherit;color:inherit;background:transparent;border:1px solid var(--border-subtle);border-radius:2px;min-height:44px;padding:.45rem .9rem;cursor:pointer}
+.journal-filter-options button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg-dark)}
+.journal-filter-options button:hover,.journal-show-all:hover{border-color:var(--accent)}
+.journal-count{font-size:.86rem;color:var(--ink-2)}
+.journal-show-all{display:block;margin:1.5rem auto 0}
+@media(min-width:761px){.journal-magazine .jg-featured{grid-column:1/-1}.journal-magazine .jg-featured .jg-card{aspect-ratio:2.1/1}.journal-magazine .jg-featured .jg-name{font-size:clamp(2rem,4vw,3.8rem)}}
+.journal-next{max-width:42rem;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border-subtle)}
+.journal-next h2{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.1rem);font-weight:500;line-height:1.2;margin-bottom:.75rem}
+.journal-next ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.journal-next li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--border-subtle);color:var(--text-on-light);text-decoration:none}
+.journal-next li a:hover{text-decoration:underline}
+.journal-next small{display:block;color:var(--accent-ink);font-family:var(--mono);font-size:.75rem}
+.journal-useful{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:1.5rem}
+.journal-useful a{color:var(--accent-ink)}
+.journal-share{margin-top:1.5rem;display:grid;gap:.5rem;justify-items:start}
+.journal-share button{font:inherit;padding:.45rem .9rem;min-height:44px;cursor:pointer;background:transparent;border:1px solid var(--accent-ink);color:var(--text-on-light)}
+.journal-share-status{font-size:.85rem}
+.journal-copy-fallback{max-width:100%;width:100%;font:inherit;padding:.45rem;border:1px solid var(--border-subtle)}
