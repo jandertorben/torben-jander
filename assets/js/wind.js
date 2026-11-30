@@ -143,6 +143,32 @@
     return 5;
   }
 
+  // Shared by current weather and the planner; cold feet do not require rain.
+  function clothingAdvice(cfg, feels, wet, windLevel) {
+    var wi = typeof feels === 'number' && isFinite(feels) ? wearIndex(feels) : null;
+    var parts = wi !== null ? cfg.wearParts[wi] : [];
+    var extras = [];
+    if (wet) { extras.push(cfg.wearRain); extras.push(cfg.wearWetFeet); }
+    if (windLevel >= 3 && wi !== null && wi >= 2 && wi <= 4) extras.push(cfg.wearWind);
+    return { index: wi, parts: parts, extras: extras, note: wi === null ? '' : cfg.wearNote + (wi <= 1 ? ' ' + cfg.wearColdNote : '') };
+  }
+
+  function renderClothing(list, extraList, note, cfg, advice) {
+    if (list) {
+      list.textContent = '';
+      advice.parts.forEach(function (value, i) {
+        var row = document.createElement('li'), label = document.createElement('strong'), detail = document.createElement('span');
+        label.textContent = cfg.wearLabels[i]; detail.textContent = value;
+        row.appendChild(label); row.appendChild(detail); list.appendChild(row);
+      });
+    }
+    if (extraList) {
+      extraList.textContent = '';
+      advice.extras.forEach(function (value) { var li = document.createElement('li'); li.textContent = value; extraList.appendChild(li); });
+    }
+    if (note) note.textContent = advice.note;
+  }
+
   // Licht: vor oder nach Sonnenuntergang? Zeiten als 'YYYY-MM-DDTHH:MM' (Ortszeit Bremen).
   function lightState(nowIso, days) {
     var d0 = (days || [])[0], d1 = (days || [])[1];
@@ -170,7 +196,7 @@
   }
 
   var api = { daySummary: daySummary, level: level, dirIndex: dirIndex, parsePath: parsePath, outBearing: outBearing, windFit: windFit,
-              rankTours: rankTours, routeWind: routeWind, rankRouteWind: rankRouteWind, calmest: calmest, isWet: isWet, rainState: rainState, wearIndex: wearIndex, lightState: lightState };
+              rankTours: rankTours, routeWind: routeWind, rankRouteWind: rankRouteWind, calmest: calmest, isWet: isWet, rainState: rainState, wearIndex: wearIndex, clothingAdvice: clothingAdvice, renderClothing: renderClothing, lightState: lightState };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   global.TJWind = api;   // für planer.js
 
@@ -335,12 +361,13 @@
     }
 
     var hours = (w.hours || []).slice(0, 12);
-    var wi = wearIndex(has(w.feels) ? w.feels : w.temp);
     var wet = rainSoon(w);
+    var advice = clothingAdvice(cfg, has(w.feels) ? w.feels : w.temp, wet, lv);
+    var wi = advice.index;
 
     // Startseite: eine Zeile Regen, eine Zeile Kleidung
     set('.wb-rain', rainText(w));
-    if (wi !== null) set('.wb-wear', cfg.wearShort[wi] + (wet ? ' ' + cfg.wearRain : ''));
+    set('.wb-wear', (wi !== null ? cfg.wearShort[wi] + (wi <= 2 ? ' ' + cfg.wearFeetShort[wi] : '') : '') + (wet ? ' ' + cfg.wearRain : ''));
 
     // Wind: die nächsten 12 Stunden
     var bars = $('.wh-bars');
@@ -366,14 +393,9 @@
     }
 
     // Anziehen
-    if ($('.wx-wear') && wi !== null) {
-      set('.wx-wear', cfg.wear[wi]);
-      var ul = $('.wx-extras'); ul.textContent = '';
-      var extras = [];
-      if (wet) extras.push(cfg.wearRain);
-      if (wet && has(w.feels) && w.feels <= 8) extras.push(cfg.wearShoes);
-      if (lv >= 3 && wi >= 2) extras.push(cfg.wearWind);
-      extras.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    if ($('.wx-wear')) {
+      set('.wx-wear', wi !== null ? cfg.wearShort[wi] : '');
+      renderClothing($('.wx-clothing-list'), $('.wx-extras'), $('.wx-clothing-note'), cfg, advice);
     }
 
     // Regen
