@@ -50,29 +50,34 @@
     });
     filter.hidden = false; render();
   }
-  var share = document.querySelector('[data-journal-share]');
-  if (!share) return;
-  var button = share.querySelector('button');
-  var status = share.querySelector('[role="status"]');
-  var field = share.querySelector('input');
-  var url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
-  function fallback() {
-    field.value = url;field.hidden = false;field.focus();field.select();
-    status.textContent = share.dataset.manual;
-  }
-  async function copy() {
-    try {
-      if (!navigator.clipboard || !navigator.clipboard.writeText) return fallback();
-      await navigator.clipboard.writeText(url);
-      status.textContent = share.dataset.copied;
-    } catch (e) { fallback(); }
-  }
-  button.addEventListener('click',async function () {
-    if (navigator.share) {
-      try { await navigator.share({title:document.title,url:url});return; }
-      catch(e){if(e.name==='AbortError')return;}
+  document.querySelectorAll('[data-journal-share]').forEach(function (share) {
+    var button = share.querySelector('button');
+    var status = share.querySelector('[role="status"]');
+    var field = share.querySelector('input');
+    var url = share.dataset.url;
+    var title = share.dataset.title;
+    if (!button || !status || !field || !url) return;
+    function message(text) { status.textContent = text; status.hidden = !text; }
+    function fallback() {
+      field.value = url; field.hidden = false; field.focus(); field.select();
+      message(share.dataset.manual);
     }
-    await copy();
+    async function copy() {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return fallback();
+        await navigator.clipboard.writeText(url);
+        field.hidden = true;
+        message(share.dataset.copied);
+      } catch (e) { fallback(); }
+    }
+    button.addEventListener('click', async function () {
+      message(''); field.hidden = true;
+      if (navigator.share) {
+        try { await navigator.share({title:title,url:url}); return; }
+        catch(e) { if(e.name === 'AbortError') return; }
+      }
+      await copy();
+    });
+    share.hidden = false;
   });
-  share.hidden = false;
 })();
