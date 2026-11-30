@@ -13,6 +13,7 @@
     <p class="eyebrow"><span>{{ with .Params.kategorie }}{{ . }} · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_long" .Date }}</time></span></p>
     <h1 id="post-h" class="hero-h">{{ .Title }}</h1>
     {{- with .Params.summary }}<p class="hero-text">{{ . }}</p>{{ end }}
+    {{ partial "journal-share.html" (dict "page" . "placement" "hero") }}
   </div>
 </section>
 
@@ -56,11 +57,7 @@
         {{- with site.GetPage "/ausruestung" }}<a href="{{ .RelPermalink }}">{{ T "nav_gear" }} →</a>{{ end }}
         {{- with site.GetPage "/wetter" }}<a href="{{ .RelPermalink }}">{{ T "nav_weather" }} →</a>{{ end }}
       </nav>
-      <div class="journal-share" data-journal-share hidden data-manual="{{ if $en }}Copy the selected link.{{ else }}Kopiere den ausgewählten Link.{{ end }}" data-copied="{{ if $en }}Link copied.{{ else }}Link kopiert.{{ end }}">
-        <button type="button">{{ if $en }}Share article{{ else }}Beitrag teilen{{ end }}</button>
-        <input class="journal-copy-fallback" type="text" readonly hidden aria-label="{{ if $en }}Article link{{ else }}Beitragslink{{ end }}">
-        <p class="journal-share-status" role="status"></p>
-      </div>
+      {{ partial "journal-share.html" (dict "page" . "placement" "footer") }}
     </aside>
     <nav class="tour-pager" aria-label="{{ T "journal_eyebrow" }}">
       {{- with .PrevInSection }}<a class="tp-prev" href="{{ .RelPermalink }}"><small>{{ T "journal_older" }}</small>← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
