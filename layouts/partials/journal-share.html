@@ -1,0 +1,11 @@
+{{- /* Each instance shares the article's canonical URL, not the current overview. */ -}}
+{{- $p := .page -}}
+{{- $en := eq $p.Site.Language.Lang "en" -}}
+<div class="journal-share journal-share--{{ .placement }}" data-journal-share hidden data-url="{{ $p.Permalink }}" data-title="{{ $p.Title }}" data-manual="{{ if $en }}Copy the selected link.{{ else }}Kopiere den ausgewählten Link.{{ end }}" data-copied="{{ if $en }}Link copied.{{ else }}Link kopiert.{{ end }}">
+  <button type="button" aria-label="{{ if $en }}Share article{{ else }}Beitrag teilen{{ end }}: {{ $p.Title }}">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg>
+    <span>{{ if eq .placement "card" }}{{ if $en }}Share{{ else }}Teilen{{ end }}{{ else }}{{ if $en }}Share article{{ else }}Beitrag teilen{{ end }}{{ end }}</span>
+  </button>
+  <input class="journal-copy-fallback" type="text" readonly hidden aria-label="{{ if $en }}Article link{{ else }}Beitragslink{{ end }}">
+  <p class="journal-share-status" role="status" hidden></p>
+</div>
