@@ -31,6 +31,37 @@
       <dl>{{ range . }}<div><dt>{{ .k }}</dt><dd>{{ .v }}</dd></div>{{ end }}</dl>
     </aside>
     {{- end }}
+    {{- $en := eq .Site.Language.Lang "en" }}
+    {{- $related := slice }}
+    {{- with site.GetPage "/journal" }}
+      {{- range .RegularPages.ByDate.Reverse }}
+        {{- if and (ne .RelPermalink $.RelPermalink) $.Params.kategorie (eq .Params.kategorie $.Params.kategorie) }}
+          {{- $related = $related | append . }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    <aside class="journal-next" aria-labelledby="journal-next-h">
+      {{- with $related }}
+      <h2 id="journal-next-h">{{ if $en }}More on this topic{{ else }}Mehr zum Thema{{ end }}</h2>
+      <ul>
+        {{- range first 3 . }}
+        <li><a href="{{ .RelPermalink }}"><small>{{ .Params.kategorie }} · {{ printf (T "journal_minutes") .ReadingTime }}</small>{{ .Title }} →</a></li>
+        {{- end }}
+      </ul>
+      {{- else }}
+      <h2 id="journal-next-h">{{ if $en }}Keep exploring{{ else }}Weiter entdecken{{ end }}</h2>
+      {{- end }}
+      <nav class="journal-useful" aria-label="{{ if $en }}Useful pages{{ else }}Passende Bereiche{{ end }}">
+        {{- with site.GetPage "/touren" }}<a href="{{ .RelPermalink }}">{{ T "nav_tours" }} →</a>{{ end }}
+        {{- with site.GetPage "/ausruestung" }}<a href="{{ .RelPermalink }}">{{ T "nav_gear" }} →</a>{{ end }}
+        {{- with site.GetPage "/wetter" }}<a href="{{ .RelPermalink }}">{{ T "nav_weather" }} →</a>{{ end }}
+      </nav>
+      <div class="journal-share" data-journal-share hidden data-manual="{{ if $en }}Copy the selected link.{{ else }}Kopiere den ausgewählten Link.{{ end }}" data-copied="{{ if $en }}Link copied.{{ else }}Link kopiert.{{ end }}">
+        <button type="button">{{ if $en }}Share article{{ else }}Beitrag teilen{{ end }}</button>
+        <input class="journal-copy-fallback" type="text" readonly hidden aria-label="{{ if $en }}Article link{{ else }}Beitragslink{{ end }}">
+        <p class="journal-share-status" role="status"></p>
+      </div>
+    </aside>
     <nav class="tour-pager" aria-label="{{ T "journal_eyebrow" }}">
       {{- with .PrevInSection }}<a class="tp-prev" href="{{ .RelPermalink }}"><small>{{ T "journal_older" }}</small>← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
       <a class="tp-all" href="{{ with .Parent }}{{ .RelPermalink }}{{ end }}">{{ T "journal_all_posts" }}</a>
