@@ -1,0 +1,22 @@
+/* Reversible visitor navigation and tour filtering. Existing logo and design tokens unchanged. */
+.bif-quick{padding:clamp(2rem,4vw,3.8rem) 0;background:var(--bg-dark);color:var(--text-on-dark)}
+.bif-quick h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.12;margin-bottom:.4rem}
+.bif-quick-intro{opacity:.82;margin-bottom:1.5rem}
+.bif-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media(min-width:850px){.bif-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bif-quick-card{display:flex;flex-direction:column;min-width:0;gap:.45rem;padding:clamp(.85rem,2vw,1.4rem);border:1px solid var(--border-subtle);text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
+.bif-quick-card:hover,.bif-quick-card:focus-visible{border-color:var(--accent);background:rgba(184,146,79,.09)}
+.bif-quick-card strong{font-family:var(--display);font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.1}
+.bif-quick-card small{font-size:.9rem;line-height:1.35;opacity:.82}
+.bif-quick-icon{width:24px;height:24px;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bif-quick-arrow{color:var(--accent);margin-top:auto}
+.bif-filters{margin-bottom:2.5rem;padding:1.25rem 0;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
+.bif-filters[hidden],.tour-list .tl-item[hidden],.bif-no-results[hidden]{display:none!important}
+.bif-filters h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1rem}
+.bif-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
+.bif-filter-grid label{display:grid;gap:.35rem;font-weight:600;min-width:0}
+.bif-filter-grid select{width:100%;font:inherit;min-height:44px;background:var(--bg-light);color:var(--text-on-light);border:1px solid rgba(30,29,26,.35);border-radius:2px;padding:.5rem}
+.bif-filter-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.bif-reset{font:inherit;color:inherit;background:transparent;border:1px solid rgba(30,29,26,.35);padding:.45rem .8rem;cursor:pointer;min-height:44px}
+.bif-no-results{padding:1.5rem 0}
+@media(prefers-reduced-motion:reduce){.bif-quick-card{transition:none}}
