@@ -275,7 +275,45 @@
   }
   function rainSoon(w) { var r = rainState(w.rain, w.hours); return r.kind !== 'dry'; }
 
+  // Open-Meteo returns local Berlin time without an offset. Compare wall-clock
+  // timestamps in that same zone; never interpret them as the visitor's time zone.
+  function weatherAgeMinutes(iso, now) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(iso || '');
+    if (!m) return null;
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Berlin',
+        year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit',
+        minute:'2-digit', second:'2-digit', hourCycle:'h23'}).formatToParts(new Date(now));
+      var p = {}; parts.forEach(function (x) { p[x.type] = x.value; });
+      var current = Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);
+      var model = Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6] || 0));
+      var age = (current-model)/60000;
+      return age < -5 || !isFinite(age) ? null : Math.max(0,age);
+    } catch (e) { return null; }
+  }
+
+  var lastWeather = null, updateFailed = false;
+  function refreshFreshness() {
+    var f = cfg.freshness;
+    if (!f) return;
+    var iso = lastWeather && lastWeather.time;
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(iso || '');
+    var stamp = m ? (document.documentElement.lang === 'en' ?
+      m[1]+'-'+m[2]+'-'+m[3]+' '+m[4] : m[3]+'.'+m[2]+'.'+m[1]+', '+m[4]) : null;
+    var age = weatherAgeMinutes(iso,Date.now());
+    var stale = age === null || age > 30;
+    set('.wind-fresh-time', stamp ? fill(f.modelTime,stamp) : f.unknown);
+    set('.wind-fresh-interval', f.interval);
+    var warning = $('.wind-fresh-warning');
+    var msg = !lastWeather ? f.unavailable : (updateFailed ? f.failed : '') +
+      (stale ? (updateFailed ? ' ' : '') + f.stale : '');
+    if (warning) { warning.textContent = msg; warning.hidden = !msg; }
+    var tip = $('.wind-tip');
+    if (tip && (stale || updateFailed)) tip.hidden = true;
+  }
+
   function render(w) {
+    lastWeather = w; updateFailed = false; sec.classList.remove('wind-unavailable');
     var lv = level(w.speed, w.gusts);
     sec.dataset.level = lv;
     set('.wind-say', cfg.levels[lv - 1]);
@@ -402,6 +440,7 @@
     }
 
     set('.wind-stand', fill(cfg.stand, timeOf(w.time)));
+    refreshFreshness();
     sec.hidden = false;
     startAnim(w);
   }
@@ -581,10 +620,22 @@
     last = Date.now();
     fetch('/api/wind', { headers: { Accept: 'application/json' }, cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (w) { if (w && typeof w.speed === 'number' && typeof w.dir === 'number') render(w); })
-      .catch(function () { /* kein Wetter, kein Abschnitt; bei späterem Erfolg erscheint er */ });
+      .then(function (w) {
+        if (w && typeof w.speed === 'number' && typeof w.dir === 'number') render(w);
+        else throw new Error('weather unavailable');
+      })
+      .catch(function () {
+        updateFailed = true;
+        if (!lastWeather && cfg.freshness) {
+          sec.classList.add('wind-unavailable');
+          set('.wind-say', cfg.freshness.unavailable);
+          sec.hidden = false;
+        }
+        refreshFreshness();
+      });
   }
   load();
+  setInterval(refreshFreshness, 60 * 1000);
   if ($('.wb-days')) {
     fetch('/api/forecast', { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -594,6 +645,6 @@
   // Bleibt die Seite offen, alle 10 Minuten nachladen. Kommt man in den Tab zurück, sofort, wenn es älter ist.
   setInterval(function () { if (!document.hidden) load(); }, 10 * 60 * 1000);
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && Date.now() - last > 10 * 60 * 1000) load();
+    if (!document.hidden) { refreshFreshness(); if (Date.now() - last > 10 * 60 * 1000) load(); }
   });
 })(typeof window !== 'undefined' ? window : this);
