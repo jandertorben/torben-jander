@@ -1815,3 +1815,11 @@ html,body,.footer,.sec-alt,.sec-run{background:var(--bg-dark)}
 .wind-fresh-warning{margin-top:.55rem;border-left:3px solid var(--accent);padding-left:.7rem;font-weight:600}
 .wind .wind-tip[hidden],.wind-fresh-warning[hidden]{display:none!important}
 .wind-unavailable .wind-grid,.wind-unavailable .wind-tip,.wind-unavailable .wx-grid,.wind-unavailable .wind-anim,.wind-unavailable .wind-src,.wind-unavailable .wind-fresh-time{display:none!important}
+
+/* Clothing checklist: existing site colours, readable on small screens. */
+.wx-clothing-list{list-style:none;padding:0;margin:.9rem 0;display:grid;gap:0}
+.wx-clothing-list li{display:grid;grid-template-columns:minmax(5.5rem,28%) minmax(0,1fr);gap:.65rem;align-items:baseline;padding:.55rem 0;border-bottom:1px solid var(--border-subtle);font-size:.95rem;line-height:1.45}
+.wx-clothing-list strong{font-weight:600;color:inherit}
+.wx-clothing-list span{overflow-wrap:anywhere}
+.wx-clothing-note{font-size:.84rem;line-height:1.5;color:inherit;opacity:.85;margin-top:.85rem}
+.wx-clothing-note:empty,.wx-clothing-list:empty{display:none}
