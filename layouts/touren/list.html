@@ -20,10 +20,44 @@
 <section class="sec sec-light tours-sec" aria-label="{{ T "tours_eyebrow" }}">
   <div class="wrap">
     {{- with $tours }}
-    <ul class="tour-list">
+    {{- $en := eq $.Site.Language.Lang "en" }}
+    <form class="bif-filters" data-bif-filters hidden aria-labelledby="bif-filter-title">
+      <h2 id="bif-filter-title">{{ if $en }}Find your next ride.{{ else }}Finde deine nächste Runde.{{ end }}</h2>
+      <div class="bif-filter-grid">
+        <label>{{ if $en }}Distance{{ else }}Distanz{{ end }}
+          <select name="distance">
+            <option value="all">{{ if $en }}All distances{{ else }}Alle Distanzen{{ end }}</option>
+            <option value="short">{{ if $en }}Under 30 km{{ else }}Unter 30 km{{ end }}</option>
+            <option value="medium">30 – &lt;60 km</option>
+            <option value="long">60 – 100 km</option>
+            <option value="ultra">{{ if $en }}Over 100 km{{ else }}Über 100 km{{ end }}</option>
+          </select>
+        </label>
+        <label>{{ if $en }}Status{{ else }}Status{{ end }}
+          <select name="status">
+            <option value="all">{{ if $en }}All routes{{ else }}Alle Routen{{ end }}</option>
+            <option value="ridden">{{ if $en }}Ridden{{ else }}Selbst gefahren{{ end }}</option>
+            <option value="planned">{{ if $en }}Planned{{ else }}Geplant{{ end }}</option>
+          </select>
+        </label>
+        <label>{{ if $en }}Sort by{{ else }}Sortieren nach{{ end }}
+          <select name="order">
+            <option value="new">{{ if $en }}Newest first{{ else }}Neueste zuerst{{ end }}</option>
+            <option value="short">{{ if $en }}Shortest first{{ else }}Kürzeste zuerst{{ end }}</option>
+            <option value="long">{{ if $en }}Longest first{{ else }}Längste zuerst{{ end }}</option>
+            <option value="flat">{{ if $en }}Least climbing{{ else }}Wenigste Höhenmeter{{ end }}</option>
+          </select>
+        </label>
+      </div>
+      <div class="bif-filter-foot">
+        <span role="status" aria-live="polite"><strong data-bif-count></strong> {{ if $en }}routes{{ else }}Touren{{ end }}</span>
+        <button class="bif-reset" type="reset">{{ if $en }}Reset filters{{ else }}Filter zurücksetzen{{ end }}</button>
+      </div>
+    </form>
+    <ul class="tour-list" data-bif-tour-list>
       {{- range $i, $p := . }}
       {{- $t := $p.Params.tour }}
-      <li class="tl-item{{ if eq $i 0 }} tl-first{{ end }}{{ if $t.planned }} tl-planned{{ end }} reveal">
+      <li class="tl-item{{ if eq $i 0 }} tl-first{{ end }}{{ if $t.planned }} tl-planned{{ end }} reveal" data-km="{{ $t.km }}" data-hm="{{ $t.elevation }}" data-status="{{ if $t.planned }}planned{{ else }}ridden{{ end }}">
         <a class="tl-card" href="{{ $p.RelPermalink }}">
           <div class="tl-thumb">
             {{- $img := "" }}
@@ -45,6 +79,9 @@
       </li>
       {{- end }}
     </ul>
+    <p class="bif-no-results" data-bif-empty hidden>{{ if $en }}No routes match these filters.{{ else }}Keine Tour passt zu diesen Filtern.{{ end }}</p>
+    {{- $filterJS := resources.Get "js/tour-filters.js" | minify | fingerprint }}
+    <script src="{{ $filterJS.RelPermalink }}" integrity="{{ $filterJS.Data.Integrity }}" defer></script>
     {{- else }}
     <p class="lead">{{ T "tours_empty" }}</p>
     {{- end }}
