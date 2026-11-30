@@ -17,11 +17,17 @@
 
 <section class="sec journal-sec journal-dark" aria-label="{{ T "journal_eyebrow" }}">
   <div class="hero-topo jg-topo" aria-hidden="true"></div>
-  <div class="wrap">
+  <div class="wrap journal-magazine" data-journal-magazine>
     {{- with $posts }}
-    {{- /* Hier nur die neuesten Beiträge, alles Ältere steht im Archiv (/journal/archiv/) */ -}}
+    {{- $en := eq site.Language.Lang "en" }}
     {{- $n := 6 }}
-    {{- partial "journal-liste.html" (first $n $posts) }}
+    <div class="journal-filter" data-journal-filter hidden data-all="{{ if $en }}All{{ else }}Alle{{ end }}" data-count="{{ if $en }}%s of %s articles{{ else }}%s von %s Beiträgen{{ end }}">
+      <p class="journal-filter-label" id="journal-filter-label">{{ if $en }}Browse by topic{{ else }}Nach Themen entdecken{{ end }}</p>
+      <div class="journal-filter-options" data-journal-options role="group" aria-labelledby="journal-filter-label"></div>
+      <p class="journal-count" role="status" data-journal-count></p>
+    </div>
+    {{- partial "journal-liste.html" $posts }}
+    <button class="journal-show-all" data-journal-more type="button" hidden>{{ if $en }}Show all articles{{ else }}Alle Beiträge anzeigen{{ end }}</button>
     {{- if gt (len $posts) $n }}
     {{- with site.GetPage "/journal/archiv" }}
     <p class="jl-more"><a class="btn btn-ghost" href="{{ .RelPermalink }}">{{ T "journal_archive_link" }} <span class="mono">({{ sub (len $posts) $n }})</span> →</a></p>
