@@ -5,10 +5,10 @@ kategorie: "Gear"
 summary: "To Harpstedt and back. The first longer ride on the Storck GRIX.2 Pro after converting to tubeless and waxing the chain."
 seo_title: "Storck GRIX.2 Pro: tubeless experience on a gravel ride to Harpstedt"
 description: "My first longer gravel ride to Harpstedt on the Storck GRIX.2 Pro after converting to tubeless and waxing the chain. Personal experience and ride data."
-header: "header.jpg"
+header: "cockpit.jpg"
 header_layout: "banner"
 cover: "cover.jpg"
-cover_alt: "Storck GRIX.2 in the pine forest during the Harpstedt ride"
+cover_alt: "Copper-coloured Storck GRIX.2 Pro at the edge of a field during the Harpstedt ride"
 fakten_titel: "The ride in numbers · 29 November 2026"
 fakten:
   - {k: "Outward ride", v: "29.5 km"}
@@ -28,6 +28,8 @@ My first longer ride on the Storck GRIX.2 Pro after converting to tubeless and w
 The route to Harpstedt was planned. I had forgotten about the way back, though. So one ride became two separate activities on Strava.
 
 29.5 kilometres out. 25.3 kilometres back. Nearly 55 kilometres through the north German flatlands, on tarmac, field tracks and forest paths.
+
+![Narrow leaf-covered forest path between tall pine trees](waldweg.jpg "Forest tracks on the way to Harpstedt")
 
 ## Tubeless. A noticeable difference.
 

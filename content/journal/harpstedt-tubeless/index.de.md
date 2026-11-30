@@ -5,10 +5,10 @@ kategorie: "Ausrüstung"
 summary: "Nach Harpstedt und zurück. Die erste längere Runde mit dem Storck GRIX.2 Pro nach dem Tubeless-Umbau und dem Wachsen der Kette."
 seo_title: "Storck GRIX.2 Pro: Tubeless-Erfahrungen auf der Tour nach Harpstedt"
 description: "Erste längere Graveltour nach Harpstedt mit Tubeless-Reifen und gewachster Kette am Storck GRIX.2 Pro. Persönliche Erfahrungen und Streckendaten."
-header: "header.jpg"
+header: "cockpit.jpg"
 header_layout: "banner"
 cover: "cover.jpg"
-cover_alt: "Storck GRIX.2 im Kiefernwald auf der Harpstedt-Tour"
+cover_alt: "Kupferfarbenes Storck GRIX.2 Pro am Rand eines Feldes auf der Harpstedt-Tour"
 fakten_titel: "Die Tour in Zahlen · 29. November 2026"
 fakten:
   - {k: "Hinweg", v: "29,5 km"}
@@ -28,6 +28,8 @@ Die erste längere Ausfahrt mit meinem Storck GRIX.2 Pro nach dem Tubeless-Umbau
 Die Strecke nach Harpstedt war geplant. Den Rückweg hatte ich allerdings vergessen. So wurden aus einer Ausfahrt zwei separate Aktivitäten auf Strava.
 
 29,5 Kilometer hin. 25,3 Kilometer zurück. Zusammen knapp 55 Kilometer durch das norddeutsche Flachland, über Asphalt, Feld- und Waldwege.
+
+![Schmaler, laubbedeckter Waldweg zwischen hohen Kiefern](waldweg.jpg "Waldwege auf dem Weg nach Harpstedt")
 
 ## Tubeless. Ein spürbarer Unterschied.
 
