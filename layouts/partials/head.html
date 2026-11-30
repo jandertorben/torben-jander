@@ -74,3 +74,8 @@
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 {{- /* CSS als eigene Datei: wird einmal geladen und danach für alle Seiten aus dem Cache genommen */}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{- if or .IsHome (and .IsSection (eq .Section "touren")) }}
+{{- $previewCSS := resources.Get "css/visitor-preview.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $previewCSS.RelPermalink }}" integrity="{{ $previewCSS.Data.Integrity }}">
+{{- end }}
