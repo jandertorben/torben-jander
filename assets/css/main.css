@@ -1808,3 +1808,10 @@ html,body,.footer,.sec-alt,.sec-run{background:var(--bg-dark)}
 .wind-route-metrics{display:grid;gap:.35rem;border-top:1px solid currentColor;padding-top:.7rem;margin-top:.3rem;font-size:.95rem;line-height:1.45}
 .wind-route-metrics .tip-meta{font-size:.8rem;margin-top:.3rem}
 .wind-route-metrics small{font-size:.78rem;line-height:1.45;opacity:.8;margin-top:.35rem;max-width:65ch}
+
+/* Weather freshness displayed directly under the heading on home and weather pages. */
+.wind-freshness{margin:.65rem 0 1.5rem;font-size:.86rem;line-height:1.55;position:relative}
+.wind-fresh-time{font-weight:600}.wind-fresh-interval{opacity:.82}
+.wind-fresh-warning{margin-top:.55rem;border-left:3px solid var(--accent);padding-left:.7rem;font-weight:600}
+.wind .wind-tip[hidden],.wind-fresh-warning[hidden]{display:none!important}
+.wind-unavailable .wind-grid,.wind-unavailable .wind-tip,.wind-unavailable .wx-grid,.wind-unavailable .wind-anim,.wind-unavailable .wind-src,.wind-unavailable .wind-fresh-time{display:none!important}
