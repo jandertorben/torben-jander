@@ -16,11 +16,9 @@ Nicht alles, was an einem Fahrrad funktioniert, muss ich automatisch auf das and
 
 ## Das Storck bekommt Wachs.
 
-Auf meinem Storck Grix.2 Pro fahre ich bereits eine gewachste Kette. Bei meiner Tour nach Harpstedt konnte ich erste Erfahrungen mit dem neuen Setup sammeln.
+Auf meinem Storck Grix.2 Pro fahre ich bereits eine gewachste Kette. Bei meiner Tour nach Harpstedt am 29. November waren es knapp 55 Kilometer über Asphalt, Feld- und Waldwege. Das neue SILCA-System hatte ich zu diesem Zeitpunkt noch nicht bestellt – die Bestellung kam erst nach der Tour.
 
-Künftig möchte ich das Wachsen selbst übernehmen. Dafür habe ich mir das Kettenwachs-System von SILCA, das Secret Chain Blend Heißwachs und den StripChip bestellt.
-
-143 Euro für den Einstieg in die eigene Kettenwachspflege. Keine kleine Investition, aber das Wachssystem lässt sich immer wieder verwenden.
+Mit dem Kettenwachs-System, dem Secret Chain Blend Heißwachs und dem StripChip möchte ich das Wachsen künftig selbst übernehmen. Wie sich das im Alltag bewährt, werden die kommenden Kilometer zeigen.
 
 ## Das Canyon bleibt beim Öl.
 
@@ -40,7 +38,7 @@ Natürlich sind das keine identischen Fahrräder unter identischen Bedingungen. 
 
 Aber ich kann meine Erfahrungen sammeln, den Pflegeaufwand dokumentieren und nach einigen hundert Kilometern ein erstes persönliches Fazit ziehen.
 
-Das SILCA-Set ist bestellt. Der Rest zeigt sich unterwegs.
+Das SILCA-Set ist inzwischen bestellt. Der Rest zeigt sich unterwegs.
 
 *Bildhinweis: KI-generierte Illustration auf Grundlage der Produktbilder von SILCA und Muc-Off; keine Aufnahme meiner eigenen Werkbank.*
 
