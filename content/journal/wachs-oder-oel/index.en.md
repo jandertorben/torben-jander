@@ -16,11 +16,9 @@ What works on one bike does not necessarily have to be the right choice for anot
 
 ## Wax for the Storck.
 
-I'm already riding my Storck Grix.2 Pro with a waxed chain. My ride to Harpstedt gave me some initial experience with the new setup.
+I'm already riding my Storck Grix.2 Pro with a waxed chain. On my ride to Harpstedt on 29 November, I covered nearly 55 km on tarmac, field tracks and forest paths. I had not ordered the new SILCA system yet; that order came after the ride.
 
-In future, I want to wax the chain myself. I've ordered the SILCA Chain Waxing System, Secret Chain Blend hot wax and StripChip.
-
-€143 to get started. Not a small investment, but the waxing equipment can be reused.
+I want to take care of waxing the chain myself using the SILCA Chain Waxing System, Secret Chain Blend hot wax and StripChip. The coming kilometres will show how that works in everyday riding.
 
 ## Oil for the Canyon.
 
@@ -40,7 +38,7 @@ These are different bikes ridden under different conditions. This is not intende
 
 But I can document my experiences and maintenance routines and draw some personal conclusions after a few hundred kilometres.
 
-The SILCA kit is on order. The rest will become clear out on the road.
+The SILCA kit has since been ordered. The rest will become clear out on the road.
 
 *Image note: AI-generated illustration based on SILCA and Muc-Off product images; not a photograph of my own workbench.*
 
