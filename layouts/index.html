@@ -158,13 +158,18 @@
   <div class="wrap">
     <p class="eyebrow">{{ T "about_eyebrow" }}</p>
     <h2 id="ueber-h" class="sec-h reveal">{{ T "about_title" }}</h2>
-    {{- /* Porträt: Video unter assets/video/portrait.mp4 (stumm, Schleife) hat Vorrang,
-           Standbild dafür als assets/img/portrait-poster.jpg.
-           Sonst Foto als assets/img/portrait.jpg (oder .png/.webp), Hochformat 3:4 */ -}}
+    {{- /* Das Hoodie-Porträt aus dem Journal wiederverwenden. Bei fehlendem Bild bleibt das bisherige Porträt erhalten. */ -}}
+    {{- $aboutJournal := site.GetPage "/journal/mehr-als-ein-schriftzug" }}
+    {{- $hoodie := false }}
+    {{- $portraitAlt := T "portrait_alt" }}
+    {{- with $aboutJournal }}
+      {{- $hoodie = .Resources.GetMatch "hoodie-bremen-ist-flach.png" }}
+      {{- if $hoodie }}{{ $portraitAlt = .Params.cover_alt | default $portraitAlt }}{{ end }}
+    {{- end }}
     {{- $vid := resources.Get "video/portrait.mp4" }}
-    {{- $img := or (resources.Get "img/portrait.jpg") (resources.Get "img/portrait.png") (resources.Get "img/portrait.webp") }}
+    {{- $img := or $hoodie (resources.Get "img/portrait.jpg") (resources.Get "img/portrait.png") (resources.Get "img/portrait.webp") }}
     <div class="about-grid{{ if or $vid $img }} has-portrait{{ end }}">
-      {{- if $vid }}
+      {{- if and $vid (not $hoodie) }}
       {{- $v := $vid | fingerprint }}
       {{- $poster := resources.Get "img/portrait-poster.jpg" }}
       {{- with $poster }}{{ $poster = .Process "webp q82" }}{{ end }}
@@ -174,7 +179,7 @@
       {{- else }}{{ with $img }}
       {{- $w1 := .Resize "720x webp q82" }}{{ $w2 := .Resize "1080x webp q82" }}
       <figure class="portrait reveal">
-        <img src="{{ $w1.RelPermalink }}" srcset="{{ $w1.RelPermalink }} 720w, {{ $w2.RelPermalink }} 1080w" sizes="(max-width: 900px) 100vw, 40vw" width="{{ $w2.Width }}" height="{{ $w2.Height }}" alt="{{ T "portrait_alt" }}" loading="lazy" decoding="async">
+        <img src="{{ $w1.RelPermalink }}" srcset="{{ $w1.RelPermalink }} 720w, {{ $w2.RelPermalink }} 1080w" sizes="(max-width: 900px) 100vw, 40vw" width="{{ $w2.Width }}" height="{{ $w2.Height }}" alt="{{ $portraitAlt }}" loading="lazy" decoding="async">
       </figure>
       {{- end }}{{ end }}
       <div class="about-text reveal">
@@ -182,6 +187,7 @@
           {{- range .Params.about }}<p>{{ . }}</p>{{ end }}
         </div>
         <p class="about-project">{{ printf (T "about_project") .Site.Params.marke }}</p>
+        {{- with $aboutJournal }}<p class="about-project"><a class="hero-link" href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></p>{{ end }}
         <p class="about-stats">{{ printf (T "about_stats") $y (lang.FormatNumber 0 $t.ride.km) (lang.FormatNumber 0 $t.run.km) }}{{ with site.GetPage "/zahlen" }} <a href="{{ .RelPermalink }}">{{ T "about_stats_more" }}</a>{{ end }}</p>
         <div class="hero-actions">
           <a class="btn" href="{{ .Site.Params.strava }}" rel="me noopener" target="_blank">{{ T "about_cta_strava" }}</a>
