@@ -13,7 +13,8 @@
     <h1 id="tours-h" class="hero-h">{{ .Title }}</h1>
     <p class="hero-tag">{{ T "tours_tag" }}</p>
     <p class="hero-text">{{ T "tours_lead" }}</p>
-    {{- with $tours }}<p class="eq-total mono">{{ printf (T "tours_total") $n (lang.FormatNumber 0 $km) }}</p>{{ end }}
+    {{- $planned := sub (len $tours) $n }}
+    {{- with $tours }}<p class="eq-total mono">{{ printf (T "tours_total") $n (lang.FormatNumber 0 $km) }}{{ if gt $planned 0 }} {{ T "tours_planned_count" (dict "Count" $planned) }}{{ end }}</p>{{ end }}
   </div>
 </section>
 

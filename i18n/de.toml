@@ -682,8 +682,11 @@ other = "Zu Fuß und für beides."
 
 [tours_tag]
 other = "Flach. Weit. Zum Nachfahren."
+[tours_planned_count]
+one = "Dazu {{ .Count }} geplante Route, noch nicht gefahren."
+other = "Dazu {{ .Count }} geplante Routen, noch nicht gefahren."
 [tours_total]
-other = "%d Touren, zusammen %s km. Alle Zahlen aus Strava."
+other = "%d gefahrene Touren, zusammen %s km. Alle Zahlen aus Strava."
 [tour_open]
 other = "Zur Tour"
 [tour_profile_k]
@@ -847,6 +850,8 @@ other = "Werkstätten"
 
 [about_project]
 other = "„%s“ ist mein Projekt. Darum läuft alles unter meinem Namen: torben-jander.me."
+[footer_motto]
+other = "Bremen ist flach. Ich fahr trotzdem."
 [footer_owner]
 other = "<strong>%s</strong> ist ein Projekt von %s."
 

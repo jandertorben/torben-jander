@@ -144,10 +144,19 @@
     </div>
 
     <nav class="tour-pager" aria-label="{{ T "tours_eyebrow" }}">
-      {{- /* Hugo: NextInSection = neuere Tour, PrevInSection = ältere */ -}}
-      {{- with .PrevInSection }}<a class="tp-prev" href="{{ .RelPermalink }}"><small>{{ T "tour_older" }}</small>← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{- /* Älter/Neuer nur zwischen gefahrenen Touren, nach Datum und Uhrzeit.
+           Geplante Routen haben kein Fahrdatum und stehen deshalb nicht in dieser Kette. */ -}}
+      {{- $older := false }}{{ $newer := false }}
+      {{- if not $t.planned }}
+      {{- $ridden := (where .CurrentSection.RegularPages "Params.tour.planned" "!=" true).ByDate }}
+      {{- range $i, $p := $ridden }}{{ if eq $p.RelPermalink $.RelPermalink }}
+        {{- if gt $i 0 }}{{ $older = index $ridden (sub $i 1) }}{{ end }}
+        {{- if lt (add $i 1) (len $ridden) }}{{ $newer = index $ridden (add $i 1) }}{{ end }}
+      {{- end }}{{ end }}
+      {{- end }}
+      {{- with $older }}<a class="tp-prev" href="{{ .RelPermalink }}"><small>{{ T "tour_older" }}</small>← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
       <a class="tp-all" href="{{ with .Parent }}{{ .RelPermalink }}{{ end }}">{{ T "tours_all" }}</a>
-      {{- with .NextInSection }}<a class="tp-next" href="{{ .RelPermalink }}"><small>{{ T "tour_newer" }}</small>{{ .Title }} →</a>{{ else }}<span></span>{{ end }}
+      {{- with $newer }}<a class="tp-next" href="{{ .RelPermalink }}"><small>{{ T "tour_newer" }}</small>{{ .Title }} →</a>{{ else }}<span></span>{{ end }}
     </nav>
   </div>
 </article>
