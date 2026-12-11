@@ -2,8 +2,8 @@
 .bif-quick{padding:clamp(2rem,4vw,3.8rem) 0;background:var(--bg-dark);color:var(--text-on-dark)}
 .bif-quick h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.12;margin-bottom:.4rem}
 .bif-quick-intro{opacity:.82;margin-bottom:1.5rem}
-.bif-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-@media(min-width:850px){.bif-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bif-quick-grid{display:grid;grid-template-columns:1fr;gap:.75rem}
+@media(min-width:700px){.bif-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .bif-quick-card{display:flex;flex-direction:column;min-width:0;gap:.45rem;padding:clamp(.85rem,2vw,1.4rem);border:1px solid var(--border-subtle);text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
 .bif-quick-card:hover,.bif-quick-card:focus-visible{border-color:var(--accent);background:rgba(184,146,79,.09)}
 .bif-quick-card strong{font-family:var(--display);font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.1}

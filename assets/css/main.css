@@ -1035,6 +1035,11 @@ html,body,.footer,.sec-alt,.sec-run{background:var(--bg-dark)}
 /* Community endet gerade im dunklen Balken; Ausrüstung beginnt gerade unter der Leiste */
 .sec-community{padding-bottom:0}
 .sec-community::after{display:none}
+/* Zwei helle Abschnitte direkt hintereinander: keine dunkle Welle dazwischen, nur eine feine Linie */
+.sec-light:has(+ .sec-light)::after{display:none}
+.sec-light:has(+ .sec-light){padding-bottom:clamp(4rem,8vw,6rem)}
+.sec-light + .sec-light::before{display:none}
+.sec-light + .sec-light{padding-top:clamp(4rem,8vw,6rem);border-top:1px solid rgba(28,27,25,.1)}
 .sec-light-page{padding-top:clamp(3rem,6vw,5rem)}
 .sec-light-page::before{display:none}
 .marken{padding-top:clamp(2.5rem,5vw,4rem);padding-bottom:clamp(3rem,6vw,5rem)}
