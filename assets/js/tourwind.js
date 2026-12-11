@@ -24,10 +24,21 @@
   // Tipp für eine Route: Richtung raus (Kompass) und welcher Wind am besten passt.
   // Runde: Wind von vorn auf dem Hinweg ist gut (heimwärts Rückenwind).
   // Strecke: Wind von hinten ist gut (schiebt die ganze Zeit).
+  // Bei einer Strecke zählt die Richtung Start → Ziel. outBearing misst ab der Mitte zwischen
+  // Start und Ziel, das passt nur für Runden: Bei A → B liegt diese Mitte mitten auf der Strecke,
+  // und der „entfernteste Punkt“ kann dann genauso gut der Start sein (Richtung verdreht).
+  function lineBearing(pts) {
+    var a = pts[0], z = pts[pts.length - 1], dx = z[0] - a[0], dy = z[1] - a[1];
+    if (dx * dx + dy * dy < 1) return null;
+    return (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;   // y nach Süden → Norden ist -y
+  }
+
   function tourTip(d) {
-    var pts = W.parsePath(d), out = W.outBearing(pts);
-    if (out === null) return null;
+    var pts = W.parsePath(d);
+    if (pts.length < 2) return null;
     var loop = isLoop(pts);
+    var out = loop ? W.outBearing(pts) : lineBearing(pts);
+    if (out === null) return null;
     return { out: out, loop: loop, best: loop ? out : (out + 180) % 360 };
   }
 
@@ -41,7 +52,7 @@
     return 'side';
   }
 
-  var api = { isLoop: isLoop, tourTip: tourTip, verdict: verdict };
+  var api = { isLoop: isLoop, lineBearing: lineBearing, tourTip: tourTip, verdict: verdict };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var box = document.querySelector('[data-tw]');

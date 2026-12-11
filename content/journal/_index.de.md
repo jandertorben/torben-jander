@@ -1,6 +1,6 @@
 ---
 cascade:
-  _build:
+  build:
     publishResources: false
 title: "Journal"
 seo_title: "Journal: Gravelbikes, Umbauten und Runden um Bremen"

@@ -1146,6 +1146,8 @@ html,body,.footer,.sec-alt,.sec-run{background:var(--bg-dark)}
 .foot-logo{width:150px;max-width:none;margin:0}
 .foot-text{display:grid;gap:1.1rem}
 .foot-data{margin:0;max-width:44rem}
+/* Motto: leise, eine Zeile, in Ocker */
+.foot-motto{margin:0;font-family:var(--display);font-weight:500;font-size:1.25rem;letter-spacing:.02em;color:var(--gravel)}
 @media (min-width:800px){
   .foot-in{grid-template-columns:auto 1fr;gap:3.5rem}
   .foot-logo{width:160px}

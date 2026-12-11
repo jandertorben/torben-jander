@@ -15,12 +15,16 @@
   {{- $ground := $info.untergrund | default "" -}}
   {{- if eq $lang "en" }}{{ with $info.untergrund_en }}{{ $ground = . }}{{ end }}{{ end -}}
   {{- if eq $lang "en" }}{{ with $info.text_en }}{{ $text = . }}{{ end }}{{ end -}}
+  {{- /* Uhrzeit mitnehmen: Zwei Touren am selben Tag (Harpstedt hin und zurück) stehen sonst in zufälliger Reihenfolge. */ -}}
+  {{- $day := .date -}}
+  {{- $when := time $day -}}
+  {{- with .time }}{{ $when = time (printf "%sT%s:00" $day .) }}{{ end -}}
   {{- $slug := $info.slug | default .slug | default (printf "%s-%s" .date .id) -}}
   {{- $.AddPage (dict
         "kind" "page"
         "path" $slug
         "title" $title
-        "dates" (dict "date" (time .date))
+        "dates" (dict "date" $when)
         "summary" (cond (and (eq $lang "en") $info.summary_en) $info.summary_en ($info.summary | default ""))
         "content" (dict "mediaType" "text/markdown" "value" $text)
         "params" (dict "tour" . "photo" ($info.photo | default "") "photo_kind" ($info.photo_kind | default "") "header" ($info.header | default "") "photo_alt" ($info.photo_alt | default $title) "gallery" ($info.gallery | default slice) "untergrund" $ground "described" (ne $text ""))
