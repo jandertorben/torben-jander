@@ -34,9 +34,10 @@
 
 {{ partial "visitor-shortcuts.html" . }}
 
-{{- /* Drei Einstiege in fester Reihenfolge: Wetter, Unterwegs, Touren */ -}}
+{{- /* Drei Einstiege in fester Reihenfolge: Wetter, Unterwegs, Touren. Dazwischen die Tour des Tages nach Wind. */ -}}
 {{ partial "wind.html" (dict "page" . "full" false) }}
 {{ partial "unterwegs-home.html" . }}
+{{ partial "tour-des-tages.html" (dict "light" false "weather" true) }}
 
 
 <section class="sec sec-sport sec-gravel sec-light" id="touren" aria-labelledby="gravel-h">

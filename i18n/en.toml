@@ -1006,3 +1006,61 @@ other = "Rain from %s."
 other = "Dry for the next few hours."
 [tt_go]
 other = "Bike weather"
+
+# Ride of the day (home page and /en/weather/)
+[td_eyebrow]
+other = "Ride of the day"
+[td_title]
+other = "Out into the wind, home with it behind you."
+[td_lead]
+other = "Picked fresh every day: the site lays the wind forecast for Bremen over my loops and takes the one where the wind helps you most on the second half."
+[td_when_today]
+other = "Today, %s:00–%s:00"
+[td_when_tomorrow]
+other = "Tomorrow, %s:00–%s:00"
+[td_when_now]
+other = "Right now, %s"
+[td_wind]
+other = "Wind from the %s, %s km/h on average"
+[td_wind_var]
+other = "Wind from changing directions, %s km/h on average"
+[td_gusts]
+other = "gusts up to %s km/h"
+[td_rain]
+other = "rain possible from %s:00"
+[td_dry]
+other = "dry"
+[td_calm]
+other = "Hardly any wind, %s km/h on average. Direction doesn't matter today, so this one simply gets its turn."
+[td_strong]
+other = "Strong wind: no route recommendation today. Check official warnings and local conditions."
+[td_why_tail]
+other = "Heads out into the wind. On the second half it pushes you, on average."
+[td_why_line]
+other = "A one-way route, and on average the wind pushes you all the way. Plan how you get to the start or back."
+[td_why_head]
+other = "Still the best fit of all routes. Expect headwind on the second half anyway."
+[td_why_mixed]
+other = "Best fit of all routes. On the second half the wind comes from all sides."
+[td_note]
+other = "Estimate from the hourly wind forecast for Bremen (%s:00–%s:00), weighted by wind speed, for the GPX track in its recorded direction. Shelter and trimmed sections are not included."
+[td_note_now]
+other = "The day forecast was unavailable, so this is estimated from the current wind in Bremen. Shelter and trimmed sections are not included."
+[td_half1]
+other = "First half"
+[td_half2]
+other = "Second half"
+[td_head]
+other = "Headwind"
+[td_side]
+other = "Crosswind"
+[td_tail]
+other = "Tailwind"
+[td_alt]
+other = "Also fits:"
+[td_fallback]
+other = "The ride of the day is picked from the wind forecast for Bremen. No weather data is coming through right now, so no recommendation today."
+[td_source]
+other = "Wind forecast:"
+[td_plan]
+other = "Plan a different time"

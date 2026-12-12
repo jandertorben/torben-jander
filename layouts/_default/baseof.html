@@ -29,6 +29,8 @@
 {{- if or .IsHome (eq .Layout "wetter") }}
 {{ $wjs := resources.Get "js/wind.js" | minify | fingerprint }}
 <script src="{{ $wjs.RelPermalink }}" integrity="{{ $wjs.Data.Integrity }}" defer></script>
+{{ $djs := resources.Get "js/tourday.js" | minify | fingerprint }}
+<script src="{{ $djs.RelPermalink }}" integrity="{{ $djs.Data.Integrity }}" defer></script>
 {{- if eq .Layout "wetter" }}
 {{ $pjs := resources.Get "js/planer.js" | minify | fingerprint }}
 <script src="{{ $pjs.RelPermalink }}" integrity="{{ $pjs.Data.Integrity }}" defer></script>

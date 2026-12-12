@@ -1006,3 +1006,61 @@ other = "Regen ab %s Uhr."
 other = "Die nächsten Stunden trocken."
 [tt_go]
 other = "Fahrradwetter"
+
+# Tour des Tages (Startseite und /wetter/)
+[td_eyebrow]
+other = "Tour des Tages"
+[td_title]
+other = "Raus gegen den Wind, heim mit Rückenwind."
+[td_lead]
+other = "Jeden Tag neu ausgesucht: Die Seite legt die Windvorhersage für Bremen auf meine Runden und nimmt die, bei der dir der Wind auf der zweiten Hälfte am meisten hilft."
+[td_when_today]
+other = "Heute, %s–%s Uhr"
+[td_when_tomorrow]
+other = "Morgen, %s–%s Uhr"
+[td_when_now]
+other = "Gerade, %s Uhr"
+[td_wind]
+other = "Wind aus %s, im Schnitt %s km/h"
+[td_wind_var]
+other = "Wind aus wechselnden Richtungen, im Schnitt %s km/h"
+[td_gusts]
+other = "Böen bis %s km/h"
+[td_rain]
+other = "Regen möglich ab %s Uhr"
+[td_dry]
+other = "trocken"
+[td_calm]
+other = "Kaum Wind, im Schnitt %s km/h. Die Richtung ist heute egal, diese Runde ist einfach mal dran."
+[td_strong]
+other = "Starker Wind: heute keine Tourenempfehlung. Prüfe amtliche Warnungen und die Bedingungen vor Ort."
+[td_why_tail]
+other = "Führt raus gegen den Wind. Auf der zweiten Hälfte schiebt er im Mittel."
+[td_why_line]
+other = "Eine Strecke von A nach B, der Wind schiebt dich im Mittel die ganze Zeit. Wie du zum Start oder zurück kommst, vorher klären."
+[td_why_head]
+other = "Passt von allen Runden noch am besten. Auf der zweiten Hälfte trotzdem mit Gegenwind rechnen."
+[td_why_mixed]
+other = "Passt von allen Runden am besten. Auf der zweiten Hälfte kommt der Wind mal so, mal so."
+[td_note]
+other = "Schätzung aus der stündlichen Windvorhersage für Bremen (%s–%s Uhr), gewichtet nach Windstärke, für die GPX-Spur in aufgezeichneter Richtung. Windschutz und gekürzte Abschnitte fehlen."
+[td_note_now]
+other = "Die Tagesvorhersage war gerade nicht erreichbar, darum aus dem aktuellen Wind in Bremen geschätzt. Windschutz und gekürzte Abschnitte fehlen."
+[td_half1]
+other = "Erste Streckenhälfte"
+[td_half2]
+other = "Zweite Streckenhälfte"
+[td_head]
+other = "Gegenwind"
+[td_side]
+other = "Seitenwind"
+[td_tail]
+other = "Rückenwind"
+[td_alt]
+other = "Passt auch:"
+[td_fallback]
+other = "Die Tour des Tages wird aus der Windvorhersage für Bremen ausgesucht. Gerade kommen keine Wetterdaten an, darum heute ohne Empfehlung."
+[td_source]
+other = "Windvorhersage:"
+[td_plan]
+other = "Andere Uhrzeit planen"

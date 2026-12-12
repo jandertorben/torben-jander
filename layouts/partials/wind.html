@@ -1,21 +1,12 @@
 {{- /* Gegenwind-Radar. Aufruf: partial "wind.html" (dict "page" . "full" false|true)
      full=false: kompakt für die Startseite (Wind, Stufe, eine Zeile Regen + Kleidung, Link zu /wetter/).
-     full=true:  alles für /wetter/ (zusätzlich 12 Stunden, Regen, Temperatur, Kleidung, Licht, Tour-Tipp).
+     full=true:  alles für /wetter/ (zusätzlich 12 Stunden, Regen, Temperatur, Kleidung, Licht). Der Tour-Tipp steht als „Tour des Tages“ in tour-des-tages.html.
      Die Daten holt assets/js/wind.js von /api/wind (functions/api/wind.js, serverseitig, mit Cache).
      Ohne JavaScript oder ohne Daten bleibt der ganze Abschnitt verborgen. */ -}}
 {{- $p := .page }}
 {{- $full := .full }}
 {{- $en := eq $p.Site.Language.Lang "en" }}
-{{- $tours := slice }}
-{{- if $full }}
-{{- range first 10 ($p.Site.Data.gpx.tours | default slice) }}
-  {{- $id := .id }}{{ $km := .km }}{{ $url := printf "https://www.strava.com/activities/%s" .id }}{{ $title := .name }}{{ $ground := "" }}
-  {{- with site.GetPage "/touren" }}{{ range .RegularPages }}{{ if eq .Params.tour.id $id }}{{ $url = .RelPermalink }}{{ $title = .Title }}{{ $ground = .Params.untergrund }}{{ end }}{{ end }}{{ end }}
-  {{- with .route }}{{ $r := . }}{{ with .d }}
-  {{- $tours = $tours | append (dict "id" $id "title" $title "url" $url "km" (lang.FormatNumber 0 (float $km)) "untergrund" $ground "d" . "w" ($r.w | default 1000) "h" ($r.h | default 610)) }}
-  {{- end }}{{ end }}
-{{- end }}
-{{- end }}
+{{- $tours := cond $full (partial "tour-pool.html" .) slice }}
 {{- $cfg := dict
   "dirs" (slice (T "wind_n") (T "wind_ne") (T "wind_e") (T "wind_se") (T "wind_s") (T "wind_sw") (T "wind_w") (T "wind_nw"))
   "from" (T "wind_from")
@@ -162,12 +153,6 @@
     </div>
 
     {{- if $full }}
-    <div class="wind-tip" hidden>
-      <p class="tip-k">{{ T "wind_tip_k" }}</p>
-      <div class="tip-card"></div>
-      <p class="wind-tip-avoid"></p>
-    </div>
-
     <div class="wx-grid">
       <div class="wx-block">
         <p class="wx-k">{{ T "wx_wear_k" }}</p>
