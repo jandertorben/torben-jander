@@ -115,13 +115,24 @@ function json(body, status, maxAge) {
 }
 
 export async function onRequestGet(context) {
-  // TEMP-DEBUG (vor dem Merge entfernen): zeigt die Rohantwort des DWD
+  // TEMP-DEBUG (vor dem Merge entfernen): prüft, welche DWD-Adressen aus Cloudflare erreichbar sind
   if (new URL(context.request.url).searchParams.get('debug') === '1') {
-    try {
-      const r = await fetch(upstreamUrl(), { headers: { 'User-Agent': 'torben-jander.me warnungen', Accept: 'application/json' } });
-      const t = await r.text();
-      return json({ status: r.status, type: r.headers.get('content-type'), url: upstreamUrl(), body: t.slice(0, 3000) }, 200, 0);
-    } catch (e) { return json({ error: String(e) }, 200, 0); }
+    const tries = [
+      [upstreamUrl(), { 'User-Agent': 'torben-jander.me warnungen', Accept: 'application/json' }],
+      [upstreamUrl(), { 'User-Agent': 'Mozilla/5.0 (compatible; torben-jander.me)' }],
+      ['https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetCapabilities', {}],
+      ['https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json', {}],
+      ['https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_DWD_STAT/', {}],
+    ];
+    const out = [];
+    for (const [u, h] of tries) {
+      try {
+        const r = await fetch(u, { headers: h });
+        const t = await r.text();
+        out.push({ u: u.slice(0, 120), status: r.status, type: r.headers.get('content-type'), len: t.length, head: t.slice(0, 500) });
+      } catch (e) { out.push({ u: u.slice(0, 120), error: String(e) }); }
+    }
+    return json(out, 200, 0);
   }
   const cache = caches.default;
   const key = new Request(new URL('/api/warnungen?v=1', context.request.url).toString());
