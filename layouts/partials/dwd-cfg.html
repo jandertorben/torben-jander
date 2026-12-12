@@ -1,0 +1,19 @@
+{{- /* Texte für assets/js/dwd.js (DWD-Warnungen und Pollenflug). Einmal pro Seite einbinden. */ -}}
+{{- $cfg := dict
+  "lang" site.Language.Lang
+  "levels" (slice (T "dwd_l1") (T "dwd_l2") (T "dwd_l3") (T "dwd_l4"))
+  "levelK" (T "dwd_level_k")
+  "when" (dict "today" (T "dwd_today") "day" (T "dwd_day") "until" (T "dwd_until") "from" (T "dwd_from") "range" (T "dwd_range") "open" (T "dwd_open"))
+  "more" (T "dwd_more")
+  "plus" (T "dwd_plus")
+  "details" (T "dwd_details")
+  "stand" (T "wind_stand")
+  "pollen" (dict
+    "today" (T "pollen_today")
+    "tomorrow" (T "pollen_tomorrow")
+    "none" (T "pollen_none")
+    "stand" (T "pollen_stand")
+    "levels" (slice (T "pollen_l0") (T "pollen_l01") (T "pollen_l1") (T "pollen_l12") (T "pollen_l2") (T "pollen_l23") (T "pollen_l3"))
+    "types" (dict "Hasel" (T "pollen_hasel") "Erle" (T "pollen_erle") "Esche" (T "pollen_esche") "Birke" (T "pollen_birke") "Graeser" (T "pollen_graeser") "Roggen" (T "pollen_roggen") "Beifuss" (T "pollen_beifuss") "Ambrosia" (T "pollen_ambrosia")))
+}}
+<script type="application/json" id="dwd-cfg">{{ $cfg | jsonify | safeJS }}</script>

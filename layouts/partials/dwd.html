@@ -1,0 +1,14 @@
+{{- /* Amtliche Hinweise vom Deutschen Wetterdienst auf /wetter/ (im Kopf der Seite): Wetterwarnungen für Bremen und die Gemeinden
+     entlang der Touren (/api/warnungen) und Pollenflug (/api/pollen). Logik in assets/js/dwd.js.
+     Ohne JavaScript bleibt der Abschnitt verborgen. Kommt der DWD nicht, steht dort ein Link zum DWD,
+     nie „keine Warnung“. */ -}}
+{{- $dwd := "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html" }}
+<div class="dwd" id="dwd" role="region" aria-labelledby="dwd-h" hidden>
+  {{ partial "dwd-cfg.html" . }}
+    <p class="dwd-k" id="dwd-h">{{ T "dwd_eyebrow" }}</p>
+    <p class="dwd-none" data-dwd-none hidden>{{ T "dwd_none" }}</p>
+    <p class="dwd-fail" data-dwd-fail hidden>{{ T "dwd_fail" }} <a href="{{ $dwd }}" target="_blank" rel="noopener">{{ T "dwd_go" }} <span aria-hidden="true">↗︎</span></a></p>
+    <ul class="dwd-list" data-dwd-list aria-live="polite" hidden></ul>
+    <p class="dwd-pollen" data-dwd-pollen hidden><span class="dwd-pk">{{ T "pollen_k" }}</span> <span data-dwd-pollen-t></span> <span class="dwd-ps mono" data-dwd-pollen-s></span></p>
+    <p class="dwd-src mono"><span data-dwd-stand></span>{{ T "dwd_area" }} · {{ T "dwd_source" }} <a href="{{ $dwd }}" target="_blank" rel="noopener">{{ T "dwd_name" }}</a></p>
+</div>

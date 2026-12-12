@@ -1127,3 +1127,91 @@ other = "Die Tour des Tages wird aus der Windvorhersage für Bremen ausgesucht. 
 other = "Windvorhersage:"
 [td_plan]
 other = "Andere Uhrzeit planen"
+
+# Amtliche Hinweise vom DWD (layouts/partials/dwd.html, dwd-cfg.html, assets/js/dwd.js)
+[dwd_eyebrow]
+other = "Amtlich · Deutscher Wetterdienst"
+[dwd_none]
+other = "Keine Wetterwarnung für Bremen und die Gemeinden entlang der Touren."
+[dwd_fail]
+other = "Die Warnungen des DWD kommen gerade nicht an. Darum hier keine Aussage."
+[dwd_go]
+other = "Warnungen beim DWD"
+[dwd_area]
+other = "Bremen und 17 Gemeinden entlang der Touren, von Lemwerder bis Achim und Wildeshausen"
+[dwd_source]
+other = "Quelle:"
+[dwd_name]
+other = "Deutscher Wetterdienst"
+[dwd_l1]
+other = "Wetterwarnung"
+[dwd_l2]
+other = "Markantes Wetter"
+[dwd_l3]
+other = "Unwetter"
+[dwd_l4]
+other = "Extremes Unwetter"
+[dwd_level_k]
+other = "Stufe %s von 4"
+[dwd_today]
+other = "heute %s Uhr"
+[dwd_day]
+other = "%s %s Uhr"
+[dwd_until]
+other = "Bis %s"
+[dwd_from]
+other = "Ab %s"
+[dwd_range]
+other = "%s bis %s"
+[dwd_open]
+other = "Gilt jetzt"
+[dwd_more]
+other = "%s und %s weitere"
+[dwd_plus]
+other = "dazu %s weitere"
+[dwd_details]
+other = "Wortlaut des DWD"
+[dwd_k]
+other = "DWD-Warnung"
+[dwd_tour_go]
+other = "Details"
+[pollen_k]
+other = "Pollenflug"
+[pollen_today]
+other = "Heute: %s."
+[pollen_tomorrow]
+other = "Morgen: %s."
+[pollen_none]
+other = "keine Belastung"
+[pollen_stand]
+other = "DWD-Pollenflug-Gefahrenindex, westliches Niedersachsen/Bremen, Stand %s %s"
+[pollen_l0]
+other = "keine"
+[pollen_l01]
+other = "keine bis gering"
+[pollen_l1]
+other = "gering"
+[pollen_l12]
+other = "gering bis mittel"
+[pollen_l2]
+other = "mittel"
+[pollen_l23]
+other = "mittel bis hoch"
+[pollen_l3]
+other = "hoch"
+[pollen_hasel]
+other = "Hasel"
+[pollen_erle]
+other = "Erle"
+[pollen_esche]
+other = "Esche"
+[pollen_birke]
+other = "Birke"
+[pollen_graeser]
+other = "Gräser"
+[pollen_roggen]
+other = "Roggen"
+[pollen_beifuss]
+other = "Beifuß"
+[pollen_ambrosia]
+other = "Ambrosia"

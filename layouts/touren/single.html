@@ -33,6 +33,16 @@
     {{- if $t.planned }}<p class="th-plan">{{ T "tour_planned_note" }}</p>{{ end }}
     {{- /* Heute-Hinweis: kurzes Urteil aus dem aktuellen Wind in Bremen (tourwind.js, gleiche Rechnung wie der Wind-Tipp unten).
          Bleibt verborgen, bis echte Daten da sind. Ohne Route oder ohne JavaScript erscheint er nicht. */}}
+    {{- /* Amtliche Warnung des DWD für Bremen und Umland (dwd.js). Erscheint nur, wenn es eine gibt. */}}
+    {{- with site.GetPage "/wetter" }}
+    {{ partial "dwd-cfg.html" . }}
+    <p class="th-warn" data-dwd-tour hidden>
+      <span class="tt-k">{{ T "dwd_k" }}</span>
+      <b class="tt-h" data-dwd-h></b>
+      <span class="tt-txt" data-dwd-txt></span>
+      <a class="tt-go" href="{{ .RelPermalink }}#dwd">{{ T "dwd_tour_go" }} <span aria-hidden="true">→</span></a>
+    </p>
+    {{- end }}
     {{- if $t.route }}{{ with site.GetPage "/wetter" }}
     <p class="th-today" data-tw-today hidden>
       <span class="tt-k">{{ T "tt_k" }}</span>

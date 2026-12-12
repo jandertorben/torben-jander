@@ -20,6 +20,10 @@
 {{ $rjs := resources.Get "js/repair.js" | minify | fingerprint }}
 <script src="{{ $rjs.RelPermalink }}" integrity="{{ $rjs.Data.Integrity }}" defer></script>
 {{- end }}
+{{- if or (eq .Layout "wetter") (and .IsPage (eq .Section "touren")) }}
+{{ $dwdjs := resources.Get "js/dwd.js" | minify | fingerprint }}
+<script src="{{ $dwdjs.RelPermalink }}" integrity="{{ $dwdjs.Data.Integrity }}" defer></script>
+{{- end }}
 {{- if and .IsPage (eq .Section "touren") .Params.tour.route }}
 {{ $wjs := resources.Get "js/wind.js" | minify | fingerprint }}
 <script src="{{ $wjs.RelPermalink }}" integrity="{{ $wjs.Data.Integrity }}" defer></script>

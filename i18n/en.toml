@@ -1127,3 +1127,91 @@ other = "The ride of the day is picked from the wind forecast for Bremen. No wea
 other = "Wind forecast:"
 [td_plan]
 other = "Plan a different time"
+
+# Official notices from the DWD (layouts/partials/dwd.html, dwd-cfg.html, assets/js/dwd.js)
+[dwd_eyebrow]
+other = "Official · German Weather Service (DWD)"
+[dwd_none]
+other = "No weather warning for Bremen and the municipalities along the rides."
+[dwd_fail]
+other = "The DWD warnings are not coming through right now, so no statement here."
+[dwd_go]
+other = "Warnings at the DWD (German)"
+[dwd_area]
+other = "Bremen and 17 municipalities along the rides, from Lemwerder to Achim and Wildeshausen"
+[dwd_source]
+other = "Source:"
+[dwd_name]
+other = "Deutscher Wetterdienst"
+[dwd_l1]
+other = "weather warning"
+[dwd_l2]
+other = "marked weather"
+[dwd_l3]
+other = "severe weather"
+[dwd_l4]
+other = "extreme weather"
+[dwd_level_k]
+other = "Level %s of 4"
+[dwd_today]
+other = "today %s"
+[dwd_day]
+other = "%s %s"
+[dwd_until]
+other = "Until %s"
+[dwd_from]
+other = "From %s"
+[dwd_range]
+other = "%s to %s"
+[dwd_open]
+other = "In force now"
+[dwd_more]
+other = "%s and %s more"
+[dwd_plus]
+other = "plus %s more"
+[dwd_details]
+other = "DWD wording"
+[dwd_k]
+other = "DWD warning"
+[dwd_tour_go]
+other = "Details"
+[pollen_k]
+other = "Pollen"
+[pollen_today]
+other = "Today: %s."
+[pollen_tomorrow]
+other = "Tomorrow: %s."
+[pollen_none]
+other = "none"
+[pollen_stand]
+other = "DWD pollen index, western Lower Saxony/Bremen, issued %s %s"
+[pollen_l0]
+other = "none"
+[pollen_l01]
+other = "none to low"
+[pollen_l1]
+other = "low"
+[pollen_l12]
+other = "low to moderate"
+[pollen_l2]
+other = "moderate"
+[pollen_l23]
+other = "moderate to high"
+[pollen_l3]
+other = "high"
+[pollen_hasel]
+other = "hazel"
+[pollen_erle]
+other = "alder"
+[pollen_esche]
+other = "ash"
+[pollen_birke]
+other = "birch"
+[pollen_graeser]
+other = "grasses"
+[pollen_roggen]
+other = "rye"
+[pollen_beifuss]
+other = "mugwort"
+[pollen_ambrosia]
+other = "ragweed"
