@@ -1,0 +1,50 @@
+{{- /* Tour des Tages: die Runde, die heute am besten zum Wind passt. Aufruf: partial "tour-des-tages.html" (dict "light" true|false "weather" true|false)
+     Logik in assets/js/tourday.js (braucht wind.js), Daten von /api/forecast, Rückfall /api/wind.
+     Ohne JavaScript oder ohne Wetterdaten bleibt der Hinweis mit Link zu allen Touren stehen. */ -}}
+{{- $tours := partial "tour-pool.html" . }}
+{{- with $tours }}
+{{- $touren := site.GetPage "/touren" }}
+{{- $wetter := site.GetPage "/wetter" }}
+{{- $cfg := dict
+  "tours" $tours
+  "dirs" (slice (T "wind_n") (T "wind_ne") (T "wind_e") (T "wind_se") (T "wind_s") (T "wind_sw") (T "wind_w") (T "wind_nw"))
+  "whenToday" (T "td_when_today")
+  "whenTomorrow" (T "td_when_tomorrow")
+  "whenNow" (T "td_when_now")
+  "wind" (T "td_wind")
+  "windVar" (T "td_wind_var")
+  "gusts" (T "td_gusts")
+  "rain" (T "td_rain")
+  "dry" (T "td_dry")
+  "calm" (T "td_calm")
+  "strong" (T "td_strong")
+  "whyTail" (T "td_why_tail")
+  "whyHead" (T "td_why_head")
+  "whyLine" (T "td_why_line")
+  "whyMixed" (T "td_why_mixed")
+  "note" (T "td_note")
+  "noteNow" (T "td_note_now")
+  "halves" (slice (T "td_half1") (T "td_half2"))
+  "types" (slice (T "td_head") (T "td_side") (T "td_tail"))
+  "alternatives" (T "td_alt")
+  "tipGpx" (T "tip_gpx")
+  "tipOpen" (T "tip_open")
+  "toursAll" (T "tip_all_tours")
+  "toursUrl" (cond (ne $touren nil) $touren.RelPermalink "")
+}}
+<section class="sec tday{{ if $.light }} sec-light{{ end }}" id="tour-des-tages" aria-labelledby="tday-h">
+  <script type="application/json" id="td-cfg">{{ $cfg | jsonify | safeJS }}</script>
+  <div class="wrap">
+    <p class="eyebrow">{{ T "td_eyebrow" }}</p>
+    <h2 id="tday-h" class="sec-h reveal">{{ T "td_title" }}</h2>
+    <p class="lead td-lead">{{ T "td_lead" }}</p>
+    <div class="td-live" hidden>
+      <p class="td-head mono"><span class="td-when"></span><span class="td-basis"></span></p>
+      <div class="tip-card" aria-live="polite"></div>
+      <p class="td-alt" hidden></p>
+    </div>
+    <p class="td-fallback">{{ T "td_fallback" }}{{ with $touren }} <a href="{{ .RelPermalink }}">{{ T "tip_all_tours" }} <span aria-hidden="true">→</span></a>{{ end }}</p>
+    <p class="td-src">{{ T "td_source" }} <a href="https://open-meteo.com" rel="noopener" target="_blank">Open-Meteo.com</a>{{ if $.weather }}{{ with $wetter }} · <a href="{{ .RelPermalink }}#planer">{{ T "td_plan" }}</a>{{ end }}{{ end }}</p>
+  </div>
+</section>
+{{- end }}

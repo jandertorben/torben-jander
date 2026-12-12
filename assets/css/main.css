@@ -1838,3 +1838,23 @@ html,body,.footer,.sec-alt,.sec-run{background:var(--bg-dark)}
 .wx-clothing-list span{overflow-wrap:anywhere}
 .wx-clothing-note{font-size:.84rem;line-height:1.5;color:inherit;opacity:.85;margin-top:.85rem}
 .wx-clothing-note:empty,.wx-clothing-list:empty{display:none}
+/* Tour des Tages (Startseite dunkel, /wetter/ hell) */
+.tday .td-lead{margin-bottom:clamp(1.6rem,3vw,2.4rem)}
+.tday .td-live{display:grid;gap:.9rem;max-width:none}
+.td-head{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-family:var(--mono);font-size:.85rem;letter-spacing:.04em;color:var(--ink-2)}
+.td-when{color:var(--accent);text-transform:uppercase;letter-spacing:.14em}
+.td-alt{color:var(--muted);font-size:.95rem}
+.td-alt a{color:var(--ink-2)}
+.td-fallback{font-size:1.1rem;color:var(--ink-2);max-width:56ch;padding:1.1rem 1.3rem;border:1px dashed var(--line-2);border-radius:6px}
+.td-fallback a{color:var(--accent);white-space:nowrap}
+.td-src{margin-top:1.4rem;font-size:.85rem;color:var(--muted)}
+.td-src a{color:var(--ink-2)}
+.tday:not(.sec-light){border-top:1px solid var(--line)}
+.tday.sec-light .tip-card{background:rgba(28,27,25,.035);border-color:rgba(28,27,25,.12)}
+.tday.sec-light .tip-card *{color:inherit}
+.tday.sec-light .tip-card .tip-meta,.tday.sec-light .td-when{color:var(--accent-ink)}
+.tday.sec-light .tip-card .btn:not(.btn-ghost){color:#1A1A18}
+.tday.sec-light .tip-route{background:none}
+.tday.sec-light .td-head,.tday.sec-light .td-alt,.tday.sec-light .td-src{color:#45413a}
+.tday.sec-light .td-alt a,.tday.sec-light .td-src a,.tday.sec-light .td-fallback a{color:var(--accent-ink)}
+.tday.sec-light .td-fallback{border-color:rgba(28,27,25,.25)}
