@@ -1168,7 +1168,9 @@ other = "Gilt jetzt"
 [dwd_more]
 other = "%s und %s weitere"
 [dwd_plus]
-other = "dazu %s weitere"
+other = "dazu %s weitere Warnungen"
+[dwd_plus1]
+other = "dazu eine weitere Warnung"
 [dwd_details]
 other = "Wortlaut des DWD"
 [dwd_k]
@@ -1184,7 +1186,7 @@ other = "Morgen: %s."
 [pollen_none]
 other = "keine Belastung"
 [pollen_stand]
-other = "DWD-Pollenflug-Gefahrenindex, westliches Niedersachsen/Bremen, Stand %s %s"
+other = "DWD-Pollenflug-Gefahrenindex, westliches Niedersachsen/Bremen, Stand %s, %s Uhr"
 [pollen_l0]
 other = "keine"
 [pollen_l01]
@@ -1251,3 +1253,51 @@ other = "%s min"
 other = "Gerechnet mit meiner reinen Fahrzeit auf dieser Tour ({{ . }}, ohne Pausen) und Sonnenauf- und -untergang für Bremen. Pausen kommen dazu, in der Dämmerung schon Licht an."
 [tl_note_planned]
 other = "Die Runde ist noch nicht gefahren, darum gibt es keine Fahrzeit, nur Sonnenauf- und -untergang für Bremen."
+
+# Wochenend-Vorschau (layouts/partials/wochenende.html, assets/js/weekend.js)
+[wk_eyebrow]
+other = "Wochenende"
+[wk_title]
+other = "Samstag oder Sonntag?"
+[wk_window]
+other = "%s–%s Uhr"
+[wk_best]
+other = "Passt besser"
+[wk_rain_from]
+other = "Regen möglich ab %s Uhr, bis %s %"
+[wk_dry]
+other = "Trocken, Regenrisiko höchstens %s %"
+[wk_temp]
+other = "%s bis %s °C"
+[wk_temp1]
+other = "%s °C"
+[wk_feels]
+other = "gefühlt ab %s °C"
+[wk_tour_k]
+other = "Runde:"
+[wk_dir_tail]
+other = "raus nach %s, heim mit Rückenwind"
+[wk_dir_out]
+other = "raus nach %s, passt von allen Runden am besten"
+[wk_calm]
+other = "kaum Wind, Richtung egal"
+[wk_storm]
+other = "Zu viel Wind für eine Tourenempfehlung. Amtliche Warnungen beachten."
+[wk_better]
+other = "%s passt besser: %s."
+[wk_similar]
+other = "Beide Tage sind ähnlich. Nimm den, der dir besser passt."
+[wk_only]
+other = "Vom Wochenende ist nur noch der %s übrig."
+[wk_r_dry]
+other = "trocken"
+[wk_r_drier]
+other = "weniger Regen"
+[wk_r_wind]
+other = "weniger Wind"
+[wk_r_warm]
+other = "wärmer"
+[wk_r_overall]
+other = "unterm Strich etwas besser"
+[wk_note]
+other = "Aus der stündlichen Vorhersage für Bremen, Fahrfenster ab 8 Uhr bis Sonnenuntergang. Die Runde ist die, bei der der Wind auf der zweiten Hälfte am meisten hilft. Wochenendvorhersagen ändern sich noch, am Vorabend noch mal reinschauen."

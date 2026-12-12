@@ -1168,7 +1168,9 @@ other = "In force now"
 [dwd_more]
 other = "%s and %s more"
 [dwd_plus]
-other = "plus %s more"
+other = "plus %s more warnings"
+[dwd_plus1]
+other = "plus one more warning"
 [dwd_details]
 other = "DWD wording"
 [dwd_k]
@@ -1251,3 +1253,51 @@ other = "%s min"
 other = "Based on my moving time on this ride ({{ . }}, without breaks) and sunrise and sunset for Bremen. Add your breaks, and switch your lights on at dusk."
 [tl_note_planned]
 other = "This route has not been ridden yet, so there is no riding time, only sunrise and sunset for Bremen."
+
+# Weekend preview (layouts/partials/wochenende.html, assets/js/weekend.js)
+[wk_eyebrow]
+other = "Weekend"
+[wk_title]
+other = "Saturday or Sunday?"
+[wk_window]
+other = "%s:00–%s:00"
+[wk_best]
+other = "Better day"
+[wk_rain_from]
+other = "Rain possible from %s:00, up to %s %"
+[wk_dry]
+other = "Dry, rain risk at most %s %"
+[wk_temp]
+other = "%s to %s °C"
+[wk_temp1]
+other = "%s °C"
+[wk_feels]
+other = "feels like %s °C at the lowest"
+[wk_tour_k]
+other = "Ride:"
+[wk_dir_tail]
+other = "out towards the %s, tailwind home"
+[wk_dir_out]
+other = "out towards the %s, the best fit of all rides"
+[wk_calm]
+other = "hardly any wind, direction does not matter"
+[wk_storm]
+other = "Too windy for a ride recommendation. Check official warnings."
+[wk_better]
+other = "%s is the better day: %s."
+[wk_similar]
+other = "Both days are much the same. Pick whichever suits you."
+[wk_only]
+other = "Only %s is left of the weekend."
+[wk_r_dry]
+other = "dry"
+[wk_r_drier]
+other = "less rain"
+[wk_r_wind]
+other = "less wind"
+[wk_r_warm]
+other = "warmer"
+[wk_r_overall]
+other = "slightly better overall"
+[wk_note]
+other = "From the hourly forecast for Bremen, riding window from 8:00 until sunset. The ride is the one where the wind helps most on the second half. Weekend forecasts still change, so check again the evening before."

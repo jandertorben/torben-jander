@@ -90,6 +90,7 @@
 
   var api = { dayHours: dayHours, windowHours: windowHours, meanDir: meanDir, summarize: summarize, score: score, bestWindow: bestWindow };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+  global.TJPlan = api;   // für die Wochenend-Vorschau (weekend.js)
 
   /* ── Darstellung ──────────────────────────────────────────────────────────── */
 

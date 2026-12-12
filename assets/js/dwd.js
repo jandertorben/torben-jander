@@ -168,7 +168,7 @@
     var w = ws[0];
     head.querySelector('[data-dwd-h]').textContent = title(w);
     var txt = whenText(w, Date.now(), c.when, locale) + (w.places.length ? ' · ' + placesText(w.places, c, 2) : '');
-    if (ws.length > 1) txt += ' · ' + fill(c.plus, ws.length - 1);
+    if (ws.length > 1) txt += ' · ' + (ws.length === 2 ? c.plus1 : fill(c.plus, ws.length - 1));
     head.querySelector('[data-dwd-txt]').textContent = txt;
     head.className = 'th-warn is-l' + w.level;
     head.hidden = false;
