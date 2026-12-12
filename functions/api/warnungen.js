@@ -115,26 +115,6 @@ function json(body, status, maxAge) {
 }
 
 export async function onRequestGet(context) {
-  // TEMP-DEBUG (vor dem Merge entfernen): prüft, welche DWD-Adressen aus Cloudflare erreichbar sind
-  if (new URL(context.request.url).searchParams.get('debug') === '1') {
-    const W = 'https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json';
-    const ids = Object.keys(CELLS).map((id) => `'${id}'`).join(',');
-    const tries = [
-      [upstreamUrl(), {}],
-      [W + '&typeName=dwd:Warngebiete_Gemeinden&propertyName=WARNCELLID,NAME&CQL_FILTER=' + encodeURIComponent(`WARNCELLID IN (${ids})`), {}],
-      [W + '&typeName=dwd:Warnungen_Gemeinden&count=1&propertyName=WARNCELLID,NAME,AREADESC,EVENT,SEVERITY,URGENCY,ONSET,EXPIRES,STATUS,MSGTYPE,EC_II,EC_GROUP,IDENTIFIER,HEADLINE', {}],
-      [W + '&typeName=dwd:Warnungen_Gemeinden&count=1', {}],
-    ];
-    const out = [];
-    for (const [u, h] of tries) {
-      try {
-        const r = await fetch(u, { headers: h });
-        const t = await r.text();
-        out.push({ u: u.slice(0, 120), status: r.status, type: r.headers.get('content-type'), len: t.length, head: t.replace(/\[\[\[[^\]]*\][^"]*/g,'[geo]').slice(0, 2500) });
-      } catch (e) { out.push({ u: u.slice(0, 120), error: String(e) }); }
-    }
-    return json(out, 200, 0);
-  }
   const cache = caches.default;
   const key = new Request(new URL('/api/warnungen?v=1', context.request.url).toString());
 
