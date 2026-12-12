@@ -978,3 +978,31 @@ other = "Status"
 other = "Diese Route ist geplant, aber noch nicht gefahren. Strecke und Höhenmeter stammen aus der Routenplanung, nicht von Strava. Fahrzeit und Tempo gibt es erst nach der ersten Fahrt."
 [plan_source_note]
 other = "Geplante Route, Zahlen aus der Routenplanung."
+
+# Heute-Hinweis im Kopf der Tourseite (layouts/touren/single.html, assets/js/tourwind.js)
+[tt_k]
+other = "Heute"
+[tt_good]
+other = "Gut zu fahren."
+[tt_side]
+other = "Geht. Wind von der Seite."
+[tt_loop_bad]
+other = "Heimweg gegen den Wind."
+[tt_line_bad]
+other = "Lieber andersrum fahren."
+[tt_calm]
+other = "Wind egal."
+[tt_storm]
+other = "Sehr windig. Egal wie rum."
+[tt_wind]
+other = "Gerade %s, %s km/h."
+[tt_wind_calm]
+other = "Kaum Wind, %s km/h."
+[tt_rain_now]
+other = "Gerade nass."
+[tt_rain_from]
+other = "Regen ab %s Uhr."
+[tt_dry]
+other = "Die nächsten Stunden trocken."
+[tt_go]
+other = "Fahrradwetter"
