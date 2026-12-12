@@ -1006,3 +1006,67 @@ other = "Regen ab %s Uhr."
 other = "Die nächsten Stunden trocken."
 [tt_go]
 other = "Fahrradwetter"
+
+# Entlang der Touren (/unterwegs/ und Tourseiten), Daten aus OpenStreetMap
+[road_jump_along]
+other = "Entlang der Touren"
+[al_eyebrow]
+other = "Entlang der Touren"
+[al_title]
+other = "Wasser, Kaffee, Klo, Zug."
+[al_lead]
+other = "Was an meinen Runden liegt: Trinkwasser, Cafés und Toiletten bis %d m neben der Strecke, Bahnhöfe bis %s km. Mit Kilometer, damit du weißt, wann es kommt."
+[al_kind_wasser]
+other = "Wasser"
+[al_kind_cafe]
+other = "Cafés"
+[al_kind_wc]
+other = "Toiletten"
+[al_kind_bahn]
+other = "Bahnhöfe"
+[al_noname_wasser]
+other = "Trinkwasser"
+[al_noname_cafe]
+other = "Café ohne Namen"
+[al_noname_wc]
+other = "Öffentliche Toilette"
+[al_noname_bahn]
+other = "Bahnhof"
+[al_off]
+other = "%s m neben der Strecke"
+[al_on]
+other = "direkt an der Strecke"
+[al_free]
+other = "kostenlos"
+[al_fee]
+other = "kostenpflichtig"
+[al_seasonal]
+other = "nur in der Saison"
+[al_planned]
+other = "geplant"
+[al_none]
+other = "In OpenStreetMap ist entlang dieser Tour nichts davon eingetragen."
+[al_to_tour]
+other = "Zur Tour"
+[al_checked]
+other = "abgefragt am %s"
+[al_src]
+other = "Daten: <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">© OpenStreetMap-Mitwirkende</a>, ODbL. Wöchentlich automatisch aktualisiert, zuletzt am %s. OpenStreetMap ist nicht vollständig: Öffnungszeiten können fehlen oder veraltet sein, und nicht jedes Café ist eingetragen. Kilometer gemessen ab Beginn der GPX-Spur, die am Start gekürzt ist."
+[al_side_k]
+other = "Unterwegs auf der Tour"
+[al_side_all]
+other = "Alle Orte mit Kilometer"
+[al_side_src]
+other = "Aus <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, kann lückenhaft sein."
+[al_n_wasser]
+one = "{{ .Count }} Wasserstelle"
+other = "{{ .Count }} Wasserstellen"
+[al_n_cafe]
+one = "{{ .Count }} Café"
+other = "{{ .Count }} Cafés"
+[al_n_wc]
+one = "{{ .Count }} Toilette"
+other = "{{ .Count }} Toiletten"
+[al_n_bahn]
+one = "{{ .Count }} Bahnhof"
+other = "{{ .Count }} Bahnhöfe"

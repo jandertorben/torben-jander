@@ -1838,3 +1838,46 @@ html,body,.footer,.sec-alt,.sec-run{background:var(--bg-dark)}
 .wx-clothing-list span{overflow-wrap:anywhere}
 .wx-clothing-note{font-size:.84rem;line-height:1.5;color:inherit;opacity:.85;margin-top:.85rem}
 .wx-clothing-note:empty,.wx-clothing-list:empty{display:none}
+/* Entlang der Touren (/unterwegs/, dunkel) und Tourseiten-Seitenleiste */
+.entlang{border-top:1px solid var(--line)}
+.al-k-wasser{--al:#8ed3c3}.al-k-cafe{--al:#C4A574}.al-k-wc{--al:#d8d2c6}.al-k-bahn{--al:#e07a5f}
+.al-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.6rem 0 1.4rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.al-legend li,.al-c,.al-what,.ts-orte-c li{display:inline-flex;align-items:center;gap:.45rem}
+.al-legend i,.al-c i,.al-what i,.ts-orte i{width:.6rem;height:.6rem;border-radius:50%;background:var(--al);flex:none;display:inline-block}
+.al-list{display:grid;gap:.6rem;max-width:62rem}
+.al-tour{border:1px solid var(--line-2);border-radius:6px;background:var(--bg-3)}
+.al-tour[open]{border-color:var(--accent)}
+.al-tour summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1.4rem;padding:1rem 1.2rem;cursor:pointer;list-style:none}
+.al-tour summary::-webkit-details-marker{display:none}
+.al-tour summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-size:1.2rem;line-height:1}
+.al-tour[open] summary::after{content:"–"}
+.al-name{font-size:1.15rem;color:var(--ink);flex:1 1 16rem}
+.al-planned{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-left:.4rem}
+.al-counts{display:flex;gap:1rem;font-size:.95rem;color:var(--ink)}
+.al-c.is-zero{opacity:.35}
+.al-items{border-top:1px solid var(--line);padding:.4rem 1.2rem .2rem!important;display:grid}
+.al-items li{display:grid;grid-template-columns:5.2rem 7.5rem 1fr;gap:.3rem 1rem;padding:.7rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.al-items li:last-child{border-bottom:0}
+.al-km{color:var(--accent);font-size:.9rem}
+.al-kind{font-size:.85rem;color:var(--ink-2)}
+.al-desc a{color:var(--ink);text-decoration-color:var(--line-2)}
+.al-desc a:hover{text-decoration-color:var(--accent)}
+.al-desc small{display:block;color:var(--muted);font-size:.85rem;margin-top:.15rem;overflow-wrap:anywhere}
+@media (max-width:640px){.al-items li{grid-template-columns:4.6rem 1fr}.al-desc{grid-column:2}}
+.al-none{padding:1rem 1.2rem;color:var(--muted);border-top:1px solid var(--line)}
+.al-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;padding:.8rem 1.2rem 1rem;border-top:1px solid var(--line);font-size:.9rem}
+.al-foot a{color:var(--accent)}
+.al-foot .mono{color:var(--muted);font-size:.8rem}
+.al-src{margin-top:1.6rem;max-width:62rem;font-size:.85rem;line-height:1.55;color:var(--muted)}
+.al-src a{color:var(--ink-2)}
+.al-legend,.al-items,.ts-orte-c,.ts-orte-l{list-style:none;padding-left:0}
+.ts-orte-c{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.85rem;color:var(--text-on-light)}
+.ts-orte-c .is-zero{opacity:.4}
+.ts-orte-l{margin-top:.8rem;display:grid;gap:.4rem;font-size:.92rem}
+.ts-orte-l li{display:flex;align-items:center;gap:.5rem}
+.ts-orte-l .mono{min-width:4.4rem;font-size:.8rem;color:var(--accent-ink)}
+.ts-orte-l a{color:var(--text-on-light)}
+.ts-orte-none{font-size:.92rem;color:#45413a}
+.ts-orte .al-k-wasser{--al:#2f7f6f}.ts-orte .al-k-cafe{--al:#8a6c3e}.ts-orte .al-k-wc{--al:#9a9286}.ts-orte .al-k-bahn{--al:#c0563c}
+.ts-orte-src{margin-top:.6rem;font-size:.78rem;color:#6b655c}
+.ts-orte-src a{color:inherit}

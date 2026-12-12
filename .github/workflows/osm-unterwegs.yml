@@ -1,0 +1,43 @@
+name: Orte entlang der Touren aus OpenStreetMap
+
+# Wasserstellen, Cafés, Toiletten und Bahnhöfe entlang der Touren (data/unterwegs.json).
+# Läuft wöchentlich, committet nur bei Änderungen; der Push löst den Cloudflare-Build aus.
+# Fällt Overpass aus, bleiben die letzten Daten stehen (siehe scripts/osm_unterwegs.py).
+on:
+  schedule:
+    - cron: "23 4 * * 1"      # montags 04:23 UTC, nach den Reparaturstationen
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/osm_unterwegs.py"
+      - ".github/workflows/osm-unterwegs.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: osm-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Orte holen
+        run: python3 scripts/osm_unterwegs.py
+      - name: Änderungen committen
+        run: |
+          git config user.name "osm-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/unterwegs.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "data: Orte entlang der Touren vom $(date -u +%Y-%m-%d)"
+            git pull --rebase --autostash || true
+            git push
+          fi
