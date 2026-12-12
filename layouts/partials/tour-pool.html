@@ -1,0 +1,14 @@
+{{- /* Touren für Wind-Empfehlungen (Tour-Tipp im Planer, Tour des Tages).
+     Nur gefahrene Runden aus data/gpx.json mit Route, die neuesten 10.
+     Titel, Link und Untergrund kommen von der Tourseite, sonst Strava. Rückgabe: slice von dict. */ -}}
+{{- $tours := slice }}
+{{- $list := site.Data.gpx.tours | default slice }}
+{{- $tp := site.GetPage "/touren" }}
+{{- range first 10 $list }}
+  {{- $id := .id }}{{ $km := .km }}{{ $url := printf "https://www.strava.com/activities/%s" .id }}{{ $title := .name }}{{ $ground := "" }}
+  {{- with $tp }}{{ range .RegularPages }}{{ if eq .Params.tour.id $id }}{{ $url = .RelPermalink }}{{ $title = .Title }}{{ $ground = .Params.untergrund }}{{ end }}{{ end }}{{ end }}
+  {{- with .route }}{{ $r := . }}{{ with .d }}
+  {{- $tours = $tours | append (dict "id" $id "title" $title "url" $url "km" (lang.FormatNumber 0 (float $km)) "untergrund" $ground "d" . "w" ($r.w | default 1000) "h" ($r.h | default 610)) }}
+  {{- end }}{{ end }}
+{{- end }}
+{{- return $tours }}
