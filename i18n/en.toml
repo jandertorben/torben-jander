@@ -1215,3 +1215,39 @@ other = "rye"
 other = "mugwort"
 [pollen_ambrosia]
 other = "ragweed"
+
+# Daylight on ride pages (layouts/touren/single.html, assets/js/tourwind.js)
+[tl_k]
+other = "Daylight today"
+[tl_back]
+other = "back around %s"
+[tl_arrive]
+other = "at the finish around %s"
+[tl_ok]
+other = "Leave now and, at my riding time, you are %s, %s before sunset (%s)."
+[tl_late]
+other = "Leave now and, at my riding time, you are only %s, %s after sunset (%s). Take lights."
+[tl_latest]
+other = "Latest start to finish in daylight: %s."
+[tl_night]
+other = "Still dark, light from %s. Sunset %s."
+[tl_dark]
+other = "Already dark today. Tomorrow light from %s to %s."
+[tl_long]
+other = "Not quite doable in daylight: my riding time (%s) is longer than the day (%s to %s). Take lights."
+[tl_long_tomorrow]
+other = "Already dark today. Tomorrow it is not quite doable in daylight either: my riding time (%s) is longer than the day (%s to %s)."
+[tl_sun]
+other = "Sunset today %s."
+[tl_sun_dark]
+other = "Already dark today. Tomorrow light from %s to %s."
+[tl_sun_gone]
+other = "Already dark today, sunset was at %s."
+[tl_hmin]
+other = "%s h %s min"
+[tl_min]
+other = "%s min"
+[tl_note]
+other = "Based on my moving time on this ride ({{ . }}, without breaks) and sunrise and sunset for Bremen. Add your breaks, and switch your lights on at dusk."
+[tl_note_planned]
+other = "This route has not been ridden yet, so there is no riding time, only sunrise and sunset for Bremen."

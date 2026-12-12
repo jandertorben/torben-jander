@@ -1215,3 +1215,39 @@ other = "Roggen"
 other = "Beifuß"
 [pollen_ambrosia]
 other = "Ambrosia"
+
+# Licht heute auf Tourseiten (layouts/touren/single.html, assets/js/tourwind.js)
+[tl_k]
+other = "Licht heute"
+[tl_back]
+other = "gegen %s Uhr zurück"
+[tl_arrive]
+other = "gegen %s Uhr am Ziel"
+[tl_ok]
+other = "Wer jetzt losfährt, ist mit meiner Fahrzeit %s, %s vor Sonnenuntergang (%s Uhr)."
+[tl_late]
+other = "Wer jetzt losfährt, ist mit meiner Fahrzeit erst %s, %s nach Sonnenuntergang (%s Uhr). Licht mitnehmen."
+[tl_latest]
+other = "Spätester Start im Hellen: %s Uhr."
+[tl_night]
+other = "Noch dunkel, hell ab %s Uhr. Sonnenuntergang %s Uhr."
+[tl_dark]
+other = "Heute schon dunkel. Morgen hell von %s bis %s Uhr."
+[tl_long]
+other = "Im Hellen nicht ganz zu schaffen: Meine Fahrzeit (%s) ist länger als der helle Tag (%s bis %s Uhr). Licht mitnehmen."
+[tl_long_tomorrow]
+other = "Heute schon dunkel. Auch morgen nicht ganz im Hellen zu schaffen: Meine Fahrzeit (%s) ist länger als der helle Tag (%s bis %s Uhr)."
+[tl_sun]
+other = "Sonnenuntergang heute %s Uhr."
+[tl_sun_dark]
+other = "Heute schon dunkel. Morgen hell von %s bis %s Uhr."
+[tl_sun_gone]
+other = "Heute schon dunkel, Sonnenuntergang war %s Uhr."
+[tl_hmin]
+other = "%s h %s min"
+[tl_min]
+other = "%s min"
+[tl_note]
+other = "Gerechnet mit meiner reinen Fahrzeit auf dieser Tour ({{ . }}, ohne Pausen) und Sonnenauf- und -untergang für Bremen. Pausen kommen dazu, in der Dämmerung schon Licht an."
+[tl_note_planned]
+other = "Die Runde ist noch nicht gefahren, darum gibt es keine Fahrzeit, nur Sonnenauf- und -untergang für Bremen."
