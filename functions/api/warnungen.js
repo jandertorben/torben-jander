@@ -115,6 +115,14 @@ function json(body, status, maxAge) {
 }
 
 export async function onRequestGet(context) {
+  // TEMP-DEBUG (vor dem Merge entfernen): zeigt die Rohantwort des DWD
+  if (new URL(context.request.url).searchParams.get('debug') === '1') {
+    try {
+      const r = await fetch(upstreamUrl(), { headers: { 'User-Agent': 'torben-jander.me warnungen', Accept: 'application/json' } });
+      const t = await r.text();
+      return json({ status: r.status, type: r.headers.get('content-type'), url: upstreamUrl(), body: t.slice(0, 3000) }, 200, 0);
+    } catch (e) { return json({ error: String(e) }, 200, 0); }
+  }
   const cache = caches.default;
   const key = new Request(new URL('/api/warnungen?v=1', context.request.url).toString());
 
