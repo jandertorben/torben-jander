@@ -1127,3 +1127,177 @@ other = "Die Tour des Tages wird aus der Windvorhersage für Bremen ausgesucht. 
 other = "Windvorhersage:"
 [td_plan]
 other = "Andere Uhrzeit planen"
+
+# Amtliche Hinweise vom DWD (layouts/partials/dwd.html, dwd-cfg.html, assets/js/dwd.js)
+[dwd_eyebrow]
+other = "Amtlich · Deutscher Wetterdienst"
+[dwd_none]
+other = "Keine Wetterwarnung für Bremen und die Gemeinden entlang der Touren."
+[dwd_fail]
+other = "Die Warnungen des DWD kommen gerade nicht an. Darum hier keine Aussage."
+[dwd_go]
+other = "Warnungen beim DWD"
+[dwd_area]
+other = "Bremen und 17 Gemeinden entlang der Touren, von Lemwerder bis Achim und Wildeshausen"
+[dwd_source]
+other = "Quelle:"
+[dwd_name]
+other = "Deutscher Wetterdienst"
+[dwd_l1]
+other = "Wetterwarnung"
+[dwd_l2]
+other = "Markantes Wetter"
+[dwd_l3]
+other = "Unwetter"
+[dwd_l4]
+other = "Extremes Unwetter"
+[dwd_level_k]
+other = "Stufe %s von 4"
+[dwd_today]
+other = "heute %s Uhr"
+[dwd_day]
+other = "%s %s Uhr"
+[dwd_until]
+other = "Bis %s"
+[dwd_from]
+other = "Ab %s"
+[dwd_range]
+other = "%s bis %s"
+[dwd_open]
+other = "Gilt jetzt"
+[dwd_more]
+other = "%s und %s weitere"
+[dwd_plus]
+other = "dazu %s weitere Warnungen"
+[dwd_plus1]
+other = "dazu eine weitere Warnung"
+[dwd_details]
+other = "Wortlaut des DWD"
+[dwd_k]
+other = "DWD-Warnung"
+[dwd_tour_go]
+other = "Details"
+[pollen_k]
+other = "Pollenflug"
+[pollen_today]
+other = "Heute: %s."
+[pollen_tomorrow]
+other = "Morgen: %s."
+[pollen_none]
+other = "keine Belastung"
+[pollen_stand]
+other = "DWD-Pollenflug-Gefahrenindex, westliches Niedersachsen/Bremen, Stand %s, %s Uhr"
+[pollen_l0]
+other = "keine"
+[pollen_l01]
+other = "keine bis gering"
+[pollen_l1]
+other = "gering"
+[pollen_l12]
+other = "gering bis mittel"
+[pollen_l2]
+other = "mittel"
+[pollen_l23]
+other = "mittel bis hoch"
+[pollen_l3]
+other = "hoch"
+[pollen_hasel]
+other = "Hasel"
+[pollen_erle]
+other = "Erle"
+[pollen_esche]
+other = "Esche"
+[pollen_birke]
+other = "Birke"
+[pollen_graeser]
+other = "Gräser"
+[pollen_roggen]
+other = "Roggen"
+[pollen_beifuss]
+other = "Beifuß"
+[pollen_ambrosia]
+other = "Ambrosia"
+
+# Licht heute auf Tourseiten (layouts/touren/single.html, assets/js/tourwind.js)
+[tl_k]
+other = "Licht heute"
+[tl_back]
+other = "gegen %s Uhr zurück"
+[tl_arrive]
+other = "gegen %s Uhr am Ziel"
+[tl_ok]
+other = "Wer jetzt losfährt, ist mit meiner Fahrzeit %s, %s vor Sonnenuntergang (%s Uhr)."
+[tl_late]
+other = "Wer jetzt losfährt, ist mit meiner Fahrzeit erst %s, %s nach Sonnenuntergang (%s Uhr). Licht mitnehmen."
+[tl_latest]
+other = "Spätester Start im Hellen: %s Uhr."
+[tl_night]
+other = "Noch dunkel, hell ab %s Uhr. Sonnenuntergang %s Uhr."
+[tl_dark]
+other = "Heute schon dunkel. Morgen hell von %s bis %s Uhr."
+[tl_long]
+other = "Im Hellen nicht ganz zu schaffen: Meine Fahrzeit (%s) ist länger als der helle Tag (%s bis %s Uhr). Licht mitnehmen."
+[tl_long_tomorrow]
+other = "Heute schon dunkel. Auch morgen nicht ganz im Hellen zu schaffen: Meine Fahrzeit (%s) ist länger als der helle Tag (%s bis %s Uhr)."
+[tl_sun]
+other = "Sonnenuntergang heute %s Uhr."
+[tl_sun_dark]
+other = "Heute schon dunkel. Morgen hell von %s bis %s Uhr."
+[tl_sun_gone]
+other = "Heute schon dunkel, Sonnenuntergang war %s Uhr."
+[tl_hmin]
+other = "%s h %s min"
+[tl_min]
+other = "%s min"
+[tl_note]
+other = "Gerechnet mit meiner reinen Fahrzeit auf dieser Tour ({{ . }}, ohne Pausen) und Sonnenauf- und -untergang für Bremen. Pausen kommen dazu, in der Dämmerung schon Licht an."
+[tl_note_planned]
+other = "Die Runde ist noch nicht gefahren, darum gibt es keine Fahrzeit, nur Sonnenauf- und -untergang für Bremen."
+
+# Wochenend-Vorschau (layouts/partials/wochenende.html, assets/js/weekend.js)
+[wk_eyebrow]
+other = "Wochenende"
+[wk_title]
+other = "Samstag oder Sonntag?"
+[wk_window]
+other = "%s–%s Uhr"
+[wk_best]
+other = "Passt besser"
+[wk_rain_from]
+other = "Regen möglich ab %s Uhr, bis %s %"
+[wk_dry]
+other = "Trocken, Regenrisiko höchstens %s %"
+[wk_temp]
+other = "%s bis %s °C"
+[wk_temp1]
+other = "%s °C"
+[wk_feels]
+other = "gefühlt ab %s °C"
+[wk_tour_k]
+other = "Runde:"
+[wk_dir_tail]
+other = "raus nach %s, heim mit Rückenwind"
+[wk_dir_out]
+other = "raus nach %s, passt von allen Runden am besten"
+[wk_calm]
+other = "kaum Wind, Richtung egal"
+[wk_storm]
+other = "Zu viel Wind für eine Tourenempfehlung. Amtliche Warnungen beachten."
+[wk_better]
+other = "%s passt besser: %s."
+[wk_similar]
+other = "Beide Tage sind ähnlich. Nimm den, der dir besser passt."
+[wk_only]
+other = "Vom Wochenende ist nur noch der %s übrig."
+[wk_r_dry]
+other = "trocken"
+[wk_r_drier]
+other = "weniger Regen"
+[wk_r_wind]
+other = "weniger Wind"
+[wk_r_warm]
+other = "wärmer"
+[wk_r_overall]
+other = "unterm Strich etwas besser"
+[wk_note]
+other = "Aus der stündlichen Vorhersage für Bremen, Fahrfenster ab 8 Uhr bis Sonnenuntergang. Die Runde ist die, bei der der Wind auf der zweiten Hälfte am meisten hilft. Wochenendvorhersagen ändern sich noch, am Vorabend noch mal reinschauen."

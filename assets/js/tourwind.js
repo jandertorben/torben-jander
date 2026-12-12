@@ -63,7 +63,41 @@
     return v;
   }
 
-  var api = { isLoop: isLoop, lineBearing: lineBearing, tourTip: tourTip, verdict: verdict, todayKey: todayKey };
+  // Licht: Schaffe ich die Tour heute noch im Hellen? Gerechnet mit der echten Fahrzeit der Tour
+  // (Strava, reine Bewegungszeit ohne Pausen) und Sonnenauf- und -untergang aus /api/wind (Open-Meteo).
+  // nowIso und Zeiten in den Tagen: 'YYYY-MM-DDTHH:MM' Ortszeit Bremen. movingSec darf fehlen (geplante Touren).
+  // Ergebnis: { kind, rise, set, back, latest, margin } – Zeiten als 'HH:MM', margin in Minuten.
+  //   kind: 'ok' (jetzt los, im Hellen zurück) | 'late' (jetzt los, zurück erst nach Sonnenuntergang)
+  //         | 'night' (noch vor Sonnenaufgang) | 'dark' (schon nach Sonnenuntergang, Angaben für morgen)
+  //         | 'long' (Fahrzeit länger als der helle Tag) | 'sun' / 'sunDark' (ohne Fahrzeit)
+  function mins(iso) { var m = /T(\d{2}):(\d{2})/.exec(iso || ''); return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null; }
+  function hm(x) { x = ((x % 1440) + 1440) % 1440; var h = Math.floor(x / 60), m = x % 60; return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
+  function lightPlan(nowIso, days, movingSec) {
+    if (!nowIso || !days || !days.length) return null;
+    var today = String(nowIso).slice(0, 10), i = 0;
+    for (var k = 0; k < days.length; k++) if (days[k].date === today) { i = k; break; }
+    var d0 = days[i], d1 = days[i + 1];
+    var now = mins(nowIso), rise = mins(d0 && d0.sunrise), set = mins(d0 && d0.sunset);
+    if (now === null || rise === null || set === null) return null;
+    var M = typeof movingSec === 'number' && movingSec > 0 ? Math.round(movingSec / 60) : null;
+    function latestOf(r, s) { return M === null || s - M < r ? null : Math.floor((s - M) / 5) * 5; }
+    if (now >= set) {
+      var r1 = mins(d1 && d1.sunrise), s1 = mins(d1 && d1.sunset);
+      if (r1 === null || s1 === null) return { kind: 'sunDark', set: hm(set) };
+      if (M === null) return { kind: 'sunDark', rise: hm(r1), set: hm(s1) };
+      var l1 = latestOf(r1, s1);
+      return { kind: l1 === null ? 'long' : 'dark', tomorrow: true, rise: hm(r1), set: hm(s1), latest: l1 === null ? null : hm(l1) };
+    }
+    if (M === null) return { kind: 'sun', rise: hm(rise), set: hm(set) };
+    var latest = latestOf(rise, set);
+    if (latest === null) return { kind: 'long', rise: hm(rise), set: hm(set) };
+    if (now < rise) return { kind: 'night', rise: hm(rise), set: hm(set), latest: hm(latest) };
+    var back = now + M;
+    if (back <= set) return { kind: 'ok', set: hm(set), back: hm(back), latest: now < latest ? hm(latest) : null, margin: set - back };
+    return { kind: 'late', set: hm(set), back: hm(back), margin: back - set };
+  }
+
+  var api = { isLoop: isLoop, lineBearing: lineBearing, tourTip: tourTip, verdict: verdict, todayKey: todayKey, lightPlan: lightPlan };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var box = document.querySelector('[data-tw]');
@@ -87,7 +121,36 @@
     : fill(c.line, c.to[idx(tip.out)], c.wind[idx(tip.best)]);
 
   var now = box.querySelector('[data-tw-now]');
-  if (!(now || today) || !global.fetch) return;
+  var lightBox = document.querySelector('[data-tl]');
+  if (!(now || today || lightBox) || !global.fetch) return;
+
+  function berlinNow() {
+    try {
+      return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).replace(' ', 'T');
+    } catch (e) { return null; }
+  }
+  function dur(m) {
+    var h = Math.floor(m / 60), r = m % 60;
+    return h ? fill(c.light.hmin, h, r) : fill(c.light.min, r);
+  }
+  // Seitenleiste: Licht heute
+  function fillLight(w) {
+    var L = c.light;
+    if (!lightBox || !L) return;
+    var p = lightPlan(berlinNow(), w.days, c.moving);
+    if (!p) return;
+    var at = tip.loop ? L.back : L.arrive, t;
+    if (p.kind === 'ok') t = fill(L.ok, fill(at, p.back), dur(p.margin), p.set) + (p.latest ? ' ' + fill(L.latest, p.latest) : '');
+    else if (p.kind === 'late') t = fill(L.late, fill(at, p.back), dur(p.margin), p.set);
+    else if (p.kind === 'night') t = fill(L.night, p.rise, p.set) + ' ' + fill(L.latest, p.latest);
+    else if (p.kind === 'dark') t = fill(L.dark, p.rise, p.set) + (p.latest ? ' ' + fill(L.latest, p.latest) : '');
+    else if (p.kind === 'long') t = fill(p.tomorrow ? L.longTomorrow : L.long, c.duration, p.rise, p.set);
+    else if (p.kind === 'sun') t = fill(L.sun, p.set);
+    else if (p.kind === 'sunDark') t = p.rise ? fill(L.sunDark, p.rise, p.set) : fill(L.sunGone, p.set);
+    lightBox.querySelector('[data-tl-txt]').textContent = t;
+    lightBox.className = 'ts-light is-' + p.kind;
+    lightBox.hidden = false;
+  }
 
   // Kopf der Tourseite: Urteil, Wind in echten Zahlen, Regen in den nächsten Stunden.
   function fillToday(w) {
@@ -118,6 +181,7 @@
     .then(function (w) {
       if (!w || typeof w.speed !== 'number' || typeof w.dir !== 'number') return;
       fillToday(w);
+      fillLight(w);
       if (!now) return;
       var v = verdict(tip, w.speed, w.gusts, w.dir);
       if (!v) return;

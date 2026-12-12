@@ -33,6 +33,16 @@
     {{- if $t.planned }}<p class="th-plan">{{ T "tour_planned_note" }}</p>{{ end }}
     {{- /* Heute-Hinweis: kurzes Urteil aus dem aktuellen Wind in Bremen (tourwind.js, gleiche Rechnung wie der Wind-Tipp unten).
          Bleibt verborgen, bis echte Daten da sind. Ohne Route oder ohne JavaScript erscheint er nicht. */}}
+    {{- /* Amtliche Warnung des DWD für Bremen und Umland (dwd.js). Erscheint nur, wenn es eine gibt. */}}
+    {{- with site.GetPage "/wetter" }}
+    {{ partial "dwd-cfg.html" . }}
+    <p class="th-warn" data-dwd-tour hidden>
+      <span class="tt-k">{{ T "dwd_k" }}</span>
+      <b class="tt-h" data-dwd-h></b>
+      <span class="tt-txt" data-dwd-txt></span>
+      <a class="tt-go" href="{{ .RelPermalink }}#dwd">{{ T "dwd_tour_go" }} <span aria-hidden="true">→</span></a>
+    </p>
+    {{- end }}
     {{- if $t.route }}{{ with site.GetPage "/wetter" }}
     <p class="th-today" data-tw-today hidden>
       <span class="tt-k">{{ T "tt_k" }}</span>
@@ -130,6 +140,9 @@
             "line" (T "tw_line")
             "stand" (T "wind_stand")
             "today" (dict "calm" (T "tt_calm") "storm" (T "tt_storm") "good" (T "tt_good") "side" (T "tt_side") "loop_bad" (T "tt_loop_bad") "line_bad" (T "tt_line_bad") "wind" (T "tt_wind") "wind_calm" (T "tt_wind_calm") "rain_now" (T "tt_rain_now") "rain_from" (T "tt_rain_from") "dry" (T "tt_dry"))
+            "moving" ($t.moving_time | default 0)
+            "duration" ($t.duration | default "")
+            "light" (dict "back" (T "tl_back") "arrive" (T "tl_arrive") "ok" (T "tl_ok") "late" (T "tl_late") "latest" (T "tl_latest") "night" (T "tl_night") "dark" (T "tl_dark") "long" (T "tl_long") "longTomorrow" (T "tl_long_tomorrow") "sun" (T "tl_sun") "sunDark" (T "tl_sun_dark") "sunGone" (T "tl_sun_gone") "hmin" (T "tl_hmin") "min" (T "tl_min"))
             "now" (dict "calm" (T "tw_now_calm") "loop_good" (T "tw_now_loop_good") "loop_side" (T "tw_now_loop_side") "loop_bad" (T "tw_now_loop_bad") "line_good" (T "tw_now_line_good") "line_side" (T "tw_now_line_side") "line_bad" (T "tw_now_line_bad"))
           }}
           <script type="application/json" id="tw-cfg">{{ $tw | jsonify | safeJS }}</script>
@@ -141,6 +154,15 @@
           {{- with site.GetPage "/unterwegs" }}
           <a class="ts-road" href="{{ .RelPermalink }}">{{ T "tour_road_go" }} <span aria-hidden="true">→</span></a>
           {{- end }}
+        </div>
+        {{- end }}
+        {{- /* Licht heute: Schaffe ich die Tour noch im Hellen? (tourwind.js, Sonnenzeiten von Open-Meteo,
+             Fahrzeit aus Strava). Ohne Daten bleibt der Block verborgen. */}}
+        {{- if $t.route }}
+        <div class="ts-light" data-tl hidden>
+          <p class="ts-k">{{ T "tl_k" }}</p>
+          <p class="ts-light-t" data-tl-txt></p>
+          <p class="ts-light-note">{{ if $t.moving_time }}{{ T "tl_note" $t.duration }}{{ else }}{{ T "tl_note_planned" }}{{ end }} {{ T "wind_source" }} <a href="https://open-meteo.com" rel="noopener" target="_blank">Open-Meteo.com</a></p>
         </div>
         {{- end }}
         {{ partial "tour-orte.html" . }}

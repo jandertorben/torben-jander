@@ -1,0 +1,39 @@
+{{- /* Wochenend-Vorschau (nur /wetter/, Donnerstag bis Sonntag). Logik in assets/js/weekend.js,
+     Daten von /api/forecast (Open-Meteo). Ohne JavaScript oder ohne Vorhersage bleibt der Abschnitt verborgen. */ -}}
+{{- $tours := partial "tour-pool.html" . }}
+{{- with $tours }}
+{{- $cfg := dict
+  "tours" $tours
+  "dirs" (slice (T "wind_n") (T "wind_ne") (T "wind_e") (T "wind_se") (T "wind_s") (T "wind_sw") (T "wind_w") (T "wind_nw"))
+  "to" (slice (T "tw_to_n") (T "tw_to_ne") (T "tw_to_e") (T "tw_to_se") (T "tw_to_s") (T "tw_to_sw") (T "tw_to_w") (T "tw_to_nw"))
+  "wind" (T "td_wind")
+  "windVar" (T "td_wind_var")
+  "gusts" (T "td_gusts")
+  "window" (T "wk_window")
+  "best" (T "wk_best")
+  "rainFrom" (T "wk_rain_from")
+  "dry" (T "wk_dry")
+  "temp" (T "wk_temp")
+  "temp1" (T "wk_temp1")
+  "feels" (T "wk_feels")
+  "tourK" (T "wk_tour_k")
+  "dirTail" (T "wk_dir_tail")
+  "dirOut" (T "wk_dir_out")
+  "calm" (T "wk_calm")
+  "storm" (T "wk_storm")
+  "better" (T "wk_better")
+  "similar" (T "wk_similar")
+  "only" (T "wk_only")
+  "reasons" (dict "dry" (T "wk_r_dry") "drier" (T "wk_r_drier") "wind" (T "wk_r_wind") "warm" (T "wk_r_warm") "overall" (T "wk_r_overall"))
+}}
+<section class="sec wk" id="wochenende" aria-labelledby="wk-h" hidden>
+  <script type="application/json" id="wk-cfg">{{ $cfg | jsonify | safeJS }}</script>
+  <div class="wrap">
+    <p class="eyebrow">{{ T "wk_eyebrow" }}</p>
+    <h2 id="wk-h" class="sec-h">{{ T "wk_title" }}</h2>
+    <p class="lead wk-say" aria-live="polite"></p>
+    <ul class="wk-days"></ul>
+    <p class="wk-src">{{ T "wk_note" }} {{ T "td_source" }} <a href="https://open-meteo.com" rel="noopener" target="_blank">Open-Meteo.com</a></p>
+  </div>
+</section>
+{{- end }}

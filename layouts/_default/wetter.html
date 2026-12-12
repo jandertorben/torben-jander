@@ -6,10 +6,12 @@
     <h1 id="wetter-h" class="hero-h">{{ replace .Title "Fahrradwetter" "Fahrrad&shy;wetter" | safeHTML }}</h1>
     <p class="hero-tag">{{ T "wx_tag" }}</p>
     <p class="hero-text">{{ T "wx_page_lead" }}</p>
+    {{ partial "dwd.html" . }}
   </div>
 </section>
 {{ partial "wind.html" (dict "page" . "full" true) }}
 {{ partial "tour-des-tages.html" (dict "light" true "weather" false) }}
+{{ partial "wochenende.html" . }}
 {{ partial "planer.html" . }}
 {{ partial "matsch.html" . }}
 <noscript><section class="sec page-sec"><div class="wrap"><p class="lead">{{ T "wx_page_lead" }}</p></div></section></noscript>

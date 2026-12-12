@@ -1901,3 +1901,67 @@ html,body,.footer,.sec-alt,.sec-run{background:var(--bg-dark)}
 .tday.sec-light .td-head,.tday.sec-light .td-alt,.tday.sec-light .td-src{color:#45413a}
 .tday.sec-light .td-alt a,.tday.sec-light .td-src a,.tday.sec-light .td-fallback a{color:var(--accent-ink)}
 .tday.sec-light .td-fallback{border-color:rgba(28,27,25,.25)}
+
+/* ===== Amtliche Hinweise vom DWD: Warnungen und Pollenflug (/wetter/ im Kopf, Tourseiten) =====
+   Farben der Stufen angelehnt an die Warnfarben des DWD (gelb, orange, rot, violett), etwas ruhiger. */
+.dwd,.th-warn{--dwd-c:var(--accent)}
+.dwd.is-l1,.dwd-w.is-l1,.th-warn.is-l1{--dwd-c:#e2c04a}
+.dwd.is-l2,.dwd-w.is-l2,.th-warn.is-l2{--dwd-c:#e08a3c}
+.dwd.is-l3,.dwd-w.is-l3,.th-warn.is-l3{--dwd-c:#d0503f}
+.dwd.is-l4,.dwd-w.is-l4,.th-warn.is-l4{--dwd-c:#a54a8e}
+.dwd{margin-top:1.8rem;max-width:46rem;padding:1rem 1.15rem;background:rgba(11,10,8,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-left:3px solid var(--accent);border-radius:2px;color:var(--text-on-dark);font-size:.95rem;line-height:1.5}
+.dwd.is-fail{border-left-color:rgba(244,239,230,.35)}
+.dwd p{margin:0}
+.dwd-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem!important}
+.dwd-none,.dwd-fail{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:.01em}
+.dwd-fail{font-family:var(--body);font-weight:400;font-size:.95rem}
+.dwd a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--border-subtle)}
+.dwd a:hover,.dwd a:focus-visible{color:var(--accent-hover);border-bottom-color:currentColor}
+.dwd-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.dwd-w{padding-left:.8rem;border-left:3px solid var(--dwd-c)}
+.dwd-w-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem}
+.dwd-lv{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dwd-c)}
+.dwd-w-h{font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:.01em;line-height:1.2}
+.dwd-w-meta{margin-top:.2rem!important;font-size:.78rem;letter-spacing:.03em;color:rgba(244,239,230,.75)}
+.dwd-w-det{margin-top:.35rem;font-size:.9rem;color:rgba(244,239,230,.85)}
+.dwd-w-det summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.dwd-w-det p{margin-top:.4rem!important;max-width:60ch}
+.dwd-w-ins{font-style:italic}
+.dwd-pollen{margin-top:.8rem!important;padding-top:.7rem;border-top:1px solid rgba(244,239,230,.14)}
+.dwd-pk{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-right:.3rem}
+.dwd-ps{display:block;margin-top:.15rem;font-size:.7rem;letter-spacing:.03em;color:rgba(244,239,230,.6)}
+.dwd-ps:empty{display:none}
+.dwd-src{margin-top:.8rem!important;font-size:.7rem;letter-spacing:.03em;line-height:1.55;color:rgba(244,239,230,.6)}
+.th-warn{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .6rem;margin:1.8rem 0 0;max-width:44rem;padding:.55rem .8rem .55rem .9rem;border-left:3px solid var(--dwd-c);background:rgba(11,10,8,.55);font-size:.95rem;line-height:1.5;color:rgba(244,239,230,.82)}
+.th-warn + .th-today{margin-top:.6rem}
+.th-warn .tt-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dwd-c)}
+.th-warn .tt-h{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.01em;color:var(--text-on-dark)}
+.th-warn .tt-go{color:var(--accent);text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--border-subtle)}
+.th-warn .tt-go:hover,.th-warn .tt-go:focus-visible{color:var(--accent-hover);border-bottom-color:currentColor}
+
+/* Tourseite: Licht heute */
+.ts-light{border-top:1px solid rgba(28,27,25,.14);padding-top:1.2rem;color:var(--text-on-light)}
+.ts-light .ts-k{display:block;margin:0 0 .6rem;color:var(--accent-ink)}
+.ts-light-t{margin:0;padding:.75rem .9rem;border-left:3px solid var(--accent);background:rgba(28,27,25,.05);font-size:.95rem;line-height:1.55}
+.ts-light.is-late .ts-light-t,.ts-light.is-long .ts-light-t,.ts-light.is-dark .ts-light-t,.ts-light.is-sunDark .ts-light-t,.ts-light.is-night .ts-light-t{border-left-color:#8a5a3c}
+.ts-light-note{margin:.6rem 0 0;font-size:.8rem;line-height:1.5;color:rgba(28,27,25,.6)}
+.ts-light-note a{color:inherit;text-decoration:underline;text-decoration-color:rgba(28,27,25,.3)}
+
+/* Wochenend-Vorschau (/wetter/) */
+.wk{border-top:1px solid var(--line)}
+.wk .wk-say{margin-bottom:clamp(1.4rem,3vw,2rem)}
+.wk-days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.wk-day{padding:1.2rem 1.3rem;border:1px solid var(--line-2);border-left:3px solid var(--line-2);border-radius:3px;background:var(--bg-2)}
+.wk-day.is-best{border-left-color:var(--accent)}
+.wk-day p{margin:0}
+.wk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem}
+.wk-h strong{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.01em;color:var(--ink)}
+.wk-win{font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
+.wk-best{margin-left:auto;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.wk-facts{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.2rem;font-size:.95rem;color:var(--ink-2)}
+.wk-tour{margin-top:.8rem!important;padding-top:.7rem;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink-2)}
+.wk-tour a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--border-subtle)}
+.wk-tour a:hover{color:var(--accent-hover);border-bottom-color:currentColor}
+.wk-k{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wk-src{margin-top:1.4rem;font-size:.85rem;color:var(--muted);max-width:70ch}
+.wk-src a{color:var(--ink-2)}
