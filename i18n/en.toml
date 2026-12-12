@@ -1007,6 +1007,69 @@ other = "Dry for the next few hours."
 [tt_go]
 other = "Bike weather"
 
+# Along the rides (/en/unterwegs/ and ride pages), data from OpenStreetMap
+[road_jump_along]
+other = "Along the rides"
+[al_eyebrow]
+other = "Along the rides"
+[al_title]
+other = "Water, coffee, loo, train."
+[al_lead]
+other = "What lies along my routes: drinking water, cafés and toilets up to %d m off the route, railway stations up to %s km. With the kilometre, so you know when it's coming."
+[al_kind_wasser]
+other = "Water"
+[al_kind_cafe]
+other = "Cafés"
+[al_kind_wc]
+other = "Toilets"
+[al_kind_bahn]
+other = "Stations"
+[al_noname_wasser]
+other = "Drinking water"
+[al_noname_cafe]
+other = "Unnamed café"
+[al_noname_wc]
+other = "Public toilet"
+[al_noname_bahn]
+other = "Station"
+[al_off]
+other = "%s m off the route"
+[al_on]
+other = "right on the route"
+[al_free]
+other = "free"
+[al_fee]
+other = "fee"
+[al_seasonal]
+other = "seasonal only"
+[al_planned]
+other = "planned"
+[al_none]
+other = "OpenStreetMap has none of these along this ride."
+[al_to_tour]
+other = "To the ride"
+[al_checked]
+other = "checked %s"
+[al_src]
+other = "Data: <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">© OpenStreetMap contributors</a>, ODbL. Updated automatically every week, last on %s. OpenStreetMap is not complete: opening hours may be missing or out of date, and not every café is mapped. Kilometres are measured from the start of the GPX track, which is trimmed at the start."
+[al_side_k]
+other = "Along this ride"
+[al_side_all]
+other = "All places with kilometres"
+[al_side_src]
+other = "From <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, may be incomplete."
+[al_n_wasser]
+one = "{{ .Count }} water point"
+other = "{{ .Count }} water points"
+[al_n_cafe]
+one = "{{ .Count }} café"
+other = "{{ .Count }} cafés"
+[al_n_wc]
+one = "{{ .Count }} toilet"
+other = "{{ .Count }} toilets"
+[al_n_bahn]
+one = "{{ .Count }} station"
+other = "{{ .Count }} stations"
 # Ride of the day (home page and /en/weather/)
 [td_eyebrow]
 other = "Ride of the day"

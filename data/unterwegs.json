@@ -1,0 +1,831 @@
+{
+ "generated": "2026-12-12",
+ "radius": {
+  "nah": 300,
+  "bahn": 1500
+ },
+ "stale": [],
+ "tours": {
+  "21166053744": {
+   "checked": "2026-12-12",
+   "km": 23.0,
+   "items": [
+    {
+     "kind": "cafe",
+     "name": "Café in der Kulturscheune",
+     "osm": "node/12425232566",
+     "lat": 52.9874,
+     "lon": 8.81651,
+     "km": 18.9,
+     "off": 130,
+     "hours": "Tu-Fr 09:00-17:00; Sa 10:00-13:00"
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/10315546386",
+     "lat": 52.98736,
+     "lon": 8.81642,
+     "km": 18.9,
+     "off": 140,
+     "wheelchair": true
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/13134478827",
+     "lat": 52.99418,
+     "lon": 8.82093,
+     "km": 19.5,
+     "off": 300,
+     "fee": "no",
+     "wheelchair": true
+    }
+   ]
+  },
+  "21165191392": {
+   "checked": "2026-12-12",
+   "km": 26.6,
+   "items": [
+    {
+     "kind": "wc",
+     "name": "Krummhörens Kuhlen",
+     "osm": "way/158945591",
+     "lat": 53.02271,
+     "lon": 8.8273,
+     "km": 0.2,
+     "off": 200,
+     "hours": "24/7",
+     "fee": "no",
+     "wheelchair": true
+    },
+    {
+     "kind": "cafe",
+     "name": "Park Café",
+     "osm": "node/3646449478",
+     "lat": 53.03053,
+     "lon": 8.80437,
+     "km": 2.1,
+     "off": 220,
+     "hours": "Mo-Fr 09:30-18:00; Sa 09:30-18:30; Su off"
+    },
+    {
+     "kind": "cafe",
+     "name": "Pomodoro",
+     "osm": "node/2983539636",
+     "lat": 53.029,
+     "lon": 8.80491,
+     "km": 2.2,
+     "off": 110,
+     "hours": "Mo-Fr 10:00-19:00; Sa 10:00-18:00"
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/948516729",
+     "lat": 53.0291,
+     "lon": 8.80497,
+     "km": 2.2,
+     "off": 120,
+     "fee": "no",
+     "wheelchair": true
+    },
+    {
+     "kind": "cafe",
+     "name": "Starbucks",
+     "osm": "node/8749880560",
+     "lat": 53.02842,
+     "lon": 8.80578,
+     "km": 2.3,
+     "off": 30,
+     "hours": "Mo-Sa 10:00- 16:00"
+    },
+    {
+     "kind": "wc",
+     "name": "Toilette Ikea",
+     "osm": "node/7177204914",
+     "lat": 53.02652,
+     "lon": 8.80315,
+     "km": 2.5,
+     "off": 100,
+     "fee": "no",
+     "wheelchair": true
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/1668978299",
+     "lat": 53.02617,
+     "lon": 8.80027,
+     "km": 2.8,
+     "off": 180,
+     "fee": "no",
+     "wheelchair": true
+    }
+   ]
+  },
+  "21083485183": {
+   "checked": "2026-12-12",
+   "km": 48.4,
+   "items": [
+    {
+     "kind": "cafe",
+     "name": "Gartencafé",
+     "osm": "node/13125385831",
+     "lat": 53.04795,
+     "lon": 8.85834,
+     "km": 1.1,
+     "off": 50,
+     "hours": "Su-Tu 15:00-18:00"
+    },
+    {
+     "kind": "wasser",
+     "name": "Trinkwasserbrunnen",
+     "osm": "node/13030941601",
+     "lat": 53.06177,
+     "lon": 8.86502,
+     "km": 4.2,
+     "off": 50
+    },
+    {
+     "kind": "cafe",
+     "name": "Tchibo Prozente",
+     "osm": "node/2356314259",
+     "lat": 53.06248,
+     "lon": 8.86969,
+     "km": 4.5,
+     "off": 70,
+     "hours": "Mo-Fr 09:00-20:00; Sa 09:00-19:00"
+    },
+    {
+     "kind": "bahn",
+     "name": "Bremen-Sebaldsbrück",
+     "osm": "node/30007104",
+     "lat": 53.06122,
+     "lon": 8.88782,
+     "km": 5.5,
+     "off": 630
+    },
+    {
+     "kind": "bahn",
+     "name": "Bremen-Hemelingen",
+     "osm": "node/24965627",
+     "lat": 53.05394,
+     "lon": 8.88717,
+     "km": 6.3,
+     "off": 340
+    },
+    {
+     "kind": "bahn",
+     "name": "Achim",
+     "osm": "node/3600180679",
+     "lat": 53.01588,
+     "lon": 9.03146,
+     "km": 21.8,
+     "off": 540
+    },
+    {
+     "kind": "cafe",
+     "name": "Café im Clüverhaus",
+     "osm": "node/3782592189",
+     "lat": 53.01256,
+     "lon": 9.03162,
+     "km": 22.1,
+     "off": 190,
+     "hours": "Mo off; Tu-Su 13:00-18:00; We,Sa 08:30-18:00"
+    },
+    {
+     "kind": "cafe",
+     "name": "Hofcafé Böse-Hartje",
+     "osm": "node/4058591522",
+     "lat": 52.97975,
+     "lon": 9.00953,
+     "km": 28.8,
+     "off": 260,
+     "hours": "Su 14:00-18:00"
+    },
+    {
+     "kind": "bahn",
+     "name": "Dreye",
+     "osm": "node/2563849473",
+     "lat": 53.01873,
+     "lon": 8.87149,
+     "km": 42.5,
+     "off": 1080
+    }
+   ]
+  },
+  "20909029808": {
+   "checked": "2026-12-12",
+   "km": 56.1,
+   "items": [
+    {
+     "kind": "bahn",
+     "name": "Kirchweyhe",
+     "osm": "node/3536940451",
+     "lat": 52.98442,
+     "lon": 8.84761,
+     "km": 4.8,
+     "off": 640
+    },
+    {
+     "kind": "cafe",
+     "name": "Eiscafé RiViera",
+     "osm": "node/12422957697",
+     "lat": 52.98374,
+     "lon": 8.85655,
+     "km": 4.8,
+     "off": 40
+    },
+    {
+     "kind": "cafe",
+     "name": "Brüne Meyer",
+     "osm": "node/1853490965",
+     "lat": 53.00608,
+     "lon": 8.79143,
+     "km": 51.2,
+     "off": 240
+    }
+   ]
+  },
+  "20254852185": {
+   "checked": "2026-12-12",
+   "km": 49.1,
+   "items": [
+    {
+     "kind": "bahn",
+     "name": "Dreye",
+     "osm": "node/2563849473",
+     "lat": 53.01873,
+     "lon": 8.87149,
+     "km": 8.1,
+     "off": 460
+    },
+    {
+     "kind": "cafe",
+     "name": "Hofcafé Böse-Hartje",
+     "osm": "node/4058591522",
+     "lat": 52.97975,
+     "lon": 9.00953,
+     "km": 20.1,
+     "off": 250,
+     "hours": "Su 14:00-18:00"
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/9835872631",
+     "lat": 53.01232,
+     "lon": 9.03421,
+     "km": 26.7,
+     "off": 230
+    },
+    {
+     "kind": "cafe",
+     "name": "Café im Clüverhaus",
+     "osm": "node/3782592189",
+     "lat": 53.01256,
+     "lon": 9.03162,
+     "km": 26.8,
+     "off": 190,
+     "hours": "Mo off; Tu-Su 13:00-18:00; We,Sa 08:30-18:00"
+    },
+    {
+     "kind": "bahn",
+     "name": "Achim",
+     "osm": "node/3600180679",
+     "lat": 53.01588,
+     "lon": 9.03146,
+     "km": 27.1,
+     "off": 530
+    },
+    {
+     "kind": "cafe",
+     "name": "Cafe Bürgerhaus Mahndorf",
+     "osm": "node/2435197744",
+     "lat": 53.03893,
+     "lon": 8.94545,
+     "km": 37.7,
+     "off": 80,
+     "hours": "Mo-Fr 09:00-22:00"
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/5321817571",
+     "lat": 53.03896,
+     "lon": 8.94553,
+     "km": 37.7,
+     "off": 70
+    },
+    {
+     "kind": "bahn",
+     "name": "Bremen-Mahndorf",
+     "osm": "node/1703353815",
+     "lat": 53.03979,
+     "lon": 8.94449,
+     "km": 37.8,
+     "off": 30
+    },
+    {
+     "kind": "cafe",
+     "name": "Café Törtchen",
+     "osm": "node/5941083095",
+     "lat": 53.05771,
+     "lon": 8.93056,
+     "km": 40.8,
+     "off": 10,
+     "hours": "Fr-Su 09:00-18:00"
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/4532562181",
+     "lat": 53.05873,
+     "lon": 8.93002,
+     "km": 40.9,
+     "off": 100,
+     "hours": "Mo-Fr 05:00-23:00; Sa-Su 06:00-23:00",
+     "fee": "no"
+    },
+    {
+     "kind": "cafe",
+     "name": "Café 31",
+     "osm": "node/207364792",
+     "lat": 53.05942,
+     "lon": 8.91756,
+     "km": 41.8,
+     "off": 30,
+     "hours": "We-Fr 16:00-23:00; Sa,Su 10:00-24:00; Mo,Tu off"
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/4278372459",
+     "lat": 53.06005,
+     "lon": 8.91723,
+     "km": 41.9,
+     "off": 30,
+     "fee": "no",
+     "wheelchair": true
+    },
+    {
+     "kind": "cafe",
+     "name": "Osterholzer Kaffeestübchen",
+     "osm": "node/465713881",
+     "lat": 53.06063,
+     "lon": 8.91543,
+     "km": 42.0,
+     "off": 80
+    },
+    {
+     "kind": "cafe",
+     "name": "",
+     "osm": "node/6770041266",
+     "lat": 53.06149,
+     "lon": 8.90145,
+     "km": 42.9,
+     "off": 210
+    },
+    {
+     "kind": "cafe",
+     "name": "Müller-Egerer",
+     "osm": "node/10245217037",
+     "lat": 53.0589,
+     "lon": 8.8973,
+     "km": 43.2,
+     "off": 50,
+     "hours": "Mo-Fr 05:30-18:00; Sa 07:00-17:00; Su 07:00-15:00"
+    },
+    {
+     "kind": "bahn",
+     "name": "Bremen-Hemelingen",
+     "osm": "node/24965627",
+     "lat": 53.05394,
+     "lon": 8.88717,
+     "km": 43.5,
+     "off": 830
+    },
+    {
+     "kind": "bahn",
+     "name": "Bremen-Sebaldsbrück",
+     "osm": "node/30007104",
+     "lat": 53.06122,
+     "lon": 8.88782,
+     "km": 43.9,
+     "off": 100
+    },
+    {
+     "kind": "cafe",
+     "name": "Caglayan Café",
+     "osm": "node/197766880",
+     "lat": 53.06051,
+     "lon": 8.88604,
+     "km": 43.9,
+     "off": 230
+    },
+    {
+     "kind": "cafe",
+     "name": "Tchibo Prozente",
+     "osm": "node/2356314259",
+     "lat": 53.06248,
+     "lon": 8.86969,
+     "km": 45.5,
+     "off": 70,
+     "hours": "Mo-Fr 09:00-20:00; Sa 09:00-19:00"
+    },
+    {
+     "kind": "wasser",
+     "name": "Trinkwasserbrunnen",
+     "osm": "node/13030941601",
+     "lat": 53.06177,
+     "lon": 8.86502,
+     "km": 45.9,
+     "off": 50
+    },
+    {
+     "kind": "cafe",
+     "name": "Gartencafé",
+     "osm": "node/13125385831",
+     "lat": 53.04795,
+     "lon": 8.85834,
+     "km": 47.6,
+     "off": 250,
+     "hours": "Su-Tu 15:00-18:00"
+    }
+   ]
+  },
+  "20023559115": {
+   "checked": "2026-12-12",
+   "km": 27.1,
+   "items": [
+    {
+     "kind": "bahn",
+     "name": "Dreye",
+     "osm": "node/2563849473",
+     "lat": 53.01873,
+     "lon": 8.87149,
+     "km": 16.8,
+     "off": 460
+    },
+    {
+     "kind": "cafe",
+     "name": "Gartencafé",
+     "osm": "node/13125385831",
+     "lat": 53.04795,
+     "lon": 8.85834,
+     "km": 20.3,
+     "off": 260,
+     "hours": "Su-Tu 15:00-18:00"
+    },
+    {
+     "kind": "bahn",
+     "name": "Bremen-Hemelingen",
+     "osm": "node/24965627",
+     "lat": 53.05394,
+     "lon": 8.88717,
+     "km": 21.2,
+     "off": 1240
+    },
+    {
+     "kind": "bahn",
+     "name": "Bremen-Sebaldsbrück",
+     "osm": "node/30007104",
+     "lat": 53.06122,
+     "lon": 8.88782,
+     "km": 21.2,
+     "off": 1420
+    },
+    {
+     "kind": "wasser",
+     "name": "Trinkwasserbrunnen",
+     "osm": "node/13030941601",
+     "lat": 53.06177,
+     "lon": 8.86502,
+     "km": 22.0,
+     "off": 20
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/7746814785",
+     "lat": 53.0618,
+     "lon": 8.85015,
+     "km": 24.1,
+     "off": 190
+    }
+   ]
+  },
+  "19864658336": {
+   "checked": "2026-12-12",
+   "km": 16.7,
+   "items": [
+    {
+     "kind": "cafe",
+     "name": "Brüne Meyer",
+     "osm": "node/1853490965",
+     "lat": 53.00608,
+     "lon": 8.79143,
+     "km": 5.3,
+     "off": 270
+    },
+    {
+     "kind": "bahn",
+     "name": "Dreye",
+     "osm": "node/2563849473",
+     "lat": 53.01873,
+     "lon": 8.87149,
+     "km": 16.1,
+     "off": 460
+    }
+   ]
+  },
+  "19667015457": {
+   "checked": "2026-12-12",
+   "km": 12.0,
+   "items": [
+    {
+     "kind": "bahn",
+     "name": "Kirchweyhe",
+     "osm": "node/3536940451",
+     "lat": 52.98442,
+     "lon": 8.84761,
+     "km": 4.6,
+     "off": 1180
+    },
+    {
+     "kind": "bahn",
+     "name": "Dreye",
+     "osm": "node/2563849473",
+     "lat": 53.01873,
+     "lon": 8.87149,
+     "km": 11.8,
+     "off": 460
+    }
+   ]
+  },
+  "plan-wildeshauser-geest": {
+   "checked": "2026-12-12",
+   "km": 119.2,
+   "items": [
+    {
+     "kind": "cafe",
+     "name": "Landbäckerei Tönjes",
+     "osm": "node/1474122122",
+     "lat": 52.90143,
+     "lon": 8.44701,
+     "km": 35.1,
+     "off": 220,
+     "hours": "Mo-Fr 05:30-18:00; Sa 05:30-17:00; Su 07:00-17:00"
+    },
+    {
+     "kind": "cafe",
+     "name": "Bäckerei Meyer",
+     "osm": "node/544403286",
+     "lat": 52.89742,
+     "lon": 8.43886,
+     "km": 36.4,
+     "off": 190
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/13120729103",
+     "lat": 52.89784,
+     "lon": 8.44005,
+     "km": 36.4,
+     "off": 210,
+     "fee": "no",
+     "wheelchair": true
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/2760407672",
+     "lat": 52.89676,
+     "lon": 8.43721,
+     "km": 36.6,
+     "off": 130,
+     "fee": "no",
+     "wheelchair": true
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/13120758828",
+     "lat": 52.89692,
+     "lon": 8.43619,
+     "km": 36.6,
+     "off": 170,
+     "fee": "no",
+     "wheelchair": true
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/13120761838",
+     "lat": 52.89773,
+     "lon": 8.4363,
+     "km": 36.6,
+     "off": 250,
+     "fee": "no",
+     "wheelchair": true
+    },
+    {
+     "kind": "cafe",
+     "name": "Eiscafe Capri",
+     "osm": "node/608535497",
+     "lat": 52.89667,
+     "lon": 8.4356,
+     "km": 36.7,
+     "off": 160,
+     "hours": "Mo-Sa 10:00-21:00; Su 11:00-21:00"
+    },
+    {
+     "kind": "cafe",
+     "name": "Cafe Schnittker",
+     "osm": "node/544403439",
+     "lat": 52.89604,
+     "lon": 8.43561,
+     "km": 36.8,
+     "off": 90,
+     "hours": "Mo-Fr 06:30-18:00; Sa 06:30-13:00; Su 08:00-17:00"
+    },
+    {
+     "kind": "cafe",
+     "name": "Für Sie - Rock un Blues",
+     "osm": "node/10726064598",
+     "lat": 52.89626,
+     "lon": 8.43531,
+     "km": 36.8,
+     "off": 120,
+     "hours": "Mo-Fr 09:00-18:00; Sa 09:00-13:00; Su,PH off"
+    },
+    {
+     "kind": "cafe",
+     "name": "Gelateria Italia",
+     "osm": "node/608535490",
+     "lat": 52.89592,
+     "lon": 8.43553,
+     "km": 36.8,
+     "off": 80
+    },
+    {
+     "kind": "cafe",
+     "name": "Cafe am Westertor",
+     "osm": "node/540246990",
+     "lat": 52.89449,
+     "lon": 8.4322,
+     "km": 37.0,
+     "off": 30
+    },
+    {
+     "kind": "bahn",
+     "name": "Wildeshausen",
+     "osm": "node/4566467239",
+     "lat": 52.89779,
+     "lon": 8.43141,
+     "km": 37.5,
+     "off": 80
+    },
+    {
+     "kind": "bahn",
+     "name": "Großenkneten",
+     "osm": "node/304105439",
+     "lat": 52.94442,
+     "lon": 8.24063,
+     "km": 64.7,
+     "off": 770
+    },
+    {
+     "kind": "wasser",
+     "name": "",
+     "osm": "node/6066049268",
+     "lat": 52.94274,
+     "lon": 8.25755,
+     "km": 65.4,
+     "off": 10
+    },
+    {
+     "kind": "cafe",
+     "name": "Kaffeehaus Hof Schweers",
+     "osm": "node/4196423814",
+     "lat": 52.97946,
+     "lon": 8.33818,
+     "km": 74.0,
+     "off": 250,
+     "hours": "Su 13:00-17:00"
+    },
+    {
+     "kind": "bahn",
+     "name": "Ganderkesee",
+     "osm": "node/71155777",
+     "lat": 53.03532,
+     "lon": 8.54324,
+     "km": 92.5,
+     "off": 760
+    },
+    {
+     "kind": "cafe",
+     "name": "",
+     "osm": "node/12067837160",
+     "lat": 53.04493,
+     "lon": 8.59317,
+     "km": 97.6,
+     "off": 170
+    },
+    {
+     "kind": "cafe",
+     "name": "Café zur Platane",
+     "osm": "node/12752536547",
+     "lat": 53.04442,
+     "lon": 8.60712,
+     "km": 98.6,
+     "off": 60,
+     "hours": "Sa-Su,PH 10:00-17:00"
+    },
+    {
+     "kind": "cafe",
+     "name": "Cafeteria",
+     "osm": "node/1390892126",
+     "lat": 53.04172,
+     "lon": 8.61259,
+     "km": 99.1,
+     "off": 40
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/1391192919",
+     "lat": 53.04187,
+     "lon": 8.61292,
+     "km": 99.1,
+     "off": 60
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/1391192920",
+     "lat": 53.04201,
+     "lon": 8.61418,
+     "km": 99.3,
+     "off": 40
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/1391192924",
+     "lat": 53.04258,
+     "lon": 8.61472,
+     "km": 99.4,
+     "off": 50
+    },
+    {
+     "kind": "wc",
+     "name": "",
+     "osm": "node/1391192925",
+     "lat": 53.04279,
+     "lon": 8.6142,
+     "km": 99.4,
+     "off": 90
+    },
+    {
+     "kind": "bahn",
+     "name": "Delmenhorst",
+     "osm": "node/26490141",
+     "lat": 53.05281,
+     "lon": 8.62946,
+     "km": 100.0,
+     "off": 1000
+    },
+    {
+     "kind": "cafe",
+     "name": "Nokta Cafe",
+     "osm": "node/14296639146",
+     "lat": 53.03585,
+     "lon": 8.63823,
+     "km": 101.6,
+     "off": 40
+    },
+    {
+     "kind": "bahn",
+     "name": "Heidkrug",
+     "osm": "node/3710927131",
+     "lat": 53.05706,
+     "lon": 8.67992,
+     "km": 106.3,
+     "off": 80
+    },
+    {
+     "kind": "bahn",
+     "name": "Bremen Neustadt",
+     "osm": "node/26496854",
+     "lat": 53.07615,
+     "lon": 8.78608,
+     "km": 114.2,
+     "off": 930
+    }
+   ]
+  }
+ }
+}

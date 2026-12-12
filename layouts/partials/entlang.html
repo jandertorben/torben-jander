@@ -1,0 +1,51 @@
+{{- /* /unterwegs/: Wasser, Cafés, Toiletten und Bahnhöfe entlang jeder Tour.
+     Daten: data/unterwegs.json (scripts/osm_unterwegs.py, wöchentlich per GitHub Action aus OpenStreetMap).
+     Reines HTML, je Tour ein aufklappbarer Block. Fehlt die Datei, erscheint der Abschnitt nicht. */ -}}
+{{- with site.Data.unterwegs }}{{ $d := . }}{{ if .tours }}
+{{- $tp := site.GetPage "/touren" }}
+{{- $kinds := slice "wasser" "cafe" "wc" "bahn" }}
+<section class="sec entlang" id="entlang" aria-labelledby="entlang-h">
+  <div class="wrap">
+    <p class="eyebrow">{{ T "al_eyebrow" }}</p>
+    <h2 id="entlang-h" class="sec-h reveal">{{ T "al_title" }}</h2>
+    <p class="lead reveal">{{ printf (T "al_lead") (int $d.radius.nah) (lang.FormatNumber 1 (div (float $d.radius.bahn) 1000)) }}</p>
+    <ul class="al-legend mono" aria-hidden="true">{{ range $kinds }}<li class="al-k-{{ . }}"><i></i>{{ T (printf "al_kind_%s" .) }}</li>{{ end }}</ul>
+    <div class="al-list">
+      {{- with $tp }}{{ range .RegularPages.ByDate.Reverse }}{{ $p := . }}
+      {{- $id := printf "%v" .Params.tour.id }}
+      {{- with index $d.tours $id }}{{ $t := . }}
+      {{- $slug := path.Base $p.RelPermalink }}
+      <details class="al-tour" id="entlang-{{ $slug }}">
+        <summary>
+          <span class="al-name">{{ $p.Title }}{{ if $p.Params.tour.planned }} <small class="al-planned mono">{{ T "al_planned" }}</small>{{ end }}</span>
+          <span class="al-counts mono">
+            {{- range $kinds }}{{ $k := . }}{{ $n := len (where $t.items "kind" $k) }}
+            <span class="al-c al-k-{{ $k }}{{ if not $n }} is-zero{{ end }}" title="{{ T (printf "al_kind_%s" $k) }}"><i aria-hidden="true"></i>{{ $n }}<span class="sr"> {{ T (printf "al_kind_%s" $k) }}</span></span>
+            {{- end }}
+          </span>
+        </summary>
+        {{- if $t.items }}
+        <ol class="al-items">
+          {{- range $t.items }}
+          <li class="al-k-{{ .kind }}">
+            <span class="al-km mono">{{ lang.FormatNumber 1 .km }} km</span>
+            <span class="al-what"><i aria-hidden="true"></i><span class="al-kind">{{ T (printf "al_kind_%s" .kind) }}</span></span>
+            <span class="al-desc">
+              <a href="https://www.openstreetmap.org/{{ .osm }}" target="_blank" rel="noopener">{{ .name | default (T (printf "al_noname_%s" .kind)) }}</a>
+              <small>{{ if .off }}{{ printf (T "al_off") (lang.FormatNumber 0 .off) }}{{ else }}{{ T "al_on" }}{{ end }}{{ with .hours }} · {{ . }}{{ end }}{{ if eq .fee "no" }} · {{ T "al_free" }}{{ else if eq .fee "yes" }} · {{ T "al_fee" }}{{ end }}{{ if .seasonal }} · {{ T "al_seasonal" }}{{ end }}</small>
+            </span>
+          </li>
+          {{- end }}
+        </ol>
+        {{- else }}
+        <p class="al-none">{{ T "al_none" }}</p>
+        {{- end }}
+        <p class="al-foot"><a href="{{ $p.RelPermalink }}">{{ T "al_to_tour" }} <span aria-hidden="true">→</span></a> <span class="mono">{{ printf (T "al_checked") (time.Format ":date_medium" (time $t.checked)) }}</span></p>
+      </details>
+      {{- end }}
+      {{- end }}{{ end }}
+    </div>
+    <p class="al-src">{{ printf (T "al_src") (time.Format ":date_long" (time $d.generated)) | safeHTML }}</p>
+  </div>
+</section>
+{{- end }}{{ end }}

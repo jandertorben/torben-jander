@@ -1,0 +1,26 @@
+{{- /* Tourseite, Seitenleiste: was es entlang dieser Tour gibt (aus data/unterwegs.json, OpenStreetMap).
+     Aufruf mit der Tourseite. Ohne Daten für die Tour erscheint nichts. */ -}}
+{{- $p := . }}
+{{- with site.Data.unterwegs }}{{ $d := . }}
+{{- with index .tours (printf "%v" $p.Params.tour.id) }}{{ $t := . }}
+{{- $kinds := slice "wasser" "cafe" "wc" "bahn" }}
+<div class="ts-orte">
+  <p class="ts-k">{{ T "al_side_k" }}</p>
+  {{- if $t.items }}
+  <ul class="ts-orte-c mono">
+    {{- range $kinds }}{{ $k := . }}{{ $n := len (where $t.items "kind" $k) }}
+    <li class="al-k-{{ $k }}{{ if not $n }} is-zero{{ end }}"><i aria-hidden="true"></i>{{ T (printf "al_n_%s" $k) $n }}</li>
+    {{- end }}
+  </ul>
+  <ol class="ts-orte-l">
+    {{- range first 6 (where $t.items "kind" "in" (slice "wasser" "cafe" "wc")) }}
+    <li class="al-k-{{ .kind }}"><span class="mono">{{ lang.FormatNumber 1 .km }} km</span> <i aria-hidden="true"></i><a href="https://www.openstreetmap.org/{{ .osm }}" target="_blank" rel="noopener">{{ .name | default (T (printf "al_noname_%s" .kind)) }}</a></li>
+    {{- end }}
+  </ol>
+  {{- else }}
+  <p class="ts-orte-none">{{ T "al_none" }}</p>
+  {{- end }}
+  {{- with site.GetPage "/unterwegs" }}<a class="ts-road" href="{{ .RelPermalink }}#entlang-{{ path.Base $p.RelPermalink }}">{{ T "al_side_all" }} <span aria-hidden="true">→</span></a>{{ end }}
+  <p class="ts-orte-src">{{ T "al_side_src" | safeHTML }}</p>
+</div>
+{{- end }}{{ end }}

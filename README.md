@@ -71,6 +71,15 @@ gekürzte Spuren unter `static/gpx/<id>.gpx` ab. Die Karte zeigt dann einen Butt
 - Werte stehen oben im Skript (`GPX_PRIVACY_M`, `MIN_GPX_KM`). Wird der Radius geändert, erzeugt der nächste Lauf alle Dateien neu.
 - Dateien von Touren, die nicht mehr auf der Seite stehen, werden gelöscht.
 
+## Orte entlang der Touren (OpenStreetMap)
+
+`.github/workflows/osm-unterwegs.yml` läuft montags um 04:23 UTC und startet `scripts/osm_unterwegs.py`.
+Das Skript fragt für jede Tour entlang der GPX-Spur (`static/gpx/`, geplante Touren aus `static/routen/`) bei Overpass ab:
+Trinkwasser, Cafés und Toiletten bis 300 m neben der Strecke, Bahnhöfe bis 1.500 m. Ergebnis: `data/unterwegs.json`,
+angezeigt auf /unterwegs/ („Entlang der Touren“) und in der Seitenleiste jeder Tourseite. Committet wird nur bei Änderungen.
+Fällt Overpass aus, bleiben die letzten Daten stehen und der Lauf wird nicht rot. Neue Touren kommen beim nächsten
+Wochenlauf dazu; sofort geht es über „Actions“, „Orte entlang der Touren aus OpenStreetMap“, „Run workflow“.
+
 ## Deployment
 
 Cloudflare Pages, verbunden mit diesem Repository (Branch `main`).
