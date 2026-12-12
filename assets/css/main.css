@@ -1280,6 +1280,14 @@ html,body,.footer,.sec-alt,.sec-run{background:var(--bg-dark)}
 .tl-meta .tl-plan{color:var(--accent-ink);letter-spacing:.14em}
 .tl-planned .tl-thumb{opacity:.88}
 .th-actions .hero-link{margin-top:0}
+/* Heute-Hinweis im Kopf der Tourseite (tourwind.js). Ocker = passt, gedeckt = Seite/egal, Rost = gegen. */
+.th-today{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .6rem;margin:1.8rem 0 0;max-width:44rem;padding:.55rem 0 .55rem .9rem;border-left:3px solid var(--accent);font-size:.95rem;line-height:1.5;color:rgba(244,239,230,.78)}
+.th-today .tt-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.th-today .tt-h{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.01em;color:var(--text-on-dark)}
+.th-today .tt-go{color:var(--accent);text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--border-subtle)}
+.th-today .tt-go:hover,.th-today .tt-go:focus-visible{color:var(--accent-hover);border-bottom-color:currentColor}
+.th-today.is-side,.th-today.is-calm{border-left-color:rgba(244,239,230,.35)}
+.th-today.is-bad,.th-today.is-storm{border-left-color:#b07450}
 .hero-plan .hp-bg img{object-position:80% 55%}
 .hero-plan::before{background:linear-gradient(90deg,rgba(11,10,8,.55) 0%,rgba(11,10,8,.2) 45%,rgba(11,10,8,0) 65%),linear-gradient(0deg,rgba(11,10,8,.55) 0%,rgba(11,10,8,0) 40%)}
 @media (max-width:700px){.hero-plan .hp-bg img{object-position:72% 50%}.hero-plan::before{background:linear-gradient(0deg,rgba(11,10,8,.85) 0%,rgba(11,10,8,.45) 55%,rgba(11,10,8,.15) 100%)}}

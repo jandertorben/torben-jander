@@ -52,11 +52,23 @@
     return 'side';
   }
 
-  var api = { isLoop: isLoop, lineBearing: lineBearing, tourTip: tourTip, verdict: verdict };
+  // Kurzes Urteil für den Kopf der Tourseite: 'calm' | 'storm' | 'good' | 'side' | 'loop_bad' | 'line_bad'.
+  // Gleiche Rechnung wie verdict(). Ab Stufe 5 (heftiger Wind) hilft keine Richtung mehr.
+  // „Lieber andersrum“ gibt es nur bei Strecken: Eine Runde andersrum führt trotzdem in dieselbe Richtung raus.
+  function todayKey(tip, speed, gusts, windFrom) {
+    var v = verdict(tip, speed, gusts, windFrom);
+    if (!v) return null;
+    if (W.level(speed, gusts) >= 5) return 'storm';
+    if (v === 'bad') return (tip.loop ? 'loop_' : 'line_') + 'bad';
+    return v;
+  }
+
+  var api = { isLoop: isLoop, lineBearing: lineBearing, tourTip: tourTip, verdict: verdict, todayKey: todayKey };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var box = document.querySelector('[data-tw]');
   var cfgEl = document.getElementById('tw-cfg');
+  var today = document.querySelector('[data-tw-today]');
   if (!box || !cfgEl || !W) return;
   var c;
   try { c = JSON.parse(cfgEl.textContent); } catch (e) { return; }
@@ -75,7 +87,27 @@
     : fill(c.line, c.to[idx(tip.out)], c.wind[idx(tip.best)]);
 
   var now = box.querySelector('[data-tw-now]');
-  if (!now || !global.fetch) return;
+  if (!(now || today) || !global.fetch) return;
+
+  // Kopf der Tourseite: Urteil, Wind in echten Zahlen, Regen in den nächsten Stunden.
+  function fillToday(w) {
+    var t = c.today;
+    if (!today || !t) return;
+    var k = todayKey(tip, w.speed, w.gusts, w.dir);
+    if (!k) return;
+    var parts = [k === 'calm' ? fill(t.wind_calm, w.speed) : fill(t.wind, c.wind[idx(w.dir)], w.speed)];
+    if (W.rainState) {
+      var r = W.rainState(w.rain, w.hours);
+      var h = r.hour && /T(\d{2}:\d{2})/.exec(r.hour);
+      if (r.kind === 'now' || r.kind === 'stays' || r.kind === 'dryFrom') parts.push(t.rain_now);
+      else if (r.kind === 'from' && h) parts.push(fill(t.rain_from, h[1]));
+      else if (r.kind === 'dry') parts.push(t.dry);
+    }
+    today.querySelector('[data-tt-h]').textContent = t[k];
+    today.querySelector('[data-tt-txt]').textContent = parts.join(' ');
+    today.className = 'th-today is-' + k.replace(/^(loop|line)_/, '');
+    today.hidden = false;
+  }
   // Holt den Wind beim Öffnen, bleibt die Seite offen alle 10 Minuten neu,
   // und sofort, wenn man nach mehr als 10 Minuten in den Tab zurückkommt.
   var last = 0, EVERY = 10 * 60 * 1000;
@@ -85,6 +117,8 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (w) {
       if (!w || typeof w.speed !== 'number' || typeof w.dir !== 'number') return;
+      fillToday(w);
+      if (!now) return;
       var v = verdict(tip, w.speed, w.gusts, w.dir);
       if (!v) return;
       var key = v === 'calm' ? 'calm' : (tip.loop ? 'loop_' : 'line_') + v;

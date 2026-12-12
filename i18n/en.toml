@@ -978,3 +978,31 @@ other = "Status"
 other = "This route is planned but not ridden yet. Distance and climbing come from the route planner, not from Strava. Riding time and speed follow after the first ride."
 [plan_source_note]
 other = "Planned route, figures from the route planner."
+
+# Today note in the tour page header (layouts/touren/single.html, assets/js/tourwind.js)
+[tt_k]
+other = "Today"
+[tt_good]
+other = "Good to ride."
+[tt_side]
+other = "Fine. Wind from the side."
+[tt_loop_bad]
+other = "Headwind on the way home."
+[tt_line_bad]
+other = "Better ride it the other way."
+[tt_calm]
+other = "Wind doesn't matter."
+[tt_storm]
+other = "Very windy. Either way round."
+[tt_wind]
+other = "Currently %s at %s km/h."
+[tt_wind_calm]
+other = "Barely any wind, %s km/h."
+[tt_rain_now]
+other = "Wet right now."
+[tt_rain_from]
+other = "Rain from %s."
+[tt_dry]
+other = "Dry for the next few hours."
+[tt_go]
+other = "Bike weather"
