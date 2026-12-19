@@ -3,14 +3,15 @@
 
 Eingaben:
   strava-raw/activities-*.json   Antworten von list_activities (mit reduced_polyline)
-  strava-raw/history-*.csv       Ältere Aktivitäten ohne Route (date,sport_type,distance,moving_time,elevation_gain)
   strava-raw/gear.json           Antwort von get_gear
 
-Datenschutz: Von jeder Route werden Start und Ende um 1.000 bis 1.800 m gekürzt (zufällig je Route),
+Datenschutz: Nur ausdrücklich öffentliche, nicht private Aktivitäten fließen ein.
+Alte CSV-Zeilen ohne Sichtbarkeitsnachweis bleiben außen vor.
+Von jeder Route werden Start und Ende um 1.000 bis 1.800 m gekürzt (zufällig je Route),
 damit Wohn- und Arbeitsort nicht exakt sichtbar sind. Kurze Routen (< MIN_ROUTE_KM)
 erhalten keine Zeichnung.
 """
-import csv, glob, json, math, os, random, re, sys
+import glob, json, math, os, random, re
 from datetime import date, datetime, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -129,24 +130,21 @@ def pace(sec, dist):
 def speed(dist, sec):
     return round(dist / 1000 / (sec / 3600), 1) if sec else 0
 
+def is_public_activity(activity):
+    return activity.get("visibility") == "everyone" and activity.get("private") is False
+
 def main():
     acts = {}
     for f in sorted(glob.glob(os.path.join(RAW, "activities-*.json"))):
-        for a in json.load(open(f))["activities"]:
-            acts[a["id"]] = a
-    hist = []
-    seen = set()
-    for f in sorted(glob.glob(os.path.join(RAW, "history-*.csv"))):
-        for r in csv.DictReader(open(f)):
-            key = (r["date"], r["sport_type"], r["distance"], r["moving_time"])
-            if key in seen: continue
-            seen.add(key)
-            hist.append({"start_local": r["date"] + "T00:00:00", "sport_type": r["sport_type"],
-                         "summary": {"distance": float(r["distance"]), "moving_time": int(r["moving_time"]),
-                                     "elevation_gain": float(r["elevation_gain"])}})
-    gear = json.load(open(os.path.join(RAW, "gear.json")))["gear"]
+        with open(f) as source:
+            for a in json.load(source)["activities"]:
+                acts[a["id"]] = a
+    # Filter after deduplication: a newer private record must supersede an older public one.
+    acts = {aid: a for aid, a in acts.items() if is_public_activity(a)}
+    with open(os.path.join(RAW, "gear.json")) as source:
+        gear = json.load(source)["gear"]
 
-    all_acts = list(acts.values()) + hist
+    all_acts = list(acts.values())
     year = date.today().year
     def stats(items):
         s = {"count": 0, "distance": 0.0, "moving_time": 0, "elevation": 0.0}
@@ -169,7 +167,7 @@ def main():
         "gravel": stats([a for a in this_year if a["sport_type"] == "GravelRide"]),
         "run": stats(by(this_year, "run")),
         "lifetime": {
-            "since": min(a["start_local"] for a in all_acts)[:10],
+            "since": min((a["start_local"][:10] for a in all_acts), default=""),
             "all": stats(all_acts), "ride": stats(by(all_acts, "ride")), "run": stats(by(all_acts, "run")),
         },
     }
@@ -305,11 +303,12 @@ def main():
         "longest_gravel": longest([a for a in ty if a["sport_type"] == "GravelRide"]),
         "longest_run": longest(by(ty, "run")),
     }
-    earliest = min((a for a in ty if group(a["sport_type"]) in ("ride", "run")), key=lambda a: a["start_local"][11:19])
-    highlights["earliest_start"] = earliest["start_local"][11:16]
+    earliest = min((a for a in ty if group(a["sport_type"]) in ("ride", "run")),
+                   key=lambda a: a["start_local"][11:19], default=None)
+    highlights["earliest_start"] = earliest["start_local"][11:16] if earliest else ""
     # längste Serie aufeinanderfolgender Tage mit Aktivität
     days = sorted({a["start_local"][:10] for a in ty})
-    best = cur = 1
+    best = cur = int(bool(days))
     for i in range(1, len(days)):
         if date.fromisoformat(days[i]) - date.fromisoformat(days[i-1]) == timedelta(days=1):
             cur += 1; best = max(best, cur)
@@ -327,9 +326,9 @@ def main():
         if aid in commute_ids and aid != newest_commute: continue  # Arbeitsweg nur einmal zeichnen
         allxy[aid] = project(pts, lat0)
     xs = [x for v in allxy.values() for x, _ in v]; ys = [y for v in allxy.values() for _, y in v]
-    bounds = (min(xs), min(ys), max(xs), max(ys))
+    bounds = (min(xs), min(ys), max(xs), max(ys)) if xs else (0, 0, 1, 1)
     w, h = bounds[2] - bounds[0], bounds[3] - bounds[1]
-    box = (1000, round(1000 * h / w))
+    box = (1000, max(1, round(1000 * max(h, 1e-9) / max(w, 1e-9))))
     map_paths = []
     for aid, xy in allxy.items():
         a = acts[aid]
@@ -350,6 +349,16 @@ def main():
         short_p = [short_p[int(i * step)] for i in range(MAX_SHORT)]
     map_paths = short_p + sorted(long_p, key=lambda p: p["km"])  # lange Strecken zuletzt, damit sie oben liegen
 
+    # Strava's per-gear lifetime total can contain non-public activities.
+    gear_distance = {}
+    for a in all_acts:
+        key = gear_key(a.get("gear_id"))
+        if key:
+            gear_distance[key] = gear_distance.get(key, 0) + a["summary"]["distance"]
+
+    def public_gear_km(g):
+        return round(gear_distance.get(gear_key(g["gear_id"]["id"]), 0) / 1000)
+
     shoes = [g for g in gear if g["gear_id"]["gear_type"] == "Shoe"]
     bikes = [g for g in gear if g["gear_id"]["gear_type"] == "Bike"]
     out = {
@@ -358,13 +367,13 @@ def main():
         "recent": recent, "highlights": highlights, "commute": commute,
         "map": {"width": box[0], "height": box[1], "paths": map_paths},
         "gear": {
-            "bikes": [{"id": g["gear_id"]["id"], "name": g.get("name", "").strip() or "Rad", "km": round(g["total_distance"] / 1000),
+            "bikes": [{"id": g["gear_id"]["id"], "name": g.get("name", "").strip() or "Rad", "km": public_gear_km(g),
                        "frame": g.get("frame_type", ""), "weight": g.get("weight")} for g in bikes],
-            "shoes": [{"id": g["gear_id"]["id"], "name": f"{g.get('brand','')} {g.get('model_name','')}".strip(), "km": round(g["total_distance"] / 1000)}
+            "shoes": [{"id": g["gear_id"]["id"], "name": f"{g.get('brand','')} {g.get('model_name','')}".strip(), "km": public_gear_km(g)}
                       for g in shoes],
             # Zuordnung sowohl über die API-ID (b…/g…) als auch über die reine Ziffernfolge
-            "by_id": {**{g["gear_id"]["id"]: round(g["total_distance"] / 1000) for g in gear},
-                      **{"".join(ch for ch in g["gear_id"]["id"] if ch.isdigit()): round(g["total_distance"] / 1000) for g in gear}},
+            "by_id": {**{g["gear_id"]["id"]: public_gear_km(g) for g in gear},
+                      **{"".join(ch for ch in g["gear_id"]["id"] if ch.isdigit()): public_gear_km(g) for g in gear}},
         },
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
