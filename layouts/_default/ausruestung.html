@@ -45,6 +45,24 @@
         <p class="eq-km"><strong class="num" data-count="{{ $gkm }}">{{ lang.FormatNumber 0 $gkm }}</strong><span>{{ T "equip_km_strava" }}</span></p>
       </div>
     </article>
+    {{- if eq $g.image "storck-grix-2-studio.png" }}
+    <section class="storck-gallery" id="storck-galerie" aria-labelledby="storck-gallery-title">
+      <h4 id="storck-gallery-title" class="storck-gallery-title">{{ T "storck_gallery_title" }}</h4>
+      <div class="storck-gallery-grid">
+        {{- range $index, $photo := slice
+          (dict "file" "storck-dreiviertel-rechts.webp" "key" "storck_gallery_right")
+          (dict "file" "storck-rahmendetail.webp" "key" "storck_gallery_detail")
+          (dict "file" "storck-dreiviertel-links.webp" "key" "storck_gallery_left") }}
+        {{- $image := resources.Get (printf "img/storck/%s" $photo.file) }}
+        {{- $small := $image.Resize "640x webp q85" }}
+        {{- $large := $image.Resize "1280x webp q88" }}
+        <figure class="storck-gallery-image{{ if eq $index 0 }} storck-gallery-main{{ end }}">
+          <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1280w, {{ $image.RelPermalink }} 1920w" sizes="{{ if eq $index 0 }}(min-width:1200px) 1120px, 94vw{{ else }}(min-width:1200px) 550px, (min-width:640px) 46vw, 94vw{{ end }}" width="1920" height="1080" alt="{{ T $photo.key }}" loading="lazy" decoding="async">
+        </figure>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
     {{- $n = add $n 1 }}
     {{- end }}{{ end }}
   </div>
