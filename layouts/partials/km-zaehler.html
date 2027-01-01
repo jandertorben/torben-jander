@@ -1,9 +1,7 @@
 {{- /* Kilometerzähler des laufenden Jahres (alle Radkilometer). Zahlen aus data/strava.json, Ziel aus hugo.toml → params.ziele.rad.
      Springt am Jahreswechsel von selbst zurück. Ohne JavaScript stehen die Ziffern sofort richtig. */ -}}
 {{- $d := .Site.Data.strava }}{{ $y := int $d.totals.year }}{{ $km := int $d.totals.ride.km }}{{ $goal := int .Site.Params.ziele.rad }}
-{{- $cal := $d.calendar }}
 {{- $pct := math.Min 100 (div (mul (float $km) 100) (float $goal)) }}
-{{- $diff := sub (float $km) (mul (float $goal) (div (float $cal.day_of_year) (float $cal.days_in_year))) }}
 {{- $fmt := lang.FormatNumber 0 $km }}{{ $goalFmt := lang.FormatNumber 0 $goal }}
 <section class="kmz" aria-labelledby="kmz-h">
   <div class="wrap kmz-in reveal">
@@ -18,7 +16,10 @@
         <svg class="kmz-bike" viewBox="105 29 54 34" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="118.2" cy="49.1" r="11"/><circle cx="145.8" cy="49.1" r="11"/><path d="M118.2 49.1L128.2 36.5H142.4L145.8 49.1M128.2 36.5L133.1 49.1L142.4 36.5M118.2 49.1H133.1M125.4 33.2H131.4M142.4 36.5L140.8 32.0H145.8"/></g></svg>
         <span class="kmz-line"></span>
       </div>
-      <p class="kmz-foot"><span>{{ if ge $km $goal }}{{ T "goal_reached" }}{{ else if ge $diff 0.0 }}{{ printf (T "goal_ahead") (lang.FormatNumber 0 $diff) }}{{ else }}{{ printf (T "goal_behind") (lang.FormatNumber 0 (mul $diff -1.0)) }}{{ end }}</span><span>{{ printf (T "kmz_goal") $goalFmt }}</span></p>
+      <p class="kmz-foot"><span>{{ if ge $km $goal }}{{ T "goal_reached" }}{{ else }}{{ printf (T "kmz_left") (lang.FormatNumber 0 (sub $goal $km)) }}{{ end }}</span><span>{{ printf (T "kmz_goal") $goalFmt }}</span></p>
+      {{- with $d.totals.last_year }}{{ if gt (int .ride.km) 0 }}
+      <p class="kmz-last">{{ printf (T "kmz_last") (int .year) (lang.FormatNumber 0 .ride.km) }}</p>
+      {{- end }}{{ end }}
       <p class="kmz-src">{{ printf (T "kmz_source") (time.Format ":date_long" (time $d.generated_at)) }}</p>
     </div>
   </div>

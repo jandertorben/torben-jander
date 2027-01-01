@@ -166,6 +166,8 @@ def main():
         "ride": stats(by(this_year, "ride")),
         "gravel": stats([a for a in this_year if a["sport_type"] == "GravelRide"]),
         "run": stats(by(this_year, "run")),
+        # Vorjahr (Radkilometer) für den Kilometerzähler auf der Startseite
+        "last_year": {"year": year - 1, "ride": stats(by([a for a in all_acts if a["start_local"].startswith(str(year - 1))], "ride"))},
         "lifetime": {
             "since": min((a["start_local"][:10] for a in all_acts), default=""),
             "all": stats(all_acts), "ride": stats(by(all_acts, "ride")), "run": stats(by(all_acts, "run")),

@@ -43,3 +43,4 @@
 @media(min-width:800px){.kmz-in{grid-template-columns:auto minmax(0,1fr);gap:clamp(2.5rem,6vw,5rem);align-items:end}}
 @media(prefers-reduced-motion:reduce){.kmz-d i,.kmz-bike{transition:none}}
 .kmz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kmz-last{margin:.35rem 0 0;font-size:1rem}

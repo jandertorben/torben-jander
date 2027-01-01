@@ -1325,3 +1325,9 @@ other = "Goal: %s km"
 
 [kmz_source]
 other = "Source: Strava, as of %s"
+
+[kmz_left]
+other = "%s km to go"
+
+[kmz_last]
+other = "In %d it was %s km."
