@@ -49,12 +49,15 @@ other = "Höhenmeter"
 [stat_elev_note]
 other = "Das sind %s Meter pro Kilometer. Flachland eben."
 [stat_days]
+one = "Tag mit Aktivität"
 other = "Tage mit Aktivität"
 [stat_streak]
+one = "Tag in Folge, längste Serie"
 other = "Tage in Folge, längste Serie"
 [stat_earliest]
 other = "Frühester Start"
 [stat_activities]
+one = "Aktivität"
 other = "Aktivitäten"
 [weekly_title]
 other = "Kilometer pro Woche"
@@ -259,7 +262,7 @@ other = "Die Marke zeigt den Soll-Stand nach Kalendertagen: Tag %d von %d."
 [cal_title]
 other = "Jeder Tag des Jahres"
 [cal_note]
-other = "Ein Kästchen pro Tag, Wochen als Spalten. Ocker für Rad, Mint für Laufen, je kräftiger, desto weiter. %d Tage mit Aktivität."
+other = "Ein Kästchen pro Tag, Wochen als Spalten. Ocker für Rad, Mint für Laufen, je kräftiger, desto weiter."
 [cal_legend_less]
 other = "wenig"
 [cal_legend_more]
@@ -391,7 +394,7 @@ other = "Rad / Schuh"
 [numbers_more]
 other = "Alle Zahlen"
 [numbers_page_lead]
-other = "Alles, was Strava hergibt: Jahresziele, Wochen, Tageszeiten und die längsten Runden. Auf der Startseite steht nur das Wichtigste."
+other = "Alles, was Strava hergibt: Jahresziele, Wochen und die längsten Runden. Auf der Startseite steht nur das Wichtigste."
 [longest_eyebrow]
 other = "Rekorde, gewissermaßen"
 [longest_title]
@@ -1076,7 +1079,7 @@ other = "Tour des Tages"
 [td_title]
 other = "Raus gegen den Wind, heim mit Rückenwind."
 [td_lead]
-other = "Jeden Tag neu ausgesucht: Die Seite legt die Windvorhersage für Bremen auf meine Runden und nimmt die, bei der dir der Wind auf der zweiten Hälfte am meisten hilft."
+other = "Jeden Tag neu ausgesucht: Die Seite legt die Windvorhersage für Bremen auf meine Runden und nimmt eine, bei der dir der Wind auf der zweiten Hälfte hilft. Passen mehrere ähnlich gut, wechseln sie sich ab."
 [td_when_today]
 other = "Heute, %s–%s Uhr"
 [td_when_tomorrow]
@@ -1331,3 +1334,22 @@ other = "Noch %s km bis zum Ziel"
 
 [kmz_last]
 other = "Im Jahr %d waren es %s km."
+
+[ly_eyebrow]
+other = "Rückblick"
+
+[ly_title]
+other = "Das war %d."
+
+[ly_gravel]
+one = "Gravel-Tour"
+other = "Gravel-Touren"
+
+[ly_chart]
+other = "Radkilometer pro Monat"
+
+[ly_source]
+other = "Quelle: Strava. Alle Radkilometer, auch der Arbeitsweg."
+
+[months_short]
+other = "Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez"

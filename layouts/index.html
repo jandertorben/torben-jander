@@ -47,10 +47,6 @@
       <p class="eyebrow">{{ T "nav_tours" }}</p>
       <h2 id="gravel-h" class="sec-h reveal">{{ T "gravel_title" }}</h2>
       <p class="lead reveal">{{ T "gravel_text" }}</p>
-      <div class="mini-ledger reveal">
-        <div><strong class="num" data-count="{{ $t.gravel.count }}">{{ $t.gravel.count }}</strong><span>{{ printf (T "gravel_count") $y }}</span></div>
-        <div><strong class="num" data-count="{{ $t.gravel.km }}">{{ lang.FormatNumber 0 $t.gravel.km }}</strong><span>{{ T "gravel_km" }}</span></div>
-      </div>
       {{- with .Site.Data.gpx.tours }}
       <div class="gpx-list reveal">
         <p class="feature-k">{{ T "gpx_list_title" }}</p>
@@ -79,8 +75,6 @@
     <img src="/img/feldweg-1000.jpg" srcset="/img/feldweg-600.jpg 600w, /img/feldweg-1000.jpg 1000w" sizes="(min-width:1000px) 40vw, 100vw" width="1000" height="1393" alt="{{ T "grav_alt" }}" loading="lazy" decoding="async">
   </picture>
 </section>
-
-{{ partial "journal.html" . }}
 
 <section class="sec sec-community sec-light" id="community" aria-labelledby="community-h">
   <div class="wrap">
@@ -121,6 +115,8 @@
   </div>
 </section>
 
+{{ partial "journal.html" . }}
+
 <section class="sec sec-about sec-light" id="ueber" aria-labelledby="ueber-h">
   <div class="wrap">
     <p class="eyebrow">{{ T "about_eyebrow" }}</p>
@@ -155,7 +151,7 @@
         </div>
         <p class="about-project">{{ printf (T "about_project") .Site.Params.marke }}</p>
         {{- with $aboutJournal }}<p class="about-project"><a class="hero-link" href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></p>{{ end }}
-        <p class="about-stats">{{ printf (T "about_stats") $y (lang.FormatNumber 0 $t.ride.km) (lang.FormatNumber 0 $t.run.km) }}{{ with site.GetPage "/zahlen" }} <a href="{{ .RelPermalink }}">{{ T "about_stats_more" }}</a>{{ end }}</p>
+        {{ with site.GetPage "/zahlen" }}<p class="about-stats"><a href="{{ .RelPermalink }}">{{ T "about_stats_more" }}</a></p>{{ end }}
         <div class="hero-actions">
           <a class="btn" href="{{ .Site.Params.strava }}" rel="me noopener" target="_blank">{{ T "about_cta_strava" }}</a>
           <a class="btn btn-ghost" href="{{ .Site.Params.youtube }}" rel="me noopener" target="_blank">{{ partial "icon-youtube.html" . -}}YouTube</a>

@@ -86,6 +86,12 @@
     Gut 200 Höhenmeter auf 60 km, für Bremer Verhältnisse fast hügelig. Steil wird es nirgends.
 
     Bei Wind lohnt es sich, die Richtung so zu wählen, dass er auf dem Rückweg von hinten kommt.
+  text_en: |
+    The loop starts in the south of Bremen and runs via Weyhe to Syke. On the western side it swings back north in a wide arc. After just a few kilometres it gets quiet: fields, ditches, long straight tracks.
+
+    A good 200 metres of climbing over 60 km, almost hilly by Bremen standards. It never gets steep.
+
+    When it is windy, pick your direction so that the wind is behind you on the way back.
 
 "20254852185":
   title: "Weserrunde über Thedinghausen"
@@ -98,6 +104,10 @@
     Von Bremen-Süd geht es über Dreye nach Südosten, die Weser immer in der Nähe. Riede und Thedinghausen markieren den äußersten Punkt der Runde.
 
     Zurück führt der Weg über Achim, Mahndorf und Hemelingen. Viel offene Fläche, viel Himmel und an windigen Tagen ehrliche Arbeit.
+  text_en: |
+    From the south of Bremen the ride heads south-east via Dreye, with the Weser never far away. Riede and Thedinghausen mark the far end of the loop.
+
+    The way back leads through Achim, Mahndorf and Hemelingen. Lots of open land, lots of sky and, on windy days, honest work.
 
 "20023559115":
   title: "Feierabendschleife Weyhe"
@@ -110,6 +120,10 @@
     Eine Runde für nach der Arbeit. Über Leeste und Kirchweyhe nach Süden, dann über Dreye an den Weserdeich und auf ihm zurück Richtung Stadt.
 
     Flach, zügig und in gut einer Stunde gefahren.
+  text_en: |
+    A loop for after work. South via Leeste and Kirchweyhe, then past Dreye to the Weser dyke and along it back towards the city.
+
+    Flat, brisk and done in a little over an hour.
 
 "19864658336":
   title: "Kleine Runde über Heiligenrode"
@@ -122,6 +136,10 @@
     Eine kurze Schleife durch die Dörfer südlich von Bremen: Brinkum, Heiligenrode, Kirchweyhe. Von Dreye aus geht es am Weserdeich zurück.
 
     Passt in einen freien Nachmittag.
+  text_en: |
+    A short loop through the villages south of Bremen: Brinkum, Heiligenrode, Kirchweyhe. From Dreye the Weser dyke takes you back.
+
+    Fits into a free afternoon.
 
 "19667015457":
   title: "Deichrunde Weyhe"
@@ -134,6 +152,10 @@
     Die kürzeste Runde hier. Über Leeste und Kirchweyhe, dann an den Deich bei Dreye und an der Weser entlang zurück.
 
     Gut für den Einstieg oder eine schnelle Stunde draußen.
+  text_en: |
+    The shortest loop here. Via Leeste and Kirchweyhe, then to the dyke at Dreye and back along the Weser.
+
+    Good for getting started or for a quick hour outside.
 
 "21165191392":
   title: "Nach Harpstedt"
@@ -189,6 +211,7 @@
 "21544663007":
   title: "Neujahrsrunde über Barrien"
   title_en: "New Year's loop via Barrien"
+  summary_en: "New Year's ride from the south of Bremen via Barrien: 37 km of gravel, 89 metres of climbing, with GPX."
   summary: "Neujahrsrunde von Bremen-Süd über Barrien: 37 km Gravel, 89 Höhenmeter, mit GPX zum Nachfahren."
   slug: "neujahrsrunde-barrien"
   photo: "neujahrsrunde-barrien-weg.jpg"
@@ -202,3 +225,7 @@
     Erster Tag im Jahr, erste Runde. Von Bremen-Süd runter nach Barrien und wieder zurück. 4,5 Grad, gefühlt minus 3, dazu Wind aus Südsüdwest. Hinweg also gegenan, Rückweg mit Schub.
 
     89 Höhenmeter auf 37 Kilometern. Bremen ist flach. 2027 auch. Alles beim Alten, und genau so gut.
+  text_en: |
+    First day of the year, first ride. From the south of Bremen down to Barrien and back again. 4.5 degrees, feels like minus 3, plus wind from the south-south-west. So into it on the way out and a push on the way home.
+
+    89 metres of climbing over 37 kilometres. Bremen is flat. In 2027 too. Nothing has changed, and that is just fine.

@@ -35,7 +35,9 @@ Die auf dieser Website gezeigten Kilometer, Zeiten und Routen sind **ausschließ
 
 ## 6. Wetteranzeige (Gegenwind-Radar, Fahrradwetter)
 
-Die Wetteranzeige auf der Startseite und auf der Seite „Fahrradwetter“ (einschließlich Planer) zeigt Wetterdaten von **Open-Meteo** (open-meteo.com). Ihr Browser fragt diese Daten **nur bei dieser Website** ab (Adressen /api/wind und /api/forecast für den Planer). Die Website holt die Daten selbst serverseitig bei Open-Meteo ab und hält sie einige Minuten zwischengespeichert. Dabei wird **keine IP-Adresse und keine sonstige Information über Besucher** an Open-Meteo übertragen. Es werden keine Cookies gesetzt.
+Die Wetteranzeige auf der Startseite und auf der Seite „Fahrradwetter“ (einschließlich Planer) zeigt Wetterdaten von **Open-Meteo** (open-meteo.com). Dazu gehört auch der Hinweis, wie feucht die Wege gerade sind. Ihr Browser fragt diese Daten **nur bei dieser Website** ab (Adressen /api/wind, /api/forecast und /api/boden). Die Website holt die Daten selbst serverseitig bei Open-Meteo ab und hält sie bis zu 30 Minuten zwischengespeichert. Dabei wird **keine IP-Adresse und keine sonstige Information über Besucher** an Open-Meteo übertragen. Es werden keine Cookies gesetzt.
+
+Amtliche Wetterwarnungen und der Pollenflug stammen vom **Deutschen Wetterdienst** (dwd.de). Auch hier fragt Ihr Browser nur diese Website ab (Adressen /api/warnungen und /api/pollen). Die Website holt die Daten serverseitig beim Deutschen Wetterdienst ab und hält sie bis zu einer Stunde zwischengespeichert. Dabei wird **keine IP-Adresse und keine sonstige Information über Besucher** an den Deutschen Wetterdienst übertragen.
 
 Auf dem Handy lässt sich der Windkompass mit „Kompass ausrichten“ nach Norden drehen. Dafür liest Ihr Browser nach Ihrer Zustimmung den Lagesensor (Kompass) Ihres Geräts aus. Diese Werte werden nur im Browser verwendet und **nicht übertragen oder gespeichert**.
 
@@ -45,6 +47,6 @@ Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der
 
 Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Die zuständige Behörde für Bremen ist der **Landesbeauftragte für Datenschutz und Informationsfreiheit der Freien Hansestadt Bremen**.
 
-## 7. Kontakt
+## 8. Kontakt
 
 Bei Fragen zum Datenschutz: **torbenjander@icloud.com**

@@ -100,10 +100,15 @@
     }).filter(Boolean).sort(function (a, b) { return a.wind.score - b.wind.score; });
     if (!ranked.length) return null;
 
+    // Passen mehrere Runden ähnlich gut (Rückenwind auf der zweiten Hälfte, kaum schlechter als die beste),
+    // wechseln sie sich täglich ab. Sonst stünde bei Westwind tagelang dieselbe Runde da.
+    var good = ranked.filter(function (r) { return r.wind.second.component < -0.15 && r.wind.score - ranked[0].wind.score <= 0.15; });
+    var win = good.length > 1 ? good[((dayNumber || 0) % good.length + good.length) % good.length] : ranked[0];
+
     base.kind = 'pick';
-    base.tour = ranked[0].t;
-    base.stats = ranked[0].wind;
-    base.alts = ranked.slice(1, 3).map(function (r) { return r.t; });
+    base.tour = win.t;
+    base.stats = win.wind;
+    base.alts = ranked.filter(function (r) { return r !== win; }).slice(0, 2).map(function (r) { return r.t; });
     return base;
   }
 

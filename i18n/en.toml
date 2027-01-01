@@ -49,12 +49,15 @@ other = "Metres of climbing"
 [stat_elev_note]
 other = "That is %s metres per kilometre. Flatland."
 [stat_days]
+one = "Active day"
 other = "Active days"
 [stat_streak]
+one = "Day in a row, longest streak"
 other = "Days in a row, longest streak"
 [stat_earliest]
 other = "Earliest start"
 [stat_activities]
+one = "Activity"
 other = "Activities"
 [weekly_title]
 other = "Kilometres per week"
@@ -259,7 +262,7 @@ other = "The marker shows where the pace should be by calendar day: day %d of %d
 [cal_title]
 other = "Every day of the year"
 [cal_note]
-other = "One square per day, weeks as columns. Ochre for rides, mint for runs, the stronger the further. %d active days."
+other = "One box per day, weeks as columns. Ochre for riding, mint for running; the stronger the colour, the longer the distance."
 [cal_legend_less]
 other = "less"
 [cal_legend_more]
@@ -391,7 +394,7 @@ other = "Bike / shoe"
 [numbers_more]
 other = "All the numbers"
 [numbers_page_lead]
-other = "Everything Strava has: yearly goals, weeks, times of day and the longest rides. The home page only shows what matters most."
+other = "Everything Strava has: yearly goals, weeks and the longest rides. The home page only shows what matters most."
 [longest_eyebrow]
 other = "Records, sort of"
 [longest_title]
@@ -1076,7 +1079,7 @@ other = "Ride of the day"
 [td_title]
 other = "Out into the wind, home with it behind you."
 [td_lead]
-other = "Picked fresh every day: the site lays the wind forecast for Bremen over my loops and takes the one where the wind helps you most on the second half."
+other = "Picked fresh every day: the site lays the wind forecast for Bremen over my loops and takes one where the wind helps you on the second half. If several fit about equally well, they take turns."
 [td_when_today]
 other = "Today, %s:00–%s:00"
 [td_when_tomorrow]
@@ -1331,3 +1334,22 @@ other = "%s km to go"
 
 [kmz_last]
 other = "In %d it was %s km."
+
+[ly_eyebrow]
+other = "Looking back"
+
+[ly_title]
+other = "That was %d."
+
+[ly_gravel]
+one = "Gravel ride"
+other = "Gravel rides"
+
+[ly_chart]
+other = "Kilometres ridden per month"
+
+[ly_source]
+other = "Source: Strava. All kilometres ridden, including the commute."
+
+[months_short]
+other = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec"

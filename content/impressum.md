@@ -1,12 +1,12 @@
 ---
 title: "Impressum"
-description: "Rechtliche Pflichtangaben gemäß § 5 TMG"
+description: "Rechtliche Pflichtangaben gemäß § 5 DDG"
 layout: "rechtlich"
 sitemap:
   disable: true
 ---
 
-## Angaben gemäß § 5 TMG
+## Angaben gemäß § 5 DDG
 
 **Torben Jander**<br>
 Arster Landstraße 22<br>
@@ -32,7 +32,3 @@ Diese Website enthält Links zu externen Websites. Auf den Inhalt dieser externe
 ## Urheberrecht
 
 Die durch den Seitenbetreiber erstellten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors.
-
-## Streitschlichtung
-
-Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.

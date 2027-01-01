@@ -18,10 +18,9 @@
         <div class="led led-run"><strong class="num" data-count="{{ $t.run.km }}">{{ lang.FormatNumber 0 $t.run.km }}</strong><span>{{ T "stat_run_km" }}</span></div>
         <div class="led"><strong class="num" data-count="{{ $t.all.hours }}">{{ lang.FormatNumber 0 $t.all.hours }}</strong><span>{{ T "stat_hours" }}</span></div>
         <div class="led"><strong class="num" data-count="{{ $t.all.elevation }}">{{ lang.FormatNumber 0 $t.all.elevation }}</strong><span>{{ T "stat_elev" }}</span>{{ if gt (float $t.all.km) 0.0 }}<small>{{ printf (T "stat_elev_note") (lang.FormatNumber 1 (div (float $t.all.elevation) (float $t.all.km))) }}</small>{{ end }}</div>
-        <div class="led"><strong class="num" data-count="{{ $d.highlights.active_days }}">{{ $d.highlights.active_days }}</strong><span>{{ T "stat_days" }}</span></div>
-        <div class="led"><strong class="num" data-count="{{ $t.all.count }}">{{ $t.all.count }}</strong><span>{{ T "stat_activities" }}</span></div>
-        <div class="led"><strong class="num" data-count="{{ $d.highlights.longest_streak_days }}">{{ $d.highlights.longest_streak_days }}</strong><span>{{ T "stat_streak" }}</span></div>
-        <div class="led"><strong class="num num-time">{{ $d.highlights.earliest_start }}</strong><span>{{ T "stat_earliest" }}</span></div>
+        <div class="led"><strong class="num" data-count="{{ $d.highlights.active_days }}">{{ $d.highlights.active_days }}</strong><span>{{ T "stat_days" (int $d.highlights.active_days) }}</span></div>
+        <div class="led"><strong class="num" data-count="{{ $t.all.count }}">{{ $t.all.count }}</strong><span>{{ T "stat_activities" (int $t.all.count) }}</span></div>
+        <div class="led"><strong class="num" data-count="{{ $d.highlights.longest_streak_days }}">{{ $d.highlights.longest_streak_days }}</strong><span>{{ T "stat_streak" (int $d.highlights.longest_streak_days) }}</span></div>
       </div>
 
       {{- /* Jahresziel: Fortschritt gegen Soll-Stand nach Kalendertagen */ -}}
@@ -56,13 +55,13 @@
         <p class="chart-note goal-note">{{ printf (T "goal_note") (int $cal.day_of_year) (int $cal.days_in_year) }}</p>
       </div>
   
-      <div class="charts">
+      <div class="charts charts-1">
         {{- $w := $d.weekly }}
         {{- $max := 1.0 }}{{ range $w }}{{ $s := add .ride .run }}{{ if gt $s $max }}{{ $max = $s }}{{ end }}{{ end }}
-        {{- $n := len $w }}
+        {{- $n := math.Max 53 (len $w) }}
         <figure class="chart reveal">
           <figcaption><span>{{ T "weekly_title" }}</span><span class="legend"><i class="sw sw-ride"></i>{{ T "weekly_legend_ride" }} <i class="sw sw-run"></i>{{ T "weekly_legend_run" }}</span></figcaption>
-          <div class="chart-scroll">
+          <div class="chart-scroll" tabindex="0" role="group" aria-label="{{ T "weekly_title" }}">
           <svg viewBox="0 0 {{ mul $n 14 }} 132" class="bars" role="img" aria-label="{{ T "weekly_title" }}" preserveAspectRatio="none">
             <line x1="0" y1="110.5" x2="{{ mul $n 14 }}" y2="110.5" class="axis"/>
             {{- range $i, $wk := $w }}
@@ -73,26 +72,11 @@
               <rect x="{{ $x }}" y="{{ printf "%.1f" (sub (sub 110 $hr) $hn) }}" width="10" height="{{ printf "%.1f" $hn }}" class="b-run"/>
               <title>{{ T "week_short" }} {{ $wk.week }}: {{ lang.FormatNumber 0 $wk.ride }} km {{ T "weekly_legend_ride" }}, {{ lang.FormatNumber 0 $wk.run }} km {{ T "weekly_legend_run" }}</title>
             </g>
-            {{- if eq (mod $wk.week 4) 0 }}<text x="{{ add $x 5 }}" y="126" class="tick" text-anchor="middle">{{ T "week_short" }} {{ $wk.week }}</text>{{ end }}
+            {{- if and (gt $i 0) (eq (mod $wk.week 4) 0) }}<text x="{{ add $x 5 }}" y="126" class="tick" text-anchor="middle">{{ T "week_short" }} {{ $wk.week }}</text>{{ end }}
             {{- end }}
             <text x="{{ sub (mul $n 14) 2 }}" y="10" class="tick" text-anchor="end">{{ lang.FormatNumber 0 $max }} km</text>
           </svg>
           </div>
-        </figure>
-  
-        {{- $h := $d.start_hours }}
-        {{- $hm := 1 }}{{ range $h }}{{ if gt . $hm }}{{ $hm = . }}{{ end }}{{ end }}
-        <figure class="chart chart-hours reveal">
-          <figcaption><span>{{ T "hours_title" }}</span></figcaption>
-          <svg viewBox="0 0 336 132" class="bars" role="img" aria-label="{{ T "hours_title" }}" preserveAspectRatio="none">
-            <line x1="0" y1="110.5" x2="336" y2="110.5" class="axis"/>
-            {{- range $i, $c := $h }}
-            {{- $x := add (mul $i 14) 2 }}{{ $hh := div (mul (float $c) 92) (float $hm) }}
-            <g class="bar" style="--i:{{ $i }}"><rect x="{{ $x }}" y="{{ printf "%.1f" (sub 110 $hh) }}" width="10" height="{{ printf "%.1f" $hh }}" class="b-neutral"/><title>{{ printf "%02d:00" $i }} – {{ $c }}</title></g>
-            {{- if eq (mod $i 6) 0 }}<text x="{{ add $x 5 }}" y="126" class="tick" text-anchor="middle">{{ printf "%02d" $i }}</text>{{ end }}
-            {{- end }}
-          </svg>
-          <p class="chart-note">{{ T "hours_note" }}</p>
         </figure>
       </div>
 
@@ -118,4 +102,24 @@
     </div>
   </div>
 </section>
+{{- with $t.last_year }}{{ if .monthly }}
+<section class="sec page-sec ly" aria-labelledby="ly-h">
+  <div class="wrap">
+    <p class="eyebrow">{{ T "ly_eyebrow" }}</p>
+    <h2 id="ly-h" class="sec-h reveal">{{ printf (T "ly_title") (int .year) }}</h2>
+    <div class="ledger reveal">
+      <div class="led led-ride"><strong class="num">{{ lang.FormatNumber 0 .ride.km }}</strong><span>{{ T "stat_ride_km" }}</span></div>
+      <div class="led led-run"><strong class="num">{{ lang.FormatNumber 0 .run.km }}</strong><span>{{ T "stat_run_km" }}</span></div>
+      <div class="led"><strong class="num">{{ .gravel.count }}</strong><span>{{ T "ly_gravel" (int .gravel.count) }}</span></div>
+      <div class="led"><strong class="num">{{ .active_days }}</strong><span>{{ T "stat_days" (int .active_days) }}</span></div>
+    </div>
+    {{- $mx := 1 }}{{ range .monthly }}{{ if gt . $mx }}{{ $mx = . }}{{ end }}{{ end }}{{ $names := split (T "months_short") "," }}
+    <figure class="ly-chart reveal">
+      <figcaption>{{ T "ly_chart" }}</figcaption>
+      <ol>{{ range $i, $v := .monthly }}<li><span class="ly-v">{{ $v }}</span><i style="--h:{{ printf "%.1f" (div (mul (float $v) 100) (float $mx)) }}"></i><span class="ly-m">{{ index $names $i }}</span></li>{{ end }}</ol>
+    </figure>
+    <p class="chart-note">{{ T "ly_source" }}</p>
+  </div>
+</section>
+{{- end }}{{ end }}
 {{ end }}

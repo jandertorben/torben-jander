@@ -159,6 +159,7 @@ def main():
         return s
 
     this_year = [a for a in all_acts if a["start_local"].startswith(str(year))]
+    last_year = [a for a in all_acts if a["start_local"].startswith(str(year - 1))]
     def by(items, g): return [a for a in items if group(a["sport_type"]) == g]
     totals = {
         "year": year,
@@ -166,27 +167,32 @@ def main():
         "ride": stats(by(this_year, "ride")),
         "gravel": stats([a for a in this_year if a["sport_type"] == "GravelRide"]),
         "run": stats(by(this_year, "run")),
-        # Vorjahr (Radkilometer) für den Kilometerzähler auf der Startseite
-        "last_year": {"year": year - 1, "ride": stats(by([a for a in all_acts if a["start_local"].startswith(str(year - 1))], "ride"))},
+        # Vorjahr: Kilometerzähler auf der Startseite und Rückblick auf /zahlen/
+        "last_year": {"year": year - 1, "all": stats(last_year), "ride": stats(by(last_year, "ride")),
+                      "run": stats(by(last_year, "run")),
+                      "gravel": stats([a for a in last_year if a["sport_type"] == "GravelRide"]),
+                      "active_days": len({a["start_local"][:10] for a in last_year}),
+                      "monthly": [round(sum(a["summary"]["distance"] for a in by(last_year, "ride")
+                                            if int(a["start_local"][5:7]) == m) / 1000) for m in range(1, 13)]},
         "lifetime": {
             "since": min((a["start_local"][:10] for a in all_acts), default=""),
             "all": stats(all_acts), "ride": stats(by(all_acts, "ride")), "run": stats(by(all_acts, "run")),
         },
     }
 
-    # Wochen-Serie (ISO-Wochen des laufenden Jahres, km Rad / Lauf)
+    # Wochen-Serie (Kalenderwochen des laufenden Jahres, km Rad / Lauf). Gezählt wird ab der Woche mit dem
+    # 1. Januar: Der gehört oft noch zu KW 52/53 des Vorjahres und darf trotzdem nicht herausfallen.
+    first_monday = date(year, 1, 1) - timedelta(days=date(year, 1, 1).weekday())
     weeks = {}
     for a in this_year:
-        d = datetime.fromisoformat(a["start_local"]).date()
-        wk = d.isocalendar()[1]
         g = group(a["sport_type"])
         if g not in ("ride", "run"): continue
-        weeks.setdefault(wk, {"ride": 0.0, "run": 0.0})
-        weeks[wk][g] += a["summary"]["distance"] / 1000
-    last_week = date.today().isocalendar()[1]
-    first_week = min(weeks) if weeks else 1
-    weekly = [{"week": w, "ride": round(weeks.get(w, {}).get("ride", 0), 1),
-               "run": round(weeks.get(w, {}).get("run", 0), 1)} for w in range(first_week, last_week + 1)]
+        n = (datetime.fromisoformat(a["start_local"]).date() - first_monday).days // 7
+        weeks.setdefault(n, {"ride": 0.0, "run": 0.0})
+        weeks[n][g] += a["summary"]["distance"] / 1000
+    weekly = [{"week": (first_monday + timedelta(days=7 * n)).isocalendar()[1],
+               "ride": round(weeks.get(n, {}).get("ride", 0), 1), "run": round(weeks.get(n, {}).get("run", 0), 1)}
+              for n in range((date.today() - first_monday).days // 7 + 1)]
 
     # Monate
     months = {}
@@ -228,11 +234,6 @@ def main():
                 month_starts.append({"week": wi, "month": day["m"]})
     calendar = {"weeks": weeks, "month_starts": month_starts, "day_of_year": today.timetuple().tm_yday,
                 "days_in_year": (date(year, 12, 31) - jan1).days + 1, "active_days": len(per_day)}
-
-    # Uhrzeiten-Verteilung (Stunde des Starts) – "Frühaufsteher"
-    hours = [0] * 24
-    for a in acts.values():
-        hours[int(a["start_local"][11:13])] += 1
 
     # Routen aufbereiten
     routes = {}
@@ -305,9 +306,6 @@ def main():
         "longest_gravel": longest([a for a in ty if a["sport_type"] == "GravelRide"]),
         "longest_run": longest(by(ty, "run")),
     }
-    earliest = min((a for a in ty if group(a["sport_type"]) in ("ride", "run")),
-                   key=lambda a: a["start_local"][11:19], default=None)
-    highlights["earliest_start"] = earliest["start_local"][11:16] if earliest else ""
     # längste Serie aufeinanderfolgender Tage mit Aktivität
     days = sorted({a["start_local"][:10] for a in ty})
     best = cur = int(bool(days))
@@ -365,7 +363,7 @@ def main():
     bikes = [g for g in gear if g["gear_id"]["gear_type"] == "Bike"]
     out = {
         "generated_at": datetime.now().strftime("%Y-%m-%d"),
-        "totals": totals, "weekly": weekly, "monthly": monthly, "start_hours": hours, "calendar": calendar,
+        "totals": totals, "weekly": weekly, "monthly": monthly, "calendar": calendar,
         "recent": recent, "highlights": highlights, "commute": commute,
         "map": {"width": box[0], "height": box[1], "paths": map_paths},
         "gear": {
@@ -384,7 +382,7 @@ def main():
     print(json.dumps({k: v for k, v in totals.items() if k != "lifetime"}, ensure_ascii=False))
     print("lifetime", totals["lifetime"]["all"]["km"], "km seit", totals["lifetime"]["since"])
     print("highlights", {k: (v["km"] if isinstance(v, dict) else v) for k, v in highlights.items()})
-    print("map box", box, "hours", hours)
+    print("map box", box)
 
 if __name__ == "__main__":
     main()

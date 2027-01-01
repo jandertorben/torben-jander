@@ -6,6 +6,7 @@
 {{- $lead := .Title }}
 {{- with .Params.seo_title }}{{ $lead = . }}{{ end }}
 {{- if and .IsPage (eq .Section "touren") }}{{ $lead = printf "%s – %s" .Title (T "seo_tour_suffix") }}{{ end }}
+{{- if eq .Kind "404" }}{{ $lead = T "not_found_title" | strings.TrimSuffix "." }}{{ end }}
 {{- $title := printf "%s – %s" $lead .Site.Params.marke }}
 <title>{{ $title }}</title>
 {{- $desc := .Site.Params.description }}{{ with .Description }}{{ $desc = . }}{{ end }}
@@ -40,6 +41,11 @@
     {{- $ogAlt = $.Params.cover_alt | default $.Title }}
   {{- end }}
 {{- end }}
+{{- /* Touren mit Foto: eigenes Vorschaubild zum Teilen, gleicher Ausschnitt wie in der Tourenliste */ -}}
+{{- if and .IsPage (eq .Section "touren") }}{{ with .Params.photo }}{{ with resources.Get (printf "img/touren/%s" .) }}
+  {{- $preview := .Process "fill 1200x630 Bottom jpg q82" }}
+  {{- $ogImage = $preview.Permalink }}{{ $ogAlt = $.Params.photo_alt | default $.Title }}
+{{- end }}{{ end }}{{ end }}
 <meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:locale" content="{{ .Site.Language.LanguageCode | replaceRE "-" "_" }}">
