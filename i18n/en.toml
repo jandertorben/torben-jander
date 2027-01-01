@@ -1313,3 +1313,15 @@ other = "Close-up of the copper frame with Storck lettering, bottle cage and for
 
 [storck_gallery_left]
 other = "Full three-quarter view of the Storck GRIX.2 Pro from the left."
+
+[kmz_title]
+other = "Kilometres ridden in %d"
+
+[kmz_aria]
+other = "%s of %s kilometres ridden"
+
+[kmz_goal]
+other = "Goal: %s km"
+
+[kmz_source]
+other = "Source: Strava, as of %s"

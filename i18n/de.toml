@@ -1313,3 +1313,15 @@ other = "Nahaufnahme des kupferfarbenen Rahmens mit Storck-Schriftzug, Flaschenh
 
 [storck_gallery_left]
 other = "Gesamtansicht des Storck GRIX.2 Pro von der linken Seite."
+
+[kmz_title]
+other = "Radkilometer %d"
+
+[kmz_aria]
+other = "%s von %s Kilometern gefahren"
+
+[kmz_goal]
+other = "Ziel: %s km"
+
+[kmz_source]
+other = "Quelle: Strava, Stand %s"

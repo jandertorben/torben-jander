@@ -46,7 +46,7 @@ timeZone               = "Europe/Berlin"
   schuhLebensdauer = 800
   # Jahresziele in Kilometern
   [params.ziele]
-    rad  = 2000
+    rad  = 2500
     lauf = 300
 
 [markup.goldmark.renderer]
