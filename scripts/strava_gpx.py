@@ -30,6 +30,7 @@ import xml.etree.ElementTree as ET  # noqa: E402
 
 # Kürzung um Start und Ziel: dieselben Werte wie für Karte und Vorschauen (build_strava_data.py)
 GPX_PRIVACY_M, GPX_PRIVACY_JITTER_M = PRIVACY_M, PRIVACY_JITTER_M
+LOOP_M = 200.0         # liegen Start und Ziel näher beieinander, ist es ein Rundkurs (Höhendrift wird korrigiert)
 GPX_SINCE = "2026-01-01"   # ältere Touren erscheinen nicht; Touren bleiben über den Jahreswechsel stehen
 MIN_GPX_KM = 15.0      # kürzere Strecken bekommen keinen Download
 GPX_SPORTS = {"GravelRide"}   # nur Gravel-Touren gibt es als Download
@@ -40,7 +41,7 @@ GPX_EXTRA_IDS = {
 }
 MIN_STEP_M = 4.0       # Punkte, die näher als das am vorigen liegen, entfallen (kleinere Dateien)
 MIN_SEG_PTS = 10       # Mini-Segmente (kurzer Abstecher in die Sperrzone) entfallen
-VERSION = f"v2-r{GPX_PRIVACY_M}-j{GPX_PRIVACY_JITTER_M}"   # ändert sich der Wert, werden alle Dateien neu erzeugt
+VERSION = f"v2h-r{GPX_PRIVACY_M}-j{GPX_PRIVACY_JITTER_M}"   # ändert sich der Wert, werden alle Dateien neu erzeugt
 OUT_DIR = os.path.join(ROOT, "static", "gpx")
 LIST_OUT = os.path.join(ROOT, "data", "gpx.json")
 
@@ -67,6 +68,20 @@ def eligible(a):
     if a.get("visibility") != "everyone" or a.get("private", True) or a.get("commute", True):
         return False
     return True
+
+
+def fix_drift(latlng, alt):
+    """Rechnet bei Rundkursen die Höhendrift heraus. Radcomputer messen die Höhe über den Luftdruck;
+    ändert sich das Wetter unterwegs, liegt das Ziel scheinbar höher oder tiefer als der Start.
+    Die Abweichung wird gleichmäßig über die gefahrene Strecke verteilt. Strecken von A nach B
+    bleiben unverändert, dort lässt sich die Drift nicht von echter Steigung unterscheiden."""
+    if not alt or len(alt) != len(latlng) or any(e is None for e in alt): return alt
+    if haversine(latlng[0], latlng[-1]) > LOOP_M: return alt
+    cum = [0.0]
+    for a, b in zip(latlng, latlng[1:]): cum.append(cum[-1] + haversine(a, b))
+    if cum[-1] <= 0: return alt
+    drift = sorted(alt[-11:])[5] - sorted(alt[:11])[5]
+    return [e - drift * c / cum[-1] for e, c in zip(alt, cum)]
 
 
 def segments(latlng, alt, aid=""):
@@ -215,7 +230,7 @@ def main():
         if len(latlng) < 20:
             print(f"{aid}: keine GPS-Spur")
             continue
-        segs = segments(latlng, alt, aid)
+        segs = segments(latlng, fix_drift(latlng, alt), aid)
         if not segs:
             print(f"{aid}: nach dem Kürzen bleibt nichts übrig")
             continue
