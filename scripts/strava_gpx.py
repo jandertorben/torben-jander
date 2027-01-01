@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt gekürzte GPX-Dateien zum Download unter static/gpx/<id>.gpx.
 
-Läuft nach build_strava_data.py. Berücksichtigt alle Aktivitäten des laufenden Jahres,
+Läuft nach build_strava_data.py. Berücksichtigt alle Aktivitäten ab GPX_SINCE,
 die diese Regeln erfüllen:
   - nur Gravel-Touren (sport_type GravelRide), mindestens MIN_GPX_KM lang
     (Arbeitswege, Läufe und kurze Strecken bekommen keinen Download)
@@ -20,7 +20,6 @@ die nicht mehr auf der Seite stehen, werden gelöscht.
 Benötigt dieselben Umgebungsvariablen wie strava_fetch.py.
 """
 import json, os, random, re, sys, time
-from datetime import date
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -31,6 +30,7 @@ import xml.etree.ElementTree as ET  # noqa: E402
 
 # Kürzung um Start und Ziel: dieselben Werte wie für Karte und Vorschauen (build_strava_data.py)
 GPX_PRIVACY_M, GPX_PRIVACY_JITTER_M = PRIVACY_M, PRIVACY_JITTER_M
+GPX_SINCE = "2026-01-01"   # ältere Touren erscheinen nicht; Touren bleiben über den Jahreswechsel stehen
 MIN_GPX_KM = 15.0      # kürzere Strecken bekommen keinen Download
 GPX_SPORTS = {"GravelRide"}   # nur Gravel-Touren gibt es als Download
 # Ausnahmen: einzelne Touren anderer Sportart, die trotzdem einen Download bekommen
@@ -190,9 +190,8 @@ def main():
     load_env()
     os.makedirs(OUT_DIR, exist_ok=True)
     acts = raw_activities()
-    year = str(date.today().year)
     wanted = [i for i, a in acts.items()
-              if eligible(a) and (a["start_local"].startswith(year) or i in GPX_EXTRA_IDS)]
+              if eligible(a) and (a["start_local"][:10] >= GPX_SINCE or i in GPX_EXTRA_IDS)]
     for i in GPX_EXTRA_IDS - set(wanted):
         a = acts.get(i)
         if not a:

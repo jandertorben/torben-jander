@@ -17,7 +17,7 @@
         <div class="led led-ride"><strong class="num" data-count="{{ $t.ride.km }}">{{ lang.FormatNumber 0 $t.ride.km }}</strong><span>{{ T "stat_ride_km" }}</span></div>
         <div class="led led-run"><strong class="num" data-count="{{ $t.run.km }}">{{ lang.FormatNumber 0 $t.run.km }}</strong><span>{{ T "stat_run_km" }}</span></div>
         <div class="led"><strong class="num" data-count="{{ $t.all.hours }}">{{ lang.FormatNumber 0 $t.all.hours }}</strong><span>{{ T "stat_hours" }}</span></div>
-        <div class="led"><strong class="num" data-count="{{ $t.all.elevation }}">{{ lang.FormatNumber 0 $t.all.elevation }}</strong><span>{{ T "stat_elev" }}</span><small>{{ printf (T "stat_elev_note") (lang.FormatNumber 1 (div (float $t.all.elevation) (float $t.all.km))) }}</small></div>
+        <div class="led"><strong class="num" data-count="{{ $t.all.elevation }}">{{ lang.FormatNumber 0 $t.all.elevation }}</strong><span>{{ T "stat_elev" }}</span>{{ if gt (float $t.all.km) 0.0 }}<small>{{ printf (T "stat_elev_note") (lang.FormatNumber 1 (div (float $t.all.elevation) (float $t.all.km))) }}</small>{{ end }}</div>
         <div class="led"><strong class="num" data-count="{{ $d.highlights.active_days }}">{{ $d.highlights.active_days }}</strong><span>{{ T "stat_days" }}</span></div>
         <div class="led"><strong class="num" data-count="{{ $t.all.count }}">{{ $t.all.count }}</strong><span>{{ T "stat_activities" }}</span></div>
         <div class="led"><strong class="num" data-count="{{ $d.highlights.longest_streak_days }}">{{ $d.highlights.longest_streak_days }}</strong><span>{{ T "stat_streak" }}</span></div>
